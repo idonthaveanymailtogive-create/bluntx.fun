@@ -375,9 +375,14 @@
     markCurrentNav();
   }
 
+  function normPath(p) {
+    if (!p || p === '/index.html') return '/';
+    if (p === '/traplight' || p === '/traplight/index.html') return '/traplight/';
+    return p;
+  }
+
   function markCurrentNav() {
-    var path = location.pathname;
-    if (!path || path === '/index.html') path = '/';
+    var path = normPath(location.pathname);
     var links = document.querySelectorAll('.links-nav a, .drawer-nav a');
     Array.prototype.forEach.call(links, function (a) {
       var href = a.getAttribute('href') || '';
@@ -386,12 +391,19 @@
       if (!href || href.charAt(0) === '#' || /^(https?:)?\/\//i.test(href)) return;
       var linkPath;
       try { linkPath = new URL(href, location.origin).pathname; } catch (e) { return; }
-      if (linkPath === '/index.html') linkPath = '/';
-      if (linkPath === path) {
+      if (normPath(linkPath) === path) {
         a.classList.add('is-current');
         a.setAttribute('aria-current', 'page');
       }
     });
+  }
+
+  function initNavScroll() {
+    var nav = document.getElementById('site-nav');
+    if (!nav) return;
+    function onScroll() { nav.classList.toggle('is-scrolled', window.scrollY > 12); }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   }
 
   var SECTION_PAGES = {
@@ -420,6 +432,7 @@
     if ('serviceWorker' in navigator) window.addEventListener('load', function () { navigator.serviceWorker.register('/sw.js').catch(function () {}); });
     document.addEventListener('DOMContentLoaded', function () {
       var yr = document.getElementById('yr'); if (yr) yr.textContent = String(new Date().getFullYear());
+      initNavScroll();
       initDrawer();
       initSample();
       if (redirectLegacyHash()) return;

@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>How it works — BluntX</title>
   <meta name="description" content="How BluntX rates a token: paste an address, check public data, and read a Low risk, Caution or High risk report with a transparent points score.">
-  <meta name="theme-color" content="#07090a">
+  <meta name="theme-color" content="#eef5e8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="How BluntX works">
   <meta property="og:description" content="How BluntX rates a token: paste an address, check public data, and read a Low risk, Caution or High risk report with a transparent points score.">
@@ -23,9 +23,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BluntX">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script src="/framebuster.js"></script>
   <script src="/app.js" defer></script>
@@ -34,7 +34,7 @@
   <a class="skip" href="#content">Skip to content</a>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6ff3b"/><stop offset="1" stop-color="#22e584"/></linearGradient>
+      <linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8a28"/><stop offset="1" stop-color="#c6ef4a"/></linearGradient>
     </defs>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/></symbol>
     <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
@@ -59,23 +59,24 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </svg>
 
-  <header class="nav">
-    <div class="wrap nav-in">
+  <header class="nav" id="site-nav">
+    <div class="nav-in">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="30" height="30"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <nav class="links-nav" aria-label="Main">
-        <a href="/">Check</a>
-        <a href="/how.html">How it works</a>
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
         <a href="/extension.html">Extension</a>
         <a href="/faq.html">FAQ</a>
-        <a href="/whitepaper.html">Whitepaper</a>
       </nav>
-      <a class="xbtn" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (@BluntXfun)"><svg class="ico"><use href="#i-x"/></svg><span>@BluntXfun</span></a>
-      <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <div class="nav-end">
+        <a class="nav-cta" href="/#mint">Check a token</a>
+        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -142,13 +143,14 @@
     <div class="wrap foot-slim">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="/">Check</a>
-        <a href="/how.html">How it works</a>
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
         <a href="/extension.html">Extension</a>
         <a href="/faq.html">FAQ</a>
+        <a href="/how.html">How it works</a>
         <a href="/whitepaper.html">Whitepaper</a>
         <a href="/SECURITY.md">Security</a>
         <a href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">@BluntXfun</a>
@@ -164,18 +166,17 @@
     <div class="drawer-head">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
         <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
     <nav class="drawer-nav" aria-label="Site pages">
-      <a href="/">Check</a>
-      <a href="/how.html">How it works</a>
+      <a href="/">Scanner</a>
+      <a href="/traplight/">Traplight</a>
       <a href="/extension.html">Extension</a>
       <a href="/faq.html">FAQ</a>
-      <a href="/whitepaper.html">Whitepaper</a>
     </nav>
     <div class="drawer-foot">
       <a class="xbtn" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (@BluntXfun)"><svg class="ico"><use href="#i-x"/></svg><span>@BluntXfun</span></a>
