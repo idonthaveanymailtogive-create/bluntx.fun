@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>BluntX Traplight — Check a link or message</title>
+  <meta name="description" content="BluntX Traplight checks links, messages, and snippets for honeypots, cheat droppers, and shady bugs. The inspection runs in your browser. Nothing is uploaded.">
+  <meta name="theme-color" content="#eef5e8">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BluntX Traplight — See the bait before it bites">
+  <meta property="og:description" content="Paste a link, message, or snippet. BluntX Traplight scores it in your browser and lists what to clean up.">
+  <meta property="og:url" content="https://bluntx.fun/traplight/">
+  <meta property="og:image" content="https://bluntx.fun/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BluntXfun">
+  <meta name="twitter:image" content="https://bluntx.fun/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BluntX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/framebuster.js"></script>
+  <script src="/app.js" defer></script>
+  <script src="/traplight.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#inspect">Skip to inspect</a>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-x" viewBox="0 0 24 24"><path class="fill" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </svg>
+
+  <header class="nav" id="site-nav">
+    <div class="nav-in">
+      <a class="brand" href="/" aria-label="BluntX home">
+        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="30" height="30"><span class="scan"></span></span>
+        <span>BluntX</span>
+      </a>
+      <nav class="links-nav" aria-label="Main">
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
+        <a href="/extension.html">Extension</a>
+        <a href="/faq.html">FAQ</a>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-cta" href="#inspect">Inspect a sample</a>
+        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="tl-hero hero-atmosphere" aria-labelledby="tl-title">
+      <svg class="hero-web" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="beam" cx="72%" cy="38%" r="45%">
+            <stop offset="0%" stop-color="#d7f56a" stop-opacity="0.55"/>
+            <stop offset="45%" stop-color="#9fd0a8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#9fd0a8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="web" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#16352c" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#16352c" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#beam)"/>
+        <g class="web-lines" stroke="url(#web)" stroke-width="1.2" fill="none">
+          <path d="M120 140 L420 260 L710 120 L980 300 L1320 180"/>
+          <path d="M80 420 L360 510 L640 390 L920 560 L1280 430"/>
+          <path d="M200 720 L480 610 L760 740 L1040 620 L1360 760"/>
+          <path d="M420 260 L360 510 L480 610"/>
+          <path d="M710 120 L640 390 L760 740"/>
+          <path d="M980 300 L920 560 L1040 620"/>
+        </g>
+        <g>
+          <circle class="trap-node" cx="420" cy="260" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="710" cy="120" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="980" cy="300" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="360" cy="510" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="640" cy="390" r="4.5" fill="#c6ef4a"/>
+          <circle class="trap-node" cx="920" cy="560" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="480" cy="610" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="760" cy="740" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="1040" cy="620" r="4.5" fill="#16352c"/>
+        </g>
+        <ellipse class="light-pulse" cx="1040" cy="340" rx="160" ry="90" fill="#e8f7b0"/>
+      </svg>
+      <div class="wrap">
+        <p class="tl-kicker">BluntX</p>
+        <p class="wordmark">Traplight</p>
+        <h1 id="tl-title">See the bait before it bites.</h1>
+        <p class="lead">Recognize honeypots, cheat droppers, and shady bugs. Protect your accounts. Clean up what already slipped through.</p>
+        <div class="tl-hero-actions">
+          <a class="tl-btn signal" href="#inspect">Inspect a sample</a>
+          <a class="tl-btn line" href="#atlas">Browse the atlas</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="inspect" class="tl-section tl-paper">
+      <div class="wrap">
+        <p class="tl-kicker">Inspect</p>
+        <h2 class="tl-h2">Paste anything suspicious</h2>
+        <p class="tl-lead">URLs, emails, Discord drops, script fragments. BluntX Traplight runs local heuristics in your browser — educational signals, not a replacement for antivirus.</p>
+        <div class="tl-split">
+          <div>
+            <label class="sr" for="tl-input">Link, message, or snippet</label>
+            <textarea id="tl-input" class="tl-textarea" placeholder="Paste a link, message, or code snippet…" spellcheck="false"></textarea>
+            <div class="tl-row">
+              <button type="button" id="tl-run" class="tl-btn" disabled>Run inspection</button>
+              <button type="button" id="tl-clear" class="tl-btn ghost">Clear</button>
+            </div>
+            <div class="tl-samples">
+              <span>Try</span>
+              <button type="button" class="tl-chip" data-sample="phish">Phish lure</button>
+              <button type="button" class="tl-chip" data-sample="cheat">Cheat pack</button>
+              <button type="button" class="tl-chip" data-sample="script">Obfuscated script</button>
+            </div>
+          </div>
+          <div class="tl-card" aria-live="polite">
+            <div id="tl-empty" class="tl-empty">
+              <p class="tl-wait">Waiting for a sample</p>
+              <p>Findings, a safety score, and cleanup steps will appear here after you run an inspection.</p>
+            </div>
+            <div id="tl-filled" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="atlas" class="tl-section tl-mist">
+      <div class="wrap">
+        <p class="tl-kicker">Atlas</p>
+        <h2 class="tl-h2">Know the traps by name</h2>
+        <p class="tl-lead">Honeypots, cheat droppers, fake cleaners, and hidden scripts — what they look like, how to dodge them, and how to dig out.</p>
+        <div class="tl-atlas">
+          <div>
+            <button type="button" class="tl-trap is-on" data-trap="login-honeypot" aria-pressed="true"><span class="tl-trap-row"><b>Fake login honeypot</b><span>Honeypot</span></span></button>
+            <button type="button" class="tl-trap" data-trap="cheat-dropper" aria-pressed="false"><span class="tl-trap-row"><b>Cheat &amp; crack dropper</b><span>Cheat code</span></span></button>
+            <button type="button" class="tl-trap" data-trap="support-honeypot" aria-pressed="false"><span class="tl-trap-row"><b>Fake support trap</b><span>Honeypot</span></span></button>
+            <button type="button" class="tl-trap" data-trap="hidden-bug" aria-pressed="false"><span class="tl-trap-row"><b>Hidden script bug</b><span>Bug</span></span></button>
+            <button type="button" class="tl-trap" data-trap="decoy-scanner" aria-pressed="false"><span class="tl-trap-row"><b>Decoy / research honeypot</b><span>Honeypot</span></span></button>
+            <button type="button" class="tl-trap" data-trap="cleanup-fake" aria-pressed="false"><span class="tl-trap-row"><b>Fake cleanup utility</b><span>Cheat code</span></span></button>
+          </div>
+          <div>
+            <article class="tl-detail" data-trap-panel="login-honeypot">
+              <p class="tl-kicker">Honeypot</p>
+              <h3>Fake login honeypot</h3>
+              <p>A page that looks like your bank, game launcher, or workplace SSO — built to catch credentials, not serve you.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>Slightly wrong domain or brand spelling</li><li>Asks for password plus seed phrase, OTP, or card PIN together</li><li>Urgent “session expired” banner you did not trigger</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Open important accounts from bookmarks or the official app</li><li>Turn on phishing-resistant MFA (passkeys / security keys)</li><li>Never paste passwords into pages reached from chat or email</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>Change the password from a known-good device and URL</li><li>Revoke active sessions in account security settings</li><li>Watch for new devices, forwarding rules, or API tokens</li></ul></div>
+              </div>
+            </article>
+            <article class="tl-detail" data-trap-panel="cheat-dropper" hidden>
+              <p class="tl-kicker">Cheat code</p>
+              <h3>Cheat &amp; crack dropper</h3>
+              <p>Aimbot packs, “free premium,” and game cracks that promise shortcuts — and quietly install stealers or miners.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>Downloads from Discord, random forums, or file hosts</li><li>Disabled antivirus instructions in the readme</li><li>Odd .exe / .scr / .bat names next to “cheat tables”</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Only use storefront or verified mod platforms</li><li>Keep OS and game clients updated; refuse “disable Defender” steps</li><li>Prefer cloud saves over random trainer tools</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>Disconnect from the network if the file already ran</li><li>Delete the cheat folder and empty Downloads / Recycle Bin</li><li>Run a full malware scan, then reset game and Discord passwords</li></ul></div>
+              </div>
+            </article>
+            <article class="tl-detail" data-trap-panel="support-honeypot" hidden>
+              <p class="tl-kicker">Honeypot</p>
+              <h3>Fake support trap</h3>
+              <p>Pop-ups or DMs pretending to be IT, Steam, or bank support that walk you into remote-access or gift-card scams.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>Unsolicited help after a “virus detected” alert</li><li>Requests for AnyDesk, TeamViewer, or screen share first</li><li>Payment in gift cards or crypto “to unlock your PC”</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Real support never cold-calls with a virus warning</li><li>Close the tab; reopen the product from a bookmark</li><li>Company IT should be reached through official directories</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>End remote sessions and uninstall unknown remote tools</li><li>Scan for new browser extensions and startup apps</li><li>Call your bank if you shared cards or one-time codes</li></ul></div>
+              </div>
+            </article>
+            <article class="tl-detail" data-trap-panel="hidden-bug" hidden>
+              <p class="tl-kicker">Bug</p>
+              <h3>Hidden script bug</h3>
+              <p>Obfuscated snippets, macros, and “harmless” scripts that execute more than they show — a classic infection foothold.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>eval, PowerShell -enc, or long \x escape storms</li><li>Macros that must be enabled “to view the document”</li><li>Scripts fetched from paste sites you do not recognize</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Disable Office macros from the internet by default</li><li>Do not run unsigned scripts from chat</li><li>Review browser extension permissions before install</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>Quarantine the file; do not try to “fix” it live</li><li>Check Task Scheduler / Launch Agents for strangers</li><li>Reinstall critical apps if persistence is unclear</li></ul></div>
+              </div>
+            </article>
+            <article class="tl-detail" data-trap-panel="decoy-scanner" hidden>
+              <p class="tl-kicker">Honeypot</p>
+              <h3>Decoy / research honeypot</h3>
+              <p>Intentionally fragile services that log anyone who probes them. Touching them can flag your IP as hostile.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>Wide-open admin panels on unusual ports</li><li>Default credentials that “just work” too easily</li><li>Services that invite exploration with no real product behind them</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Only test systems you own or have written permission to assess</li><li>Use isolated lab networks for learning</li><li>Assume public oddities are instrumented</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>Stop scanning; document what you touched</li><li>Rotate credentials if you authenticated anywhere</li><li>If this was accidental on a work laptop, tell your security team</li></ul></div>
+              </div>
+            </article>
+            <article class="tl-detail" data-trap-panel="cleanup-fake" hidden>
+              <p class="tl-kicker">Cheat code</p>
+              <h3>Fake cleanup utility</h3>
+              <p>“PC cleaner,” “VPN free forever,” and “unlocker” tools that claim to remove threats while installing new ones.</p>
+              <div class="tl-cols">
+                <div><h4>Tells</h4><ul><li>Ads with countdown timers and scary score meters</li><li>Requests for admin rights immediately</li><li>Bundled toolbars or crypto miners after install</li></ul></div>
+                <div><h4>Protect</h4><ul><li>Use built-in OS security and reputable vendors only</li><li>Read publisher names in the installer carefully</li><li>Skip optional offers in setup wizards</li></ul></div>
+                <div><h4>Cleanup</h4><ul><li>Uninstall from system settings, then reboot</li><li>Remove leftover folders in Program Files and AppData</li><li>Reset browser settings if search or homepage changed</li></ul></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protect" class="tl-section tl-paper">
+      <div class="wrap">
+        <div class="tl-protect-head">
+          <div>
+            <p class="tl-kicker">Protect</p>
+            <h2 class="tl-h2">Habits that blunt the bait</h2>
+          </div>
+          <p>Most traps fail when you refuse the rush, open accounts from trusted places, and treat “disable security to continue” as a stop sign.</p>
+        </div>
+        <div class="tl-habits">
+          <article class="tl-habit"><div class="n">01</div><h3>Bookmark the real thing</h3><p>Banks, email, game stores, and work apps should open from bookmarks or apps — never from a surprise link.</p></article>
+          <article class="tl-habit"><div class="n">02</div><h3>Passkeys over passwords</h3><p>Phishing-resistant sign-in stops most login honeypots cold, even if you land on a lookalike page.</p></article>
+          <article class="tl-habit"><div class="n">03</div><h3>Least privilege downloads</h3><p>If a “cheat,” crack, or cleaner needs Defender off, that is the signal to walk away.</p></article>
+          <article class="tl-habit"><div class="n">04</div><h3>Verify out-of-band</h3><p>Call a known number, open the official app, or ask a coworker on a channel you started.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cleanup" class="tl-cleanup">
+      <div class="wrap">
+        <p class="tl-kicker">Cleanup</p>
+        <h2 class="tl-h2">Already caught? Dig out in order.</h2>
+        <p class="tl-lead">Contain first, remove second, rotate secrets third. Skipping ahead lets persistence hang around.</p>
+        <ol class="tl-steps">
+          <li class="tl-step"><div class="tl-step-top"><b>01</b><span>Step</span></div><h3>Contain</h3><p>Disconnect Wi‑Fi if malware may be running. Unplug Ethernet. Pause syncing shared drives.</p></li>
+          <li class="tl-step"><div class="tl-step-top"><b>02</b><span>Step</span></div><h3>Preserve, then remove</h3><p>Note filenames and URLs for reporting, then delete the trap files and empty trash/recycle.</p></li>
+          <li class="tl-step"><div class="tl-step-top"><b>03</b><span>Step</span></div><h3>Scan deeply</h3><p>Run your OS full scan plus a second-opinion scanner. Reboot and scan again if anything was found.</p></li>
+          <li class="tl-step"><div class="tl-step-top"><b>04</b><span>Step</span></div><h3>Rotate secrets</h3><p>Change passwords from a clean device. Revoke sessions, app passwords, and API tokens.</p></li>
+          <li class="tl-step"><div class="tl-step-top"><b>05</b><span>Step</span></div><h3>Hunt persistence</h3><p>Check startup items, browser extensions, forwarding rules, and unknown remote-access apps.</p></li>
+          <li class="tl-step"><div class="tl-step-top"><b>06</b><span>Step</span></div><h3>Watch the aftermath</h3><p>Monitor bank and email alerts for a week. If this is a work device, escalate to IT with your notes.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-slim">
+      <a class="brand" href="/" aria-label="BluntX home">
+        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
+        <span>BluntX</span>
+      </a>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
+        <a href="/extension.html">Extension</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/how.html">How it works</a>
+        <a href="/whitepaper.html">Whitepaper</a>
+        <a href="/SECURITY.md">Security</a>
+        <a href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">@BluntXfun</a>
+      </nav>
+      <p class="foot-credit">Educational heuristics only — not antivirus, not legal advice, and not a license to probe systems you do not own. Inspections run in your browser; nothing is uploaded.</p>
+      <p class="foot-legal">Not financial advice. Digital assets are volatile; only invest what you can afford to lose.</p>
+      <p class="foot-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="drawer-head">
+      <a class="brand" href="/" aria-label="BluntX home">
+        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
+        <span>BluntX</span>
+      </a>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <nav class="drawer-nav" aria-label="Site pages">
+      <a href="/">Scanner</a>
+      <a href="/traplight/">Traplight</a>
+      <a href="/extension.html">Extension</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+    <div class="drawer-foot">
+      <a class="nav-cta" href="#inspect">Inspect a sample</a>
+    </div>
+  </aside>
+</body>
+</html>

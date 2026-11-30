@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.dexscreener.com https://dd.dexscreener.com; font-src 'self'; connect-src 'self' https://api.dexscreener.com https://api.rugcheck.xyz https://api.gopluslabs.io https://api.honeypot.is https://public.rpc.solanavibestation.com https://solana.api.pocket.network https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com https://ethereum-rpc.publicnode.com https://bsc-rpc.publicnode.com https://base-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://optimism-rpc.publicnode.com https://avalanche-c-chain-rpc.publicnode.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>BluntX — Token risk checker for any chain</title>
+  <title>BluntX Scanner — Token risk checker for any chain</title>
   <meta name="description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
-  <meta name="theme-color" content="#07090a">
+  <meta name="theme-color" content="#eef5e8">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — Check any coin before you buy">
   <meta property="og:description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
@@ -23,9 +23,10 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BluntX">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="preload" href="/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
   <script src="/framebuster.js"></script>
   <script src="/core.js" defer></script>
@@ -35,7 +36,7 @@
   <a class="skip" href="#mint">Skip to checker</a>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6ff3b"/><stop offset="1" stop-color="#22e584"/></linearGradient>
+      <linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8a28"/><stop offset="1" stop-color="#c6ef4a"/></linearGradient>
     </defs>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/></symbol>
     <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
@@ -60,31 +61,67 @@
     <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
   </svg>
 
-  <header class="nav">
-    <div class="wrap nav-in">
+  <header class="nav" id="site-nav">
+    <div class="nav-in">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="30" height="30"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <nav class="links-nav" aria-label="Main">
-        <a href="/">Check</a>
-        <a href="/how.html">How it works</a>
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
         <a href="/extension.html">Extension</a>
         <a href="/faq.html">FAQ</a>
-        <a href="/whitepaper.html">Whitepaper</a>
       </nav>
-      <a class="xbtn" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (@BluntXfun)"><svg class="ico"><use href="#i-x"/></svg><span>@BluntXfun</span></a>
-      <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
-      </button>
+      <div class="nav-end">
+        <a class="nav-cta" href="#mint">Check a token</a>
+        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero hero-atmosphere">
+      <svg class="hero-web" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <radialGradient id="beam" cx="72%" cy="38%" r="45%">
+            <stop offset="0%" stop-color="#d7f56a" stop-opacity="0.55"/>
+            <stop offset="45%" stop-color="#9fd0a8" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#9fd0a8" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="web" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#16352c" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#16352c" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#beam)"/>
+        <g class="web-lines" stroke="url(#web)" stroke-width="1.2" fill="none">
+          <path d="M120 140 L420 260 L710 120 L980 300 L1320 180"/>
+          <path d="M80 420 L360 510 L640 390 L920 560 L1280 430"/>
+          <path d="M200 720 L480 610 L760 740 L1040 620 L1360 760"/>
+          <path d="M420 260 L360 510 L480 610"/>
+          <path d="M710 120 L640 390 L760 740"/>
+          <path d="M980 300 L920 560 L1040 620"/>
+        </g>
+        <g>
+          <circle class="trap-node" cx="420" cy="260" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="710" cy="120" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="980" cy="300" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="360" cy="510" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="640" cy="390" r="4.5" fill="#c6ef4a"/>
+          <circle class="trap-node" cx="920" cy="560" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="480" cy="610" r="7" fill="#16352c"/>
+          <circle class="trap-node" cx="760" cy="740" r="4.5" fill="#16352c"/>
+          <circle class="trap-node" cx="1040" cy="620" r="4.5" fill="#16352c"/>
+        </g>
+        <ellipse class="light-pulse" cx="1040" cy="340" rx="160" ry="90" fill="#e8f7b0"/>
+      </svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span>Token risk checker · Any chain</p>
+          <p class="eyebrow">BluntX Scanner</p>
+          <p class="wordmark">Scanner</p>
           <h1>Check any coin <span class="accent">before you buy.</span></h1>
           <p class="lead">Paste a token address or a token page link. Get a <b class="g">Low risk</b>, <b class="y">Caution</b> or <b class="r">High risk</b> rating, a points score and plain-English findings in seconds.</p>
 
@@ -129,8 +166,10 @@
             <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Published methodology</li>
           </ul>
           <p class="hero-links">
-            <a href="/how.html">How it works <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/extension.html">Extension <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a href="/how.html">How it works</a>
             <a href="/how.html#scoring">Scoring rules</a>
+            <a href="/whitepaper.html">Whitepaper</a>
             <button type="button" class="sample-toggle" id="sample-toggle" aria-controls="sample" aria-expanded="false">Sample</button>
           </p>
         </div>
@@ -197,13 +236,14 @@
     <div class="wrap foot-slim">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="/">Check</a>
-        <a href="/how.html">How it works</a>
+        <a href="/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
         <a href="/extension.html">Extension</a>
         <a href="/faq.html">FAQ</a>
+        <a href="/how.html">How it works</a>
         <a href="/whitepaper.html">Whitepaper</a>
         <a href="/SECURITY.md">Security</a>
         <a href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">@BluntXfun</a>
@@ -219,18 +259,17 @@
     <div class="drawer-head">
       <a class="brand" href="/" aria-label="BluntX home">
         <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>Blunt<b>X</b></span>
+        <span>BluntX</span>
       </a>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
         <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
     </div>
     <nav class="drawer-nav" aria-label="Site pages">
-      <a href="/">Check</a>
-      <a href="/how.html">How it works</a>
+      <a href="/">Scanner</a>
+      <a href="/traplight/">Traplight</a>
       <a href="/extension.html">Extension</a>
       <a href="/faq.html">FAQ</a>
-      <a href="/whitepaper.html">Whitepaper</a>
     </nav>
     <div class="drawer-foot">
       <a class="xbtn" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (@BluntXfun)"><svg class="ico"><use href="#i-x"/></svg><span>@BluntXfun</span></a>
