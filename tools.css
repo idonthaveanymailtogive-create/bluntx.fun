@@ -1,0 +1,176 @@
+/* Scanner and Traplight surfaces on the homepage palette.
+   Loaded after style.css and site.css. Does not change behavior. */
+
+body.bx-tool{
+  --mist:var(--bg);
+  --paper:var(--bg-2);
+  --ink:var(--text);
+  --ink-soft:var(--muted);
+  --signal:var(--accent);
+  --signal-deep:var(--accent-text);
+  --bg2:var(--bg-2);
+  --panel:var(--bg-2);
+  --panel2:color-mix(in srgb, var(--text) 6%, var(--bg));
+  --ok-soft:color-mix(in srgb, var(--ok) 16%, var(--bg-2));
+  --warn-soft:color-mix(in srgb, var(--warn) 18%, var(--bg-2));
+  --danger-soft:color-mix(in srgb, var(--bad) 16%, var(--bg-2));
+  --ok-bg:var(--ok-soft);
+  --warn-bg:var(--warn-soft);
+  --bad-bg:var(--danger-soft);
+  --ok-line:color-mix(in srgb, var(--ok) 42%, transparent);
+  --warn-line:color-mix(in srgb, var(--warn) 42%, transparent);
+  --bad-line:color-mix(in srgb, var(--bad) 42%, transparent);
+  --danger:var(--bad);
+  --g:var(--ok);
+  --y:var(--warn);
+  --r:var(--bad);
+}
+body.bx-tool .bx-tool-page{padding:5.75rem 0 3.5rem}
+body.bx-tool .bx-tool-intro{margin:0 0 1.1rem;max-width:40rem}
+body.bx-tool .bx-tool-intro h1{
+  font-size:1.35rem;font-weight:650;letter-spacing:-.03em;line-height:1.2;margin:0 0 .35rem;
+}
+body.bx-tool .bx-tool-intro p{margin:0;color:var(--muted);font-size:.98rem;line-height:1.5}
+body.bx-tool .bx-tool-checks{margin-top:.4rem;color:var(--faint);font-size:.8rem}
+
+/* checker */
+body.bx-tool .checker,
+body.bx-tool .card,
+body.bx-tool .result-card,
+body.bx-tool .mock,
+body.bx-tool .tl-card,
+body.bx-tool .tl-detail,
+body.bx-tool .tl-habit{
+  background:var(--bg-2);
+  color:var(--text);
+  border-color:color-mix(in srgb, var(--accent) 26%, var(--line));
+  box-shadow:none;
+}
+body.bx-tool .checker{border-radius:1rem;padding:1rem}
+body.bx-tool input,
+body.bx-tool select,
+body.bx-tool textarea{
+  background-color:var(--bg);
+  color:var(--text);
+  border-color:var(--line-strong);
+}
+body.bx-tool select{background-color:var(--bg)}
+body.bx-tool input::placeholder,
+body.bx-tool textarea::placeholder{color:var(--faint)}
+body.bx-tool input:focus,
+body.bx-tool select:focus,
+body.bx-tool textarea:focus{
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+body.bx-tool #go,
+body.bx-tool .tl-btn,
+body.bx-tool .tl-btn.signal{
+  background:var(--pill);
+  color:var(--pill-text);
+  border:0;
+}
+body.bx-tool #go:hover,
+body.bx-tool .tl-btn:hover,
+body.bx-tool .tl-btn.signal:hover{background:var(--pill-hover);color:var(--pill-text);transform:none}
+body.bx-tool .tl-btn.ghost,
+body.bx-tool .tl-btn.line{
+  background:transparent;
+  color:var(--text);
+  border:1px solid var(--line-strong);
+}
+body.bx-tool .tl-btn.ghost:hover,
+body.bx-tool .tl-btn.line:hover{background:color-mix(in srgb, var(--text) 6%, transparent);color:var(--text)}
+body.bx-tool .ex,
+body.bx-tool .sample-toggle,
+body.bx-tool .tl-chip{
+  background:var(--bg);
+  color:var(--text);
+  border-color:var(--line-strong);
+}
+body.bx-tool .ex:hover,
+body.bx-tool .sample-toggle:hover,
+body.bx-tool .sample-toggle[aria-expanded="true"],
+body.bx-tool .tl-chip:hover,
+body.bx-tool .links a:hover{
+  background:color-mix(in srgb, var(--accent) 14%, var(--bg-2));
+  color:var(--text);
+  border-color:var(--accent);
+}
+body.bx-tool .trust{color:var(--muted);margin-top:1rem}
+body.bx-tool .hero-links{margin-top:.85rem}
+body.bx-tool .hero-links a{color:var(--muted);font-weight:550;text-decoration:none}
+body.bx-tool .hero-links a:hover{color:var(--text)}
+body.bx-tool .mock-bar{background:var(--bg);border-bottom-color:var(--line)}
+body.bx-tool .disclaimer,.body.bx-tool .hint,.body.bx-tool .src{color:var(--muted)}
+
+/* report: keep the score readable, drop the white cards and lime wash */
+body.bx-tool .rp-sum,
+body.bx-tool .rp-sum.green,
+body.bx-tool .rp-sum.yellow,
+body.bx-tool .rp-sum.red{
+  background:var(--bg);
+  border-color:var(--line);
+}
+body.bx-tool .rp-sum.green{border-color:var(--ok-line)}
+body.bx-tool .rp-sum.yellow{border-color:var(--warn-line)}
+body.bx-tool .rp-sum.red{border-color:var(--bad-line)}
+body.bx-tool .rp-verdict{font-size:clamp(1.55rem, 2.4vw, 2rem)}
+body.bx-tool .rp-badge.ok{background:#146b3a;color:#fff}
+body.bx-tool .rp-badge.warn{background:#8a5a10;color:#fff}
+body.bx-tool .rp-badge.bad{background:#9d342c;color:#fff}
+body.bx-tool .g-dot{fill:var(--bg-2)}
+body.bx-tool .rp-card,
+body.bx-tool .rp-stat,
+body.bx-tool .rp-conf{background:var(--bg-2);color:var(--text)}
+
+/* traplight */
+body.bx-tool .tl-section{padding:1.25rem 0 2rem}
+body.bx-tool #inspect{padding-top:0}
+body.bx-tool .tl-h2{font-size:1.2rem;font-weight:650;letter-spacing:-.02em;line-height:1.25}
+body.bx-tool .tl-lead{font-size:.95rem;margin:.45rem 0 0;color:var(--muted)}
+body.bx-tool .tl-kicker{letter-spacing:.12em;font-size:.75rem;color:var(--accent-text)}
+body.bx-tool .tl-split{margin-top:1rem;gap:1rem}
+body.bx-tool .tl-textarea{min-height:9rem;background:var(--bg);color:var(--text)}
+body.bx-tool .tl-paper,
+body.bx-tool .tl-mist{background:transparent}
+body.bx-tool .tl-cleanup{
+  background:transparent;color:var(--text);padding:1.5rem 0 2.5rem;
+}
+body.bx-tool .tl-cleanup .tl-h2,
+body.bx-tool .tl-cleanup .tl-kicker,
+body.bx-tool .tl-step h3,
+body.bx-tool .tl-step-top b{color:var(--text)}
+body.bx-tool .tl-cleanup .tl-lead,
+body.bx-tool .tl-step p,
+body.bx-tool .tl-step-top span{color:var(--muted)}
+body.bx-tool .tl-step{
+  background:var(--bg-2);
+  border:1px solid var(--line);
+  color:var(--text);
+}
+body.bx-tool .tl-step-top b{font-size:1.15rem;color:var(--accent-text)}
+body.bx-tool .tl-steps{margin-top:1.1rem}
+body.bx-tool .tl-trap{
+  background:var(--bg);
+  color:var(--text);
+  border:1px solid var(--line);
+}
+body.bx-tool .tl-trap:hover{background:color-mix(in srgb, var(--text) 5%, var(--bg-2))}
+body.bx-tool .tl-trap.is-on{background:var(--pill);color:var(--pill-text);border-color:transparent}
+body.bx-tool .tl-trap.is-on .tl-trap-row span{color:var(--accent)}
+body.bx-tool .tl-detail h3{font-size:1.25rem}
+body.bx-tool .tl-habit .n{font-size:1.15rem;color:var(--accent-text)}
+body.bx-tool .tl-cols li{border-left-color:var(--accent)}
+body.bx-tool .tl-atlas,
+body.bx-tool .tl-habits{margin-top:1.1rem}
+body.bx-tool .tl-finding h3{font-family:var(--sans)}
+@media (min-width:640px){
+  body.bx-tool .tl-section,
+  body.bx-tool .tl-cleanup{padding:2.25rem 0}
+}
+@media (max-width:720px){
+  body.bx-tool .rp-sum{grid-template-columns:1fr}
+  body.bx-tool .rp-stats{grid-template-columns:1fr 1fr}
+  body.bx-tool .rp-cards{grid-template-columns:1fr}
+}
