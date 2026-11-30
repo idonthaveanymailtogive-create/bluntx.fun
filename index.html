@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.dexscreener.com https://dd.dexscreener.com; font-src 'self'; connect-src 'self' https://api.dexscreener.com https://api.rugcheck.xyz https://api.gopluslabs.io https://api.honeypot.is https://public.rpc.solanavibestation.com https://solana.api.pocket.network https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com https://ethereum-rpc.publicnode.com https://bsc-rpc.publicnode.com https://base-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://optimism-rpc.publicnode.com https://avalanche-c-chain-rpc.publicnode.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>BluntX Scanner — Token risk checker for any chain</title>
-  <meta name="description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
-  <meta name="theme-color" content="#eef5e8">
+  <title>BluntX — See the risk before you buy</title>
+  <meta name="description" content="Privacy-first security and market intelligence for Web3. No wallet, no account. Paste a token address to open the BluntX scanner.">
+  <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BluntX — Check any coin before you buy">
-  <meta property="og:description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
+  <meta property="og:title" content="BluntX — See the risk before you buy">
+  <meta property="og:description" content="Privacy-first security and market intelligence for Web3. No wallet, no account.">
   <meta property="og:url" content="https://bluntx.fun/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -23,257 +23,272 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="BluntX">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site.css">
   <script src="/framebuster.js"></script>
-  <script src="/core.js" defer></script>
-  <script src="/app.js" defer></script>
+  <script src="/site.js"></script>
 </head>
-<body>
-  <a class="skip" href="#mint">Skip to checker</a>
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="bxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f8a28"/><stop offset="1" stop-color="#c6ef4a"/></linearGradient>
-    </defs>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/></symbol>
-    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
-    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M4 12h16"/></symbol>
-    <symbol id="i-report" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
-    <symbol id="i-freeze" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/></symbol>
-    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5.5 6.5-5.5s5.7 2.1 6.5 5.5M16 4.6a3.5 3.5 0 010 6.8M18 14.8c1.8.7 3 2.5 3.5 5.2"/></symbol>
-    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 6.4 6 11a6 6 0 01-12 0c0-4.6 6-11 6-11z"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></symbol>
-    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
-    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0112 6c5 0 9 6 9 6a16 16 0 01-2.7 3.3M6.3 7.6C4.2 9.1 3 12 3 12s4 6 9 6c1.5 0 2.9-.4 4.1-1"/><path d="M9.9 10a3 3 0 004.2 4.2"/></symbol>
-    <symbol id="i-wallet-off" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12.5h2M3 3l18 18"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5M8 7h7"/></symbol>
-    <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 014 0v2h4v4h-2a2 2 0 000 4h2v4h-4v-2a2 2 0 00-4 0v2H6v-4H4a2 2 0 010-4h2V6h4z"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path class="fill" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  </svg>
-
-  <header class="nav" id="site-nav">
-    <div class="nav-in">
-      <a class="brand" href="/" aria-label="BluntX home">
-        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="30" height="30"><span class="scan"></span></span>
-        <span>BluntX</span>
+<body class="bx-site">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="bx-nav" id="bx-nav">
+    <div class="bx-nav-in">
+      <a class="bx-brand" href="/" aria-label="BluntX home">
+        <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="bx-brand-name">BLUNT<span>X</span></span>
       </a>
-      <nav class="links-nav" aria-label="Main">
-        <a href="/">Scanner</a>
+      <nav class="bx-links" aria-label="Main">
+        <a href="/scanner/">Scanner</a>
         <a href="/traplight/">Traplight</a>
+        <a href="/#tools">Tools</a>
         <a href="/extension.html">Extension</a>
-        <a href="/faq.html">FAQ</a>
+        <a href="/faq.html">About</a>
       </nav>
-      <div class="nav-end">
-        <a class="nav-cta" href="#mint">Check a token</a>
-        <button type="button" class="menu-toggle" id="menu-btn" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
-          <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+      <div class="bx-nav-end">
+        <button type="button" class="bx-theme" id="bx-theme" aria-label="Switch to light theme">
+          <svg class="bx-icon bx-icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
+          </svg>
+          <svg class="bx-icon bx-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/>
+          </svg>
         </button>
+        <a class="bx-launch" href="/scanner/"><span class="bx-launch-full">Launch App</span><span class="bx-launch-short">Scan</span></a>
+        <details class="bx-drawer" id="bx-drawer">
+          <summary class="bx-menu" id="bx-menu" aria-controls="bx-panel" aria-expanded="false" aria-label="Open menu">
+            <span class="bx-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <div class="bx-drawer-layer">
+            <button type="button" class="bx-scrim" id="bx-scrim" aria-label="Close menu"></button>
+            <div class="bx-panel" id="bx-panel" role="dialog" aria-modal="true" aria-label="Menu">
+              <div class="bx-panel-top">
+                <a class="bx-brand" href="/" aria-label="BluntX home">
+                  <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="bx-brand-name">BLUNT<span>X</span></span>
+                </a>
+                <button type="button" class="bx-panel-close" id="bx-panel-close" aria-label="Close menu">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+              <nav aria-label="Mobile">
+                <a href="/scanner/">Scanner</a>
+                <a href="/traplight/">Traplight</a>
+                <a href="/#tools">Tools</a>
+                <a href="/extension.html">Extension</a>
+                <a href="/faq.html">About</a>
+              </nav>
+              <a class="bx-launch bx-launch-block" href="/scanner/">Launch App</a>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero hero-atmosphere">
-      <svg class="hero-web" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <radialGradient id="beam" cx="72%" cy="38%" r="45%">
-            <stop offset="0%" stop-color="#d7f56a" stop-opacity="0.55"/>
-            <stop offset="45%" stop-color="#9fd0a8" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#9fd0a8" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="web" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#16352c" stop-opacity="0.08"/>
-            <stop offset="100%" stop-color="#16352c" stop-opacity="0.22"/>
-          </linearGradient>
-        </defs>
-        <rect width="1440" height="900" fill="url(#beam)"/>
-        <g class="web-lines" stroke="url(#web)" stroke-width="1.2" fill="none">
-          <path d="M120 140 L420 260 L710 120 L980 300 L1320 180"/>
-          <path d="M80 420 L360 510 L640 390 L920 560 L1280 430"/>
-          <path d="M200 720 L480 610 L760 740 L1040 620 L1360 760"/>
-          <path d="M420 260 L360 510 L480 610"/>
-          <path d="M710 120 L640 390 L760 740"/>
-          <path d="M980 300 L920 560 L1040 620"/>
-        </g>
-        <g>
-          <circle class="trap-node" cx="420" cy="260" r="7" fill="#16352c"/>
-          <circle class="trap-node" cx="710" cy="120" r="4.5" fill="#16352c"/>
-          <circle class="trap-node" cx="980" cy="300" r="4.5" fill="#16352c"/>
-          <circle class="trap-node" cx="360" cy="510" r="7" fill="#16352c"/>
-          <circle class="trap-node" cx="640" cy="390" r="4.5" fill="#c6ef4a"/>
-          <circle class="trap-node" cx="920" cy="560" r="4.5" fill="#16352c"/>
-          <circle class="trap-node" cx="480" cy="610" r="7" fill="#16352c"/>
-          <circle class="trap-node" cx="760" cy="740" r="4.5" fill="#16352c"/>
-          <circle class="trap-node" cx="1040" cy="620" r="4.5" fill="#16352c"/>
-        </g>
-        <ellipse class="light-pulse" cx="1040" cy="340" rx="160" ry="90" fill="#e8f7b0"/>
-      </svg>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">BluntX Scanner</p>
-          <p class="wordmark">Scanner</p>
-          <h1>Check any coin <span class="accent">before you buy.</span></h1>
-          <p class="lead">Paste a token address or a token page link. Get a <b class="g">Low risk</b>, <b class="y">Caution</b> or <b class="r">High risk</b> rating, a points score and plain-English findings in seconds.</p>
-
-          <form id="form" class="checker" autocomplete="off" novalidate>
-            <label for="mint" class="sr">Token address or link</label>
-            <div class="field">
-              <svg class="ico field-ico" aria-hidden="true"><use href="#i-scan"/></svg>
-              <input id="mint" name="mint" maxlength="300" inputmode="text" autocapitalize="off" autocorrect="off" placeholder="Paste a token address or link" spellcheck="false" required>
-            </div>
-            <div class="field-row">
-              <label for="chain" class="sr">Chain</label>
-              <select id="chain" aria-label="Chain">
-                <option value="auto">Auto-detect chain</option>
-                <option value="solana">Solana</option><option value="ethereum">Ethereum</option><option value="base">Base</option>
-                <option value="bsc">BNB Chain</option><option value="arbitrum">Arbitrum</option><option value="polygon">Polygon</option>
-                <option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="sonic">Sonic</option>
-                <option value="blast">Blast</option><option value="linea">Linea</option><option value="abstract">Abstract</option>
-                <option value="berachain">Berachain</option><option value="tron">Tron</option><option value="sui">Sui</option>
-                <option value="ton">TON</option><option value="hyperliquid">Hyperliquid</option><option value="aptos">Aptos</option>
-              </select>
-              <button id="go" type="submit">Check token <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            </div>
-            <p class="hint">Try:
-              <button type="button" class="ex" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
-              <button type="button" class="ex" data-mint="9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump">Fartcoin (pump.fun)</button>
-              <button type="button" class="ex" data-mint="0x6982508145454Ce325dDbE47a25d4ec3d2311933">PEPE (ETH)</button>
-              <button type="button" class="ex" data-mint="0x532f27101965dd16442E59d40670FaF5eBB142E4">BRETT (Base)</button>
-            </p>
-          </form>
-
-          <section class="result" id="result" hidden aria-live="polite">
-            <div class="card result-card">
-              <div id="out"></div>
-              <p class="disclaimer">Not financial advice. Scores are automated signals, not guarantees. Always do your own research.</p>
-            </div>
-          </section>
-
-          <ul class="trust">
-            <li><svg class="ico" aria-hidden="true"><use href="#i-wallet-off"/></svg>No wallet connection</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>No account</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg>No data stored</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Published methodology</li>
-          </ul>
-          <p class="hero-links">
-            <a href="/extension.html">Extension <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a href="/how.html">How it works</a>
-            <a href="/how.html#scoring">Scoring rules</a>
-            <a href="/whitepaper.html">Whitepaper</a>
-            <button type="button" class="sample-toggle" id="sample-toggle" aria-controls="sample" aria-expanded="false">Sample</button>
-          </p>
+  <main id="content">
+    <section class="bx-hero" aria-labelledby="bx-title">
+      <div class="bx-wrap">
+        <p class="bx-pill"><i aria-hidden="true"></i> Privacy-first • No wallet • On-chain</p>
+        <div class="bx-hero-grid">
+          <div class="bx-copy">
+            <p class="bx-wordmark">BLUNT<span>X</span></p>
+            <h1 id="bx-title">See the risk before you buy.</h1>
+            <p class="bx-sub">Privacy-first security and market intelligence for Web3.</p>
+          </div>
+          <div class="bx-visual">
+            <svg class="bx-shield" viewBox="0 0 520 540" role="img" aria-labelledby="bx-shield-title">
+              <title id="bx-shield-title">Silver shield with an X, over a network globe</title>
+              <defs>
+                <linearGradient id="bx-metal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f7f8f8"/>
+                  <stop offset="0.28" stop-color="#c5ccd2"/>
+                  <stop offset="0.5" stop-color="#8e979f"/>
+                  <stop offset="0.68" stop-color="#f4f6f7"/>
+                  <stop offset="1" stop-color="#9aa3ab"/>
+                </linearGradient>
+                <clipPath id="bx-globe-clip"><circle cx="260" cy="372" r="146"/></clipPath>
+              </defs>
+              <g class="bx-shield-art">
+                <ellipse class="bx-ground" cx="260" cy="478" rx="132" ry="16"/>
+                <g clip-path="url(#bx-globe-clip)">
+                  <circle class="bx-globe-fill" cx="260" cy="372" r="146"/>
+                  <g class="bx-globe-line">
+                    <ellipse cx="260" cy="372" rx="146" ry="42"/>
+                    <ellipse cx="260" cy="372" rx="146" ry="92"/>
+                    <ellipse cx="260" cy="330" rx="146" ry="28"/>
+                    <ellipse cx="260" cy="414" rx="146" ry="28"/>
+                    <ellipse cx="260" cy="372" rx="36" ry="146"/>
+                    <ellipse cx="260" cy="372" rx="78" ry="146"/>
+                    <ellipse cx="260" cy="372" rx="118" ry="146"/>
+                    <path d="M150 300 L210 340 L250 300 L320 350 L390 310"/>
+                    <path d="M140 390 L200 360 L270 410 L340 370 L400 400"/>
+                    <path d="M210 340 L200 360 M250 300 L270 410 M320 350 L340 370"/>
+                  </g>
+                  <g>
+                    <circle class="bx-globe-node" cx="150" cy="300" r="3.2"/>
+                    <circle class="bx-globe-node" cx="210" cy="340" r="3.2"/>
+                    <circle class="bx-globe-node-accent" cx="250" cy="300" r="4"/>
+                    <circle class="bx-globe-node" cx="320" cy="350" r="3.2"/>
+                    <circle class="bx-globe-node" cx="390" cy="310" r="3"/>
+                    <circle class="bx-globe-node" cx="140" cy="390" r="3"/>
+                    <circle class="bx-globe-node" cx="200" cy="360" r="3.2"/>
+                    <circle class="bx-globe-node" cx="270" cy="410" r="3.4"/>
+                    <circle class="bx-globe-node-accent" cx="340" cy="370" r="4"/>
+                    <circle class="bx-globe-node" cx="400" cy="400" r="3"/>
+                  </g>
+                </g>
+                <circle class="bx-globe-line" cx="260" cy="372" r="146"/>
+                <path fill="url(#bx-metal)" fill-rule="evenodd" d="M260 58 408 122v132c0 92-62 156-148 186-86-30-148-94-148-186V122Z M260 80 384 136v114c0 78-52 132-124 158-72-26-124-80-124-158V136Z"/>
+                <path class="bx-shield-face" d="M260 80 384 136v114c0 78-52 132-124 158-72-26-124-80-124-158V136Z"/>
+                <ellipse class="bx-shield-gloss" cx="214" cy="128" rx="62" ry="22" transform="rotate(-18 214 128)"/>
+                <g class="bx-shield-x">
+                  <path d="M196 168 324 296"/>
+                  <path d="M324 168 196 296"/>
+                </g>
+                <ellipse class="bx-orbit" cx="260" cy="248" rx="196" ry="62" transform="rotate(-18 260 248)"/>
+                <g class="bx-orbit-spin">
+                  <ellipse class="bx-orbit-dash" cx="260" cy="248" rx="196" ry="62" transform="rotate(-18 260 248)"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="bx-scan-wrap">
+            <form class="bx-scan" id="bx-scan" action="/scanner/" method="get">
+              <label class="bx-sr" for="bx-addr">Token address</label>
+              <input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error">
+              <button type="submit">Scan</button>
+            </form>
+            <p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
+          </div>
         </div>
+
+        <ul class="bx-trust">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13.5A2.5 2.5 0 0 1 20 11v7.5H6.5A2.5 2.5 0 0 1 4 16z"/><path d="M4 8.5V7a2 2 0 0 1 2-2h11"/><path d="M15.5 14.2h2.2"/><path d="M5 5.5 19 18.5"/></svg>
+            <p class="bx-trust-title">No wallet needed</p>
+            <p>Paste an address. Nothing to connect.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <p class="bx-trust-title">No account</p>
+            <p>No sign-up, email, or password.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 19h8"/></svg>
+            <p class="bx-trust-title">Runs in your browser</p>
+            <p>Checks go straight to public data.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19"/><path d="M9 14.2 11.2 16.4 15.5 12"/></svg>
+            <p class="bx-trust-title">Evidence, not hype</p>
+            <p>Findings, with the method published.</p>
+          </li>
+        </ul>
+        <p class="bx-chains-label">Chains the scanner checks</p>
+        <ul class="bx-chains">
+          <li>Solana</li>
+          <li>Ethereum</li>
+          <li>Base</li>
+          <li>BNB Chain</li>
+          <li>Arbitrum</li>
+          <li>Polygon</li>
+          <li>Optimism</li>
+          <li>Avalanche</li>
+          <li>Sonic</li>
+          <li>Blast</li>
+          <li>Linea</li>
+          <li>Abstract</li>
+          <li>Berachain</li>
+          <li>Tron</li>
+          <li>Sui</li>
+          <li>TON</li>
+          <li>Hyperliquid</li>
+          <li>Aptos</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="bx-tools" id="tools" aria-labelledby="tools-title">
+      <div class="bx-wrap">
+        <h2 id="tools-title">Tools</h2>
+        <p class="bx-lede">Two are live. The others are not ready yet.</p>
+        <div class="bx-tool-grid">
+          <a class="bx-tool" href="/scanner/">
+            <p class="bx-kicker">Live</p>
+            <h3>BluntX Scanner</h3>
+            <p>Paste an address or a token page link. Low risk, Caution, or High risk, with the findings behind the score.</p>
+            <span class="bx-tool-go">Open scanner</span>
+          </a>
+          <a class="bx-tool" href="/traplight/">
+            <p class="bx-kicker">Live</p>
+            <h3>BluntX Traplight</h3>
+            <p>Paste a link, message, or snippet. The check runs in your browser. Nothing is uploaded.</p>
+            <span class="bx-tool-go">Open Traplight</span>
+          </a>
+        </div>
+        <h3 class="bx-soon-label">Coming soon</h3>
+        <ul class="bx-soon">
+          <li>
+            <h3>Wallet Shield</h3>
+            <p>A check for an address you are about to trust.</p>
+            <span class="bx-soon-tag">Coming soon</span>
+          </li>
+          <li>
+            <h3>Watchtower</h3>
+            <p>A watch on a token when its risk changes.</p>
+            <span class="bx-soon-tag">Coming soon</span>
+          </li>
+          <li>
+            <h3>Markets</h3>
+            <p>Liquidity, volume, and flow, without a trading screen.</p>
+            <span class="bx-soon-tag">Coming soon</span>
+          </li>
+          <li>
+            <h3>Contract Lab</h3>
+            <p>A reading of a contract's permissions before you interact.</p>
+            <span class="bx-soon-tag">Coming soon</span>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
-  <dialog id="sample" class="sample" aria-labelledby="sample-title">
-    <div class="sample-panel">
-      <figure class="mock">
-        <div class="mock-bar">
-          <span class="brand-mark sm" aria-hidden="true"><img src="/logo.svg" alt="" width="18" height="18"><span class="scan"></span></span>
-          <strong id="sample-title">BluntX report</strong>
-          <em>Sample</em>
-          <button type="button" class="sample-close" id="sample-close" aria-label="Close sample"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
-        </div>
-        <div class="mock-body">
-          <div class="rp-tok">
-            <span class="rp-ph" aria-hidden="true">EX</span>
-            <div><p class="rp-eyebrow">Token risk report</p><p class="rp-name">Example Token <span class="mut">($EXAMPLE)</span></p><span class="chip">Solana</span><span class="chip">PumpSwap</span></div>
-          </div>
-          <div class="rp-sum yellow">
-            <div class="rp-gauge">
-              <svg viewBox="0 0 200 122" role="img" aria-label="Sample score: 45 risk points, Caution">
-                <title>Sample score: 45 risk points, Caution</title>
-                <path class="g-zone ok" d="M20 100 A80 80 0 0 1 43.43 43.43"/>
-                <path class="g-zone warn" d="M43.43 43.43 A80 80 0 0 1 112.51 20.98"/>
-                <path class="g-zone bad" d="M112.51 20.98 A80 80 0 0 1 180.00 100.00"/>
-                <path class="g-val" d="M20 100 A80 80 0 0 1 87.49 20.98"/>
-                <circle class="g-dot" cx="87.49" cy="20.98" r="7"/>
-                <text class="g-tick" x="20" y="118" text-anchor="middle">0</text>
-                <text class="g-tick" x="27" y="36" text-anchor="middle">25</text>
-                <text class="g-tick" x="124" y="11" text-anchor="middle">55</text>
-                <text class="g-tick" x="180" y="118" text-anchor="middle">100+</text>
-                <text class="g-num" x="100" y="96" text-anchor="middle">45</text>
-                <text class="g-of" x="100" y="116" text-anchor="middle">RISK POINTS</text>
-              </svg>
-            </div>
-            <div>
-              <p class="rp-verdict">Caution <span class="rp-badge warn">25–54</span></p>
-              <p class="rp-lede">Some risk signals found. Review the findings below before you buy.</p>
-              <ol class="rp-why" aria-label="Main reasons">
-                <li><span class="rp-n warn">1</span><span>A group of linked wallets holds 4.2% of the supply.</span></li>
-                <li><span class="rp-n warn">2</span><span>Low liquidity ($18.4K): larger sales will move the price.</span></li>
-                <li><span class="rp-n warn">3</span><span>Early-stage token: trading started 2 days ago.</span></li>
-              </ol>
-            </div>
-          </div>
-          <article class="rp-card warn">
-            <div class="rp-card-head"><h3>Linked wallets &amp; snipers</h3><span class="rp-badge warn">Caution</span></div>
-            <ul class="rp-f">
-              <li><span class="rp-ic warn" aria-hidden="true">!</span><span>A group of linked wallets holds 4.2% of the supply.</span><span class="rp-pts">+12</span></li>
-              <li><span class="rp-ic warn" aria-hidden="true">!</span><span>6 of the 20 largest wallets hold almost identical amounts, a common sign of a bundled launch.</span><span class="rp-pts">+10</span></li>
-              <li><span class="rp-ic note" aria-hidden="true">•</span><span>No shared funding wallet found among the linked holders.</span><span></span></li>
-            </ul>
-          </article>
-        </div>
-        <figcaption>Illustration of the report layout with a made-up token. Run a check to see live data.</figcaption>
-      </figure>
-    </div>
-  </dialog>
-
-  <footer class="foot">
-    <div class="wrap foot-slim">
-      <a class="brand" href="/" aria-label="BluntX home">
-        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>BluntX</span>
-      </a>
-      <nav class="foot-nav" aria-label="Footer">
-        <a href="/">Scanner</a>
-        <a href="/traplight/">Traplight</a>
-        <a href="/extension.html">Extension</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/how.html">How it works</a>
+  <footer class="bx-foot">
+    <div class="bx-wrap bx-foot-in">
+      <div>
+        <a class="bx-brand" href="/" aria-label="BluntX home">
+          <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="bx-brand-name">BLUNT<span>X</span></span>
+        </a>
+        <p class="bx-foot-note">Privacy-first security and market intelligence for Web3.</p>
+      </div>
+      <nav class="bx-foot-nav" aria-label="Footer">
         <a href="/whitepaper.html">Whitepaper</a>
         <a href="/SECURITY.md">Security</a>
-        <a href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">@BluntXfun</a>
+        <a href="/how.html">How it works</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/scanner/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
+        <a href="/extension.html">Extension</a>
       </nav>
-      <p class="foot-credit">Data from public sources including DexScreener, RugCheck, GoPlus and Honeypot.is. BluntX is independent and not affiliated with them.</p>
-      <p class="foot-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only invest what you can afford to lose.</p>
-      <p class="foot-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
+      <a class="bx-social" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
+        <span>@bluntxfun</span>
+      </a>
+      <p class="bx-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only use what you can afford to lose.</p>
+      <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>
   </footer>
-
-  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
-  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
-    <div class="drawer-head">
-      <a class="brand" href="/" aria-label="BluntX home">
-        <span class="brand-mark" aria-hidden="true"><img src="/logo.svg" alt="" width="28" height="28"><span class="scan"></span></span>
-        <span>BluntX</span>
-      </a>
-      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
-        <svg class="ico" aria-hidden="true"><use href="#i-close"/></svg>
-      </button>
-    </div>
-    <nav class="drawer-nav" aria-label="Site pages">
-      <a href="/">Scanner</a>
-      <a href="/traplight/">Traplight</a>
-      <a href="/extension.html">Extension</a>
-      <a href="/faq.html">FAQ</a>
-    </nav>
-    <div class="drawer-foot">
-      <a class="xbtn" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (@BluntXfun)"><svg class="ico"><use href="#i-x"/></svg><span>@BluntXfun</span></a>
-    </div>
-  </aside>
 </body>
 </html>
