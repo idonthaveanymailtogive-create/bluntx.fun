@@ -377,6 +377,7 @@
 
   function normPath(p) {
     if (!p || p === '/index.html') return '/';
+    if (p === '/scanner' || p === '/scanner/' || p === '/scanner/index.html') return '/scanner/';
     if (p === '/traplight' || p === '/traplight/index.html') return '/traplight/';
     return p;
   }
