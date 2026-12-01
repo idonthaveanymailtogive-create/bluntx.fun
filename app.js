@@ -265,7 +265,7 @@
     var input = document.getElementById('mint');
     var box = document.getElementById('result');
     if (!input || !box) return;
-    var nav = document.querySelector('.nav');
+    var nav = document.querySelector('.bx-nav, .nav');
     var navH = nav ? nav.getBoundingClientRect().height : 0;
     var inputTop = input.getBoundingClientRect().top;
     var reportTop = box.getBoundingClientRect().top;
@@ -377,6 +377,7 @@
 
   function normPath(p) {
     if (!p || p === '/index.html') return '/';
+    if (p === '/scanner' || p === '/scanner/' || p === '/scanner/index.html') return '/scanner/';
     if (p === '/traplight' || p === '/traplight/index.html') return '/traplight/';
     return p;
   }
@@ -399,7 +400,7 @@
   }
 
   function initNavScroll() {
-    var nav = document.getElementById('site-nav');
+    var nav = document.getElementById('bx-nav') || document.getElementById('site-nav');
     if (!nav) return;
     function onScroll() { nav.classList.toggle('is-scrolled', window.scrollY > 12); }
     onScroll();

@@ -12,7 +12,7 @@ If something claiming to be BluntX asks for any of the above, it is not BluntX.
 
 ## How the site is hardened
 
-- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests are limited to the public data APIs the checker uses; `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`.
+- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests are limited to the public data APIs the checker uses; `object-src 'none'`, `base-uri 'self'`. `form-action` is `'none'` on the checker, Traplight, and document pages. The homepage scan form uses `form-action 'self'` so it can open the scanner.
 - No third-party scripts, fonts, analytics, trackers or CDNs. Everything is self-hosted.
 - `Referrer-Policy: no-referrer`; external links use `rel="noopener noreferrer"`.
 - API data is inserted into the page as text only, never as HTML. Links and images from API data are allowed only for known hosts over HTTPS.
