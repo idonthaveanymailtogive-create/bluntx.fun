@@ -228,7 +228,7 @@
       svg,
       el('div', { class: 'tl-ring-label' }, [
         el('b', { text: String(score) }),
-        el('span', { text: 'safety' })
+        el('span', { text: 'score' })
       ])
     ]);
   }

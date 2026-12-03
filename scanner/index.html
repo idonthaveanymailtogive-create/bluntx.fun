@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://cdn.dexscreener.com https://dd.dexscreener.com; font-src 'self'; connect-src 'self' https://api.dexscreener.com https://api.rugcheck.xyz https://api.gopluslabs.io https://api.honeypot.is https://public.rpc.solanavibestation.com https://solana.api.pocket.network https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com https://ethereum-rpc.publicnode.com https://bsc-rpc.publicnode.com https://base-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://optimism-rpc.publicnode.com https://avalanche-c-chain-rpc.publicnode.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>BluntX Scanner — Token risk checker for any chain</title>
-  <meta name="description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
+  <title>BluntX Scanner — Token risk checker</title>
+  <meta name="description" content="Paste an address for Low risk, Caution or High risk, with the findings behind the score. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos. No wallet. BluntX does not store your searches.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — Check any coin before you buy">
-  <meta property="og:description" content="Check any coin before you buy. Free token risk checker for any chain: paste an address and get Low risk, Caution or High risk with a points score and plain-English findings. No wallet, no account, no data stored.">
+  <meta property="og:description" content="Paste an address for Low risk, Caution or High risk. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos. No wallet. BluntX does not store your searches.">
   <meta property="og:url" content="https://bluntx.fun/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -128,8 +128,8 @@
     <div class="bx-wrap bx-tool-page">
       <div class="bx-tool-intro">
         <h1>Scanner</h1>
-        <p>Paste an address or a token page link. You get Low risk, Caution, or High risk, with the points behind the score.</p>
-        <p class="bx-tool-checks">Honeypot and sell tax · Liquidity · Holders · Contract permissions</p>
+        <p>Paste an address or a token page link. You get Low risk, Caution, or High risk, with the points behind the score. A rating is a signal, not a guarantee of safety or of complete accuracy.</p>
+        <p class="bx-tool-checks">Honeypot and sell tax · Liquidity · Holders · Contract permissions, where a full check is available</p>
       </div>
 
 <form id="form" class="checker" autocomplete="off" novalidate>
@@ -142,15 +142,24 @@
               <label for="chain" class="sr">Chain</label>
               <select id="chain" aria-label="Chain">
                 <option value="auto">Auto-detect chain</option>
-                <option value="solana">Solana</option><option value="ethereum">Ethereum</option><option value="base">Base</option>
-                <option value="bsc">BNB Chain</option><option value="arbitrum">Arbitrum</option><option value="polygon">Polygon</option>
-                <option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="sonic">Sonic</option>
-                <option value="blast">Blast</option><option value="linea">Linea</option><option value="abstract">Abstract</option>
-                <option value="berachain">Berachain</option><option value="tron">Tron</option><option value="sui">Sui</option>
-                <option value="ton">TON</option><option value="hyperliquid">Hyperliquid</option><option value="aptos">Aptos</option>
+                <optgroup label="Full check">
+                  <option value="solana">Solana</option><option value="ethereum">Ethereum</option><option value="base">Base</option>
+                  <option value="bsc">BNB Chain</option><option value="arbitrum">Arbitrum</option><option value="polygon">Polygon</option>
+                  <option value="optimism">Optimism</option><option value="avalanche">Avalanche</option><option value="sonic">Sonic</option>
+                  <option value="blast">Blast</option><option value="linea">Linea</option><option value="abstract">Abstract</option>
+                  <option value="berachain">Berachain</option><option value="tron">Tron</option><option value="sui">Sui</option>
+                </optgroup>
+                <optgroup label="Market data only">
+                  <option value="ton">TON</option><option value="hyperliquid">Hyperliquid</option><option value="aptos">Aptos</option>
+                </optgroup>
               </select>
               <button id="go" type="submit">Check token <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             </div>
+            <p class="chain-cover">
+              <span><span class="bx-badge">Full check</span> Solana, EVM chains, Tron, Sui</span>
+              <span><span class="bx-badge">Market data only</span> TON, Hyperliquid, Aptos</span>
+            </p>
+            <p class="chain-note">Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check).</p>
             <p class="hint">Try:
               <button type="button" class="ex" data-mint="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263">BONK</button>
               <button type="button" class="ex" data-mint="9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump">Fartcoin (pump.fun)</button>
@@ -162,16 +171,17 @@
           <section class="result" id="result" hidden aria-live="polite">
             <div class="card result-card">
               <div id="out"></div>
-              <p class="disclaimer">Not financial advice. Scores are automated signals, not guarantees. Always do your own research.</p>
+              <p class="disclaimer">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Always do your own research.</p>
             </div>
           </section>
 
           <ul class="trust">
             <li><svg class="ico" aria-hidden="true"><use href="#i-wallet-off"/></svg>No wallet connection</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>No account</li>
-            <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg>No data stored</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-eye-off"/></svg>Not stored by BluntX</li>
             <li><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg>Published methodology</li>
           </ul>
+          <p class="privacy-note">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
           
 <p class="hero-links">
             <a href="/extension.html">Extension <svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -248,7 +258,7 @@
           </svg>
           <span class="bx-brand-name">BLUNT<span>X</span></span>
         </a>
-        <p class="bx-foot-note">Privacy-first security and market intelligence for Web3.</p>
+        <p class="bx-foot-note">Security and market checks for Web3.</p>
       </div>
       <nav class="bx-foot-nav" aria-label="Footer">
         <a href="/whitepaper.html">Whitepaper</a>
@@ -263,7 +273,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
         <span>@bluntxfun</span>
       </a>
-      <p class="bx-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only use what you can afford to lose.</p>
+      <p class="bx-privacy">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
+      <p class="bx-legal">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Digital assets are volatile; only use what you can afford to lose.</p>
       <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>
   </footer>

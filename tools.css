@@ -98,6 +98,12 @@ body.bx-tool .links a:hover{
   border-color:var(--accent);
 }
 body.bx-tool .trust{color:var(--muted);margin-top:1rem}
+body.bx-tool .chain-cover{
+  display:flex;flex-wrap:wrap;gap:.4rem .85rem;align-items:center;
+  margin:.7rem 2px 0;color:var(--muted);font-size:.8rem;line-height:1.45;
+}
+body.bx-tool .chain-note{margin:.45rem 2px 0;color:var(--muted);font-size:.82rem;line-height:1.5}
+body.bx-tool .privacy-note{margin:1rem 0 0;color:var(--muted);font-size:.84rem;line-height:1.55;max-width:46rem}
 body.bx-tool .hero-links{margin-top:.85rem}
 body.bx-tool .hero-links a{color:var(--muted);font-weight:550;text-decoration:none}
 body.bx-tool .hero-links a:hover{color:var(--text)}

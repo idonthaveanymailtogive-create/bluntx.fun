@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <title>BluntX — See the risk before you buy</title>
-  <meta name="description" content="Privacy-first security and market intelligence for Web3. No wallet, no account. Paste a token address to open the BluntX scanner.">
+  <meta name="description" content="No wallet, no account. Paste a token address. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — See the risk before you buy">
-  <meta property="og:description" content="Privacy-first security and market intelligence for Web3. No wallet, no account.">
+  <meta property="og:description" content="No wallet, no account. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos.">
   <meta property="og:url" content="https://bluntx.fun/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -96,12 +96,12 @@
   <main id="content">
     <section class="bx-hero" aria-labelledby="bx-title">
       <div class="bx-wrap">
-        <p class="bx-pill"><i aria-hidden="true"></i> Privacy-first • No wallet • On-chain</p>
+        <p class="bx-pill"><i aria-hidden="true"></i> No wallet • No account • In your browser</p>
         <div class="bx-hero-grid">
           <div class="bx-copy">
             <p class="bx-wordmark">BLUNT<span>X</span></p>
             <h1 id="bx-title">See the risk before you buy.</h1>
-            <p class="bx-sub">Privacy-first security and market intelligence for Web3.</p>
+            <p class="bx-sub">Security and market checks for Web3.</p>
           </div>
           <div class="bx-visual">
             <svg class="bx-shield" viewBox="0 0 520 540" role="img" aria-labelledby="bx-shield-title">
@@ -184,7 +184,7 @@
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 19h8"/></svg>
             <p class="bx-trust-title">Runs in your browser</p>
-            <p>Checks go straight to public data.</p>
+            <p>Public providers receive the address and your IP.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19"/><path d="M9 14.2 11.2 16.4 15.5 12"/></svg>
@@ -193,26 +193,37 @@
           </li>
         </ul>
         <p class="bx-chains-label">Chains the scanner checks</p>
-        <ul class="bx-chains">
-          <li>Solana</li>
-          <li>Ethereum</li>
-          <li>Base</li>
-          <li>BNB Chain</li>
-          <li>Arbitrum</li>
-          <li>Polygon</li>
-          <li>Optimism</li>
-          <li>Avalanche</li>
-          <li>Sonic</li>
-          <li>Blast</li>
-          <li>Linea</li>
-          <li>Abstract</li>
-          <li>Berachain</li>
-          <li>Tron</li>
-          <li>Sui</li>
-          <li>TON</li>
-          <li>Hyperliquid</li>
-          <li>Aptos</li>
-        </ul>
+        <p class="bx-chain-note">Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check).</p>
+        <div class="bx-chain-groups">
+          <div class="bx-chain-group">
+            <p class="bx-chain-kind"><span class="bx-badge">Full check</span></p>
+            <ul class="bx-chains" aria-label="Full contract safety check">
+              <li>Solana</li>
+              <li>Ethereum</li>
+              <li>Base</li>
+              <li>BNB Chain</li>
+              <li>Arbitrum</li>
+              <li>Polygon</li>
+              <li>Optimism</li>
+              <li>Avalanche</li>
+              <li>Sonic</li>
+              <li>Blast</li>
+              <li>Linea</li>
+              <li>Abstract</li>
+              <li>Berachain</li>
+              <li>Tron</li>
+              <li>Sui</li>
+            </ul>
+          </div>
+          <div class="bx-chain-group">
+            <p class="bx-chain-kind"><span class="bx-badge">Market data only</span></p>
+            <ul class="bx-chains" aria-label="Market data only, no contract safety check">
+              <li>TON</li>
+              <li>Hyperliquid</li>
+              <li>Aptos</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -230,7 +241,7 @@
           <a class="bx-tool" href="/traplight/">
             <p class="bx-kicker">Live</p>
             <h3>BluntX Traplight</h3>
-            <p>Paste a link, message, or snippet. The check runs in your browser. Nothing is uploaded.</p>
+            <p>Paste a link, message, or snippet. This check stays in your browser. Nothing is uploaded.</p>
             <span class="bx-tool-go">Open Traplight</span>
           </a>
         </div>
@@ -271,7 +282,7 @@
           </svg>
           <span class="bx-brand-name">BLUNT<span>X</span></span>
         </a>
-        <p class="bx-foot-note">Privacy-first security and market intelligence for Web3.</p>
+        <p class="bx-foot-note">Security and market checks for Web3.</p>
       </div>
       <nav class="bx-foot-nav" aria-label="Footer">
         <a href="/whitepaper.html">Whitepaper</a>
@@ -286,7 +297,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
         <span>@bluntxfun</span>
       </a>
-      <p class="bx-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only use what you can afford to lose.</p>
+      <p class="bx-privacy">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
+      <p class="bx-legal">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Digital assets are volatile; only use what you can afford to lose.</p>
       <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>
   </footer>

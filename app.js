@@ -153,9 +153,9 @@
       el('p', { class: 'rp-eyebrow', text: 'Token risk report' }),
       el('h3', { class: 'rp-name' }, [(bt.name || 'Unknown token').trim(), sym ? el('span', { class: 'mut', text: ' ($' + sym + ')' }) : null]),
       el('span', { class: 'chip', text: chainName(d.chain) }), main ? el('span', { class: 'chip', text: s.pool ? s.pool.dex : main.dexId }) : null,
-      s.limited ? el('span', { class: 'chip', text: 'Market data only' }) : null,
+      el('span', { class: 'chip', text: s.limited ? 'Market data only' : 'Full check' }),
       el('code', { text: d.addr }),
-      others.length ? el('small', { class: 'mut also', text: 'Also trades on: ' + others.map(chainName).join(', ') + ' (select a chain above to check it there)' }) : null
+      others.length ? el('small', { class: 'mut also', text: 'Also trades on: ' + others.map(function (c) { return chainName(c) + (c === 'ton' || c === 'hyperliquid' || c === 'aptos' ? ' (market data only)' : ''); }).join(', ') + ' (select a chain above to check it there)' }) : null
     ])]));
 
     // summary: gauge, verdict, main reasons, confidence
@@ -200,7 +200,7 @@
     if (cf) {
       var head = el('p', null, [el('b', { text: cf.level + ' · ' + cf.pct + '%. ' }),
         cf.fresh ? 'Very new token: some checks may not have caught up yet. ' : '',
-        !cf.missing.length && !cf.partial.length ? 'All checks completed.' : (cf.missing.length ? 'Not available: ' + cf.missing.join(', ') + '. ' : '') + (cf.partial.length ? 'Partly checked: ' + cf.partial.join(', ') + '.' : '')]);
+        !cf.missing.length && !cf.partial.length ? 'Every check that applies here completed.' : (cf.missing.length ? 'Not available: ' + cf.missing.join(', ') + '. ' : '') + (cf.partial.length ? 'Partly checked: ' + cf.partial.join(', ') + '.' : '')]);
       var areas = el('div', { class: 'rp-areas' }, cf.areas.map(function (a) {
         return el('div', { class: 'rp-area ' + a.state }, [el('span', { text: a.label }), el('span', { class: 'st ' + a.state, text: a.stateText }),
           bar('bar', a.state === 'checked' ? 1 : a.state === 'partial' ? 0.5 : 0), a.why ? el('span', { class: 'why', text: cap(a.why) + '.' }) : null]);
