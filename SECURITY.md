@@ -6,7 +6,7 @@ BluntX (https://bluntx.fun) is a static, client-side token risk checker with an 
 
 - Ask you to connect a wallet, sign a transaction, or share a seed phrase or private key.
 - Ask for an account, a password or payment.
-- Send your searches to a BluntX server. There is no BluntX server; checks run in your browser against public APIs.
+- Send your searches to a BluntX server. There is no BluntX server. BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP.
 
 If something claiming to be BluntX asks for any of the above, it is not BluntX.
 

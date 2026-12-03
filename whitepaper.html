@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>BluntX Whitepaper — Token risk checker for any chain</title>
+  <title>BluntX Whitepaper — Token risk checker</title>
   <meta name="description" content="How BluntX rates tokens: methodology, data sources, limitations and roadmap.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
@@ -125,7 +125,7 @@
 <p>Version 1.0 (draft) · November 2026 · <a href="https://bluntx.fun" target="_blank" rel="noopener noreferrer">bluntx.fun</a> · <a href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">@BluntXfun</a></p>
 <p><a href="/whitepaper.pdf" download>Download PDF</a></p>
 <blockquote>
-<p>Not financial advice. BluntX scores are automated signals, not guarantees. Always do your own research.</p>
+<p>Not financial advice. BluntX scores are automated signals, not a guarantee of safety or of complete accuracy. Always do your own research.</p>
 </blockquote>
 <hr />
 <h2>1. The problem</h2>
@@ -147,13 +147,13 @@
 <p>Key properties:</p>
 <ul>
 <li><strong>Free, no account, no wallet connection.</strong> BluntX never asks you to sign anything.</li>
-<li><strong>Multi-chain.</strong> Solana (including pump.fun), Ethereum, Base, BNB Chain, Arbitrum, Polygon, Optimism, Avalanche and other EVM chains, Tron, Sui, TON and any chain listed on DexScreener.</li>
-<li><strong>Client-side.</strong> The site is static. Checks run in your browser against public APIs; BluntX has no server and stores no data about you or your searches.</li>
+<li><strong>Multi-chain, with a limit.</strong> Solana, EVM chains (including Ethereum, Base, BNB Chain, Arbitrum, Polygon, Optimism, Avalanche and others), Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check). Other chains listed on DexScreener that are outside that full-check list get market data only as well.</li>
+<li><strong>Client-side.</strong> BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</li>
 </ul>
 <h3>Chain detection</h3>
 <p>The address format gives a first guess: base58 (Solana), <code>0x</code> + 40 hex characters (EVM), <code>T…</code> (Tron), <code>EQ…</code>/<code>UQ…</code> (TON), <code>0x…::module::COIN</code> (Sui). BluntX then looks up the address on DexScreener and, in Auto mode, selects the chain with the most liquidity. Users can override the chain with a dropdown. If a token trades on several chains, the report lists the others.</p>
 <h3>Browser extension (beta)</h3>
-<p>A Chrome extension brings the same ratings to popular trading and explorer sites. When switched on for a supported tab, it rates each coin on the page <strong>Low risk</strong>, <strong>Caution</strong> or <strong>High risk</strong> with its risk score, using the same points model as the checker (DexScreener and RugCheck data), and lists the findings in a side panel. On any other site, paste an address into the side panel, or select an address and choose Check with BluntX. It needs no wallet access and makes no transactions. It is available from bluntx.fun as a load-unpacked beta.</p>
+<p>A Chrome extension brings the same ratings to popular trading and explorer sites. When switched on for a supported tab, it rates each coin on the page <strong>Low risk</strong>, <strong>Caution</strong> or <strong>High risk</strong> with its risk score, using the same points model as the checker (DexScreener and RugCheck data), and lists the findings in a side panel. On the checker, Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check). On any other site, paste an address into the side panel, or select an address and choose Check with BluntX. It needs no wallet access and makes no transactions. A rating is a signal, not a guarantee of safety or of complete accuracy. It is available from bluntx.fun as a load-unpacked beta.</p>
 <h2>3. How scoring works</h2>
 <p>Every token starts at <strong>0 risk points</strong>. Each finding adds points. The total maps to a rating:</p>
 <table>
@@ -328,7 +328,7 @@
 </tr>
 </tbody>
 </table>
-<p><strong>Other chains</strong> (for example TON, Hyperliquid, Aptos): no free contract scanner is available, so the rating uses market data only, adds <strong>+10</strong> for the missing contract check, and is clearly labelled "market data only".</p>
+<p><strong>Other chains.</strong> TON, Hyperliquid and Aptos get market data only (no contract safety check). The same is true of any other chain that is not Solana, an EVM chain, Tron or Sui. The rating adds <strong>+10</strong> for the missing contract check and is labelled "Market data only".</p>
 <h3>3.3 Market checks (all chains, DexScreener)</h3>
 <table>
 <thead>
@@ -443,7 +443,7 @@
 <li><strong>Unknown techniques.</strong> New scam methods may not be detected by any current rule or data source.</li>
 <li><strong>Holder attribution.</strong> Exchange, team, treasury and pool wallets cannot always be told apart.</li>
 <li><strong>Simulation coverage.</strong> Sell simulations are only available on Ethereum, Base and BNB Chain.</li>
-<li><strong>Limited chains.</strong> Chains without a free contract scanner receive a market-data-only rating.</li>
+<li><strong>Limited chains.</strong> Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check). Other chains outside that full-check list do too.</li>
 <li><strong>Fixed thresholds.</strong> The rules are deliberately simple and transparent, which means they will sometimes over- or under-weight a finding for a particular token.</li>
 </ul>
 <h2>6. Roadmap</h2>
@@ -461,12 +461,12 @@
 <li><strong>Open methodology.</strong> The scoring rules are published on the site and in this document, and match the code.</li>
 <li><strong>Open code.</strong> The site is a static page; anyone can read the code that produces every score.</li>
 <li><strong>No paid placements.</strong> Ratings cannot be bought, and projects cannot pay to change their result.</li>
-<li><strong>No data collection.</strong> No accounts, no wallet connections, no tracking of searched addresses.</li>
+<li><strong>No BluntX account or wallet.</strong> BluntX does not store your searches or ask for a wallet. Checks are sent to public data providers, which receive the address you check and your IP.</li>
 <li><strong>Neutral language.</strong> Findings describe what the data shows and avoid recommendations to buy or sell.</li>
 <li><strong>Corrections.</strong> Errors can be reported publicly via X, and rule changes will be documented.</li>
 </ul>
 <h2>8. Disclaimer</h2>
-<p>BluntX is provided free of charge, "as is", for informational purposes only. It is not financial, investment, legal or tax advice, and it does not recommend buying, selling or holding any asset. Scores are automated signals, not guarantees, and may be incomplete or inaccurate. Digital assets are highly volatile and you can lose all of the money you put in. Always do your own research and only invest what you can afford to lose.</p></main>
+<p>BluntX is provided free of charge, "as is", for informational purposes only. It is not financial, investment, legal or tax advice, and it does not recommend buying, selling or holding any asset. Scores are automated signals, not a guarantee of safety or of complete accuracy, and may be incomplete or inaccurate. Digital assets are highly volatile and you can lose all of the money you put in. Always do your own research and only invest what you can afford to lose.</p></main>
 
   <footer class="bx-foot">
     <div class="bx-wrap bx-foot-in">
@@ -478,7 +478,7 @@
           </svg>
           <span class="bx-brand-name">BLUNT<span>X</span></span>
         </a>
-        <p class="bx-foot-note">Privacy-first security and market intelligence for Web3.</p>
+        <p class="bx-foot-note">Security and market checks for Web3.</p>
       </div>
       <nav class="bx-foot-nav" aria-label="Footer">
         <a href="/whitepaper.html">Whitepaper</a>
@@ -493,7 +493,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
         <span>@bluntxfun</span>
       </a>
-      <p class="bx-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only use what you can afford to lose.</p>
+      <p class="bx-privacy">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
+      <p class="bx-legal">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Digital assets are volatile; only use what you can afford to lose.</p>
       <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>
   </footer>

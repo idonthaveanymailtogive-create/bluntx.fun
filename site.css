@@ -288,6 +288,19 @@ html[data-theme="light"] .bx-card{box-shadow:var(--shadow), inset 0 1px 0 rgba(2
   text-align:center;color:var(--faint);
   font-size:.75rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;
 }
+.bx-chain-note{
+  position:relative;margin:0 auto .9rem;max-width:38rem;
+  text-align:center;color:var(--muted);font-size:.84rem;line-height:1.5;
+}
+.bx-chain-groups{position:relative;display:grid;gap:.85rem;justify-items:center}
+.bx-chain-kind{margin:0 0 .35rem;text-align:center}
+.bx-badge{
+  display:inline-block;padding:.12rem .48rem;
+  border:1px solid var(--line-strong);border-radius:999px;
+  color:var(--muted);background:transparent;
+  font-size:.68rem;font-weight:650;letter-spacing:.04em;line-height:1.4;
+  text-transform:uppercase;vertical-align:middle;
+}
 .bx-chains{
   position:relative;list-style:none;margin:0;padding:0;
   display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem .15rem;
@@ -345,6 +358,7 @@ html[data-theme="light"] .bx-card{box-shadow:var(--shadow), inset 0 1px 0 rgba(2
   color:var(--text);text-decoration:none;font-weight:650;font-size:.92rem;
 }
 .bx-social svg{width:15px;height:15px;fill:currentColor}
+.bx-privacy{margin:0;color:var(--muted);font-size:.84rem;max-width:46rem;line-height:1.55}
 .bx-legal,.bx-copy{margin:0;color:var(--faint);font-size:.8rem;max-width:46rem;line-height:1.5}
 
 /* inner pages */

@@ -1,7 +1,7 @@
 {
   "name": "BluntX — Token risk checker",
   "short_name": "BluntX",
-  "description": "Check any coin before you buy. Free token risk checker for any chain: Low risk, Caution or High risk with plain-English findings.",
+  "description": "Token risk checker. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos. Ratings are signals, not a guarantee of safety.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

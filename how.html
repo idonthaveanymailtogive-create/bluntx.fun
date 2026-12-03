@@ -125,7 +125,7 @@
       <h1>Three steps, a few seconds.</h1>
       <ol class="steps3">
         <li class="card"><span class="num">1</span><svg class="ico lg" aria-hidden="true"><use href="#i-paste"/></svg><h3>Paste</h3><p>Paste a contract or mint address, or a token page link. BluntX detects the chain from the address and the most liquid market.</p></li>
-        <li class="card"><span class="num">2</span><svg class="ico lg" aria-hidden="true"><use href="#i-scan"/></svg><h3>Check</h3><p>Your browser queries public data sources directly: contract permissions, taxes, liquidity, holders, age and trading activity.</p></li>
+        <li class="card"><span class="num">2</span><svg class="ico lg" aria-hidden="true"><use href="#i-scan"/></svg><h3>Check</h3><p>Your browser queries public data sources directly. Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check).</p></li>
         <li class="card"><span class="num">3</span><svg class="ico lg" aria-hidden="true"><use href="#i-report"/></svg><h3>Read the report</h3><p>Each finding adds risk points. The total gives a Low risk, Caution or High risk rating, with every reason listed in plain English.</p></li>
       </ol>
     </section>
@@ -133,6 +133,7 @@
     <section class="section wrap" id="checks">
       <p class="kicker">What we check</p>
       <h2>The signals that matter, in one report.</h2>
+      <p class="sub">Contract signals are part of the full check on Solana, EVM chains, Tron and Sui. TON, Hyperliquid and Aptos get market data only (no contract safety check).</p>
       <div class="grid4">
         <div class="card feat"><svg class="ico lg" aria-hidden="true"><use href="#i-alert"/></svg><h3>Honeypot and taxes</h3><p>Sell simulations and buy, sell and transfer tax on EVM chains and Tron.</p></div>
         <div class="card feat"><svg class="ico lg" aria-hidden="true"><use href="#i-key"/></svg><h3>Mint and freeze</h3><p>Whether new supply can be created or balances frozen, including hidden mint paths and Solana Token-2022 controls.</p></div>
@@ -148,7 +149,7 @@
     <section class="section wrap" id="scoring">
       <p class="kicker">Methodology</p>
       <h2>A transparent points score.</h2>
-      <p class="sub">The same rules apply on every chain. Each token starts at 0 risk points and each finding adds points. Certain findings result in High risk automatically.</p>
+      <p class="sub">Market checks use the same point rules on every chain. A full contract safety check runs on Solana, EVM chains, Tron and Sui. TON, Hyperliquid and Aptos get market data only (no contract safety check). Each token starts at 0 risk points and each finding adds points. Some findings result in High risk on their own. A rating is a signal, not a guarantee of safety or of complete accuracy.</p>
       <div class="scale" role="img" aria-label="Under 25 points is Low risk, 25 to 54 is Caution, 55 or more is High risk">
         <div class="seg g-seg"><b>Low risk</b><span>0–24 pts</span></div>
         <div class="seg y-seg"><b>Caution</b><span>25–54 pts</span></div>
@@ -171,8 +172,8 @@
           <div class="card"><h3>Data confidence</h3><p>Six areas are marked Checked, Partly checked, Not available or Not applicable. Gaps add few or no points (+5 if the lock is unknown on pools under $100k). Tokens under one hour old are capped at Medium confidence. A Low-confidence report is never shown as Low risk; it shows <b>Caution: not enough data</b>.</p></div>
           <div class="card"><h3>Solana risk reports</h3><p>Public Solana risk reports are included. Flagged as rugged = <b>High risk</b>. Each other “danger” finding = <b>+15</b> (up to 3). Dangers that only repeat a holder or liquidity check BluntX already scores are shown as notes and not scored again. A Jupiter listing is not shown as a pass when the token is already High risk.</p></div>
           <div class="card"><h3>Known incidents</h3><p>A short list of contracts tied to a widely reported collapse is <b>High risk</b>, and the report names what happened. The list currently has the 2021 Squid Game (SQUID) token on BNB Chain and the December 2024 Hawk Tuah (HAWK) token on Solana.</p></div>
-          <div class="card"><h3>Other chains</h3><p>For TON, Hyperliquid, Aptos and other chains without a free contract scanner, the rating uses market data only (+10 for the missing contract check) and is labelled accordingly.</p></div>
-          <div class="card"><h3>Chains</h3><p>Solana (including pump.fun), Ethereum, Base, BNB Chain, Arbitrum, Polygon, Optimism, Avalanche and other EVM chains, Tron, Sui, TON and more. An EVM address with no DexScreener pairs is scanned on Ethereum, BNB Chain and Base, and the chain that returns contract data is used.</p></div>
+          <div class="card"><h3>Other chains</h3><p>TON, Hyperliquid and Aptos get market data only (no contract safety check). The same is true of any other chain that is not Solana, an EVM chain, Tron or Sui. The rating adds +10 for the missing contract check and is labelled Market data only.</p></div>
+          <div class="card"><h3>Chains</h3><p>Full check: Solana (including pump.fun), EVM chains (Ethereum, Base, BNB Chain, Arbitrum, Polygon, Optimism, Avalanche and others), Tron and Sui. Market data only: TON, Hyperliquid and Aptos. An EVM address with no DexScreener pairs is scanned on Ethereum, BNB Chain and Base, and the chain that returns contract data is used.</p></div>
         </div>
       </details>
     </section>
@@ -188,7 +189,7 @@
           </svg>
           <span class="bx-brand-name">BLUNT<span>X</span></span>
         </a>
-        <p class="bx-foot-note">Privacy-first security and market intelligence for Web3.</p>
+        <p class="bx-foot-note">Security and market checks for Web3.</p>
       </div>
       <nav class="bx-foot-nav" aria-label="Footer">
         <a href="/whitepaper.html">Whitepaper</a>
@@ -203,7 +204,8 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
         <span>@bluntxfun</span>
       </a>
-      <p class="bx-legal">Not financial advice. Scores are automated signals, not guarantees. Digital assets are volatile; only use what you can afford to lose.</p>
+      <p class="bx-privacy">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
+      <p class="bx-legal">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Digital assets are volatile; only use what you can afford to lose.</p>
       <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>
   </footer>
