@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.dexscreener.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <title>BluntX Markets — How far to trust the numbers</title>
+  <meta name="description" content="Paste a token address on Solana, Base or Ethereum. Markets lists DEX pools and how far those numbers can be trusted. Not a trading screen.">
+  <meta name="theme-color" content="#070809">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BluntX Markets">
+  <meta property="og:description" content="Pools, liquidity and volume for one token address, with notes on how far to trust the numbers.">
+  <meta property="og:url" content="https://bluntx.fun/markets/">
+  <meta property="og:image" content="https://bluntx.fun/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@BluntXfun">
+  <meta name="twitter:image" content="https://bluntx.fun/og.png">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="BluntX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/tools.css">
+  <link rel="stylesheet" href="/markets/markets.css">
+  <script src="/framebuster.js"></script>
+  <script src="/site.js"></script>
+  <script src="/core.js" defer></script>
+  <script src="/markets/markets-checks.js" defer></script>
+  <script src="/markets/markets.js" defer></script>
+</head>
+<body class="bx-site bx-tool mk-page">
+  <a class="skip" href="#mk-address">Skip to address</a>
+
+  <header class="bx-nav" id="bx-nav">
+    <div class="bx-nav-in">
+      <a class="bx-brand" href="/" aria-label="BluntX home">
+        <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="bx-brand-name">BLUNT<span>X</span></span>
+      </a>
+      <nav class="bx-links" aria-label="Main">
+        <a href="/scanner/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
+        <a href="/#tools">Tools</a>
+        <a href="/extension.html">Extension</a>
+        <a href="/faq.html">About</a>
+      </nav>
+      <div class="bx-nav-end">
+        <button type="button" class="bx-theme" id="bx-theme" aria-label="Switch to light theme">
+          <svg class="bx-icon bx-icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <circle cx="12" cy="12" r="3.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/>
+          </svg>
+          <svg class="bx-icon bx-icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/>
+          </svg>
+        </button>
+        <a class="bx-launch" href="/scanner/"><span class="bx-launch-full">Launch App</span><span class="bx-launch-short">Scan</span></a>
+        <details class="bx-drawer" id="bx-drawer">
+          <summary class="bx-menu" id="bx-menu" aria-controls="bx-panel" aria-expanded="false" aria-label="Open menu">
+            <span class="bx-burger" aria-hidden="true"><span></span><span></span><span></span></span>
+          </summary>
+          <div class="bx-drawer-layer">
+            <button type="button" class="bx-scrim" id="bx-scrim" aria-label="Close menu"></button>
+            <div class="bx-panel" id="bx-panel" role="dialog" aria-modal="true" aria-label="Menu">
+              <div class="bx-panel-top">
+                <a class="bx-brand" href="/" aria-label="BluntX home">
+                  <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+                  </svg>
+                  <span class="bx-brand-name">BLUNT<span>X</span></span>
+                </a>
+                <button type="button" class="bx-panel-close" id="bx-panel-close" aria-label="Close menu">
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+              <nav aria-label="Mobile">
+                <a href="/scanner/">Scanner</a>
+                <a href="/traplight/">Traplight</a>
+                <a href="/#tools">Tools</a>
+                <a href="/extension.html">Extension</a>
+                <a href="/faq.html">About</a>
+              </nav>
+              <a class="bx-launch bx-launch-block" href="/scanner/">Launch App</a>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="bx-wrap bx-tool-page">
+      <div class="bx-tool-intro">
+        <h1>Markets</h1>
+        <p class="mk-status">Beta, last updated 7 December 2026</p>
+        <p>Paste a token address on Solana, Base or Ethereum. Markets lists the DEX pools and how far those numbers can be trusted. It does not look up a name or a symbol.</p>
+        <p class="bx-tool-checks">Pools · Liquidity · Volume · Age · Chain</p>
+        <p class="hero-links"><a href="#guide">Guide</a></p>
+      </div>
+
+      <form id="mk-form" class="checker mk-form" action="/markets/" method="get" autocomplete="off" novalidate>
+        <label for="mk-address">Token address</label>
+        <div class="field mk-field">
+          <input id="mk-address" name="a" maxlength="300" inputmode="text" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste a token address" required>
+        </div>
+        <div class="field-row">
+          <label for="mk-chain">Chain</label>
+          <select id="mk-chain" name="chain">
+            <option value="auto">Auto-detect</option>
+            <option value="solana">Solana</option>
+            <option value="base">Base</option>
+            <option value="ethereum">Ethereum</option>
+          </select>
+          <button id="mk-go" type="submit">Show pools</button>
+        </div>
+        <p class="hint">An 0x address on Auto-detect is read on Base and Ethereum. Each pool is marked with its chain. Pick Base or Ethereum to read one chain.</p>
+        <p class="hint">Examples:
+          <button type="button" class="ex" data-address="DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263" data-chain="solana">Solana example</button>
+          <button type="button" class="ex" data-address="0x532f27101965dd16442E59d40670FaF5eBB142E4" data-chain="base">Base example</button>
+          <button type="button" class="ex" data-address="0x6982508145454Ce325dDbE47a25d4ec3d2311933" data-chain="ethereum">Ethereum example</button>
+        </p>
+      </form>
+
+      <p id="mk-idle" class="mk-idle">Paste a token address to see pools and the five checks.</p>
+      <div id="mk-out" hidden aria-live="polite"></div>
+
+      <section id="guide" class="mk-guide">
+        <h2>Guide</h2>
+        <h3>What it does</h3>
+        <ul>
+          <li>Lists DEX pools for one address, with the chain, the DEX, the pair, liquidity, 24h volume, 24h trade counts, age and price.</li>
+          <li>Runs five reliability checks on each chain's pools, with the values used.</li>
+          <li>Links to the Scanner report for that chain. That report is separate from these pool numbers.</li>
+        </ul>
+        <h3>What it does not do</h3>
+        <ul>
+          <li>It does not place an order or connect a wallet.</li>
+          <li>It does not list tokens against each other.</li>
+          <li>It does not tell you what to do with a token.</li>
+          <li>It does not check contract permissions. That is the Scanner.</li>
+          <li>It reads DexScreener only.</li>
+          <li>It is not financial advice.</li>
+        </ul>
+        <h3>How to use it</h3>
+        <ol>
+          <li>Copy the token address from a block explorer or the project page. Use the address, not the ticker.</li>
+          <li>Paste it here. Leave Chain on Auto-detect, or pick Solana, Base or Ethereum. An 0x address on Auto-detect is read on Base and on Ethereum, and each pool is marked with its chain.</li>
+          <li>Read the five checks for each chain, then open the Scanner report for contract questions.</li>
+        </ol>
+        <p>The five checks use fixed thresholds. One pool at 90% or more of that chain's listed liquidity. Main-pool liquidity under $25,000. 24h volume at least 10 times that chain's liquidity. A main pool under 24 hours old. Market cap or FDV at least 50 times that chain's liquidity.</p>
+        <p>FDV multiplies the reported price by the full supply figure. The shown value may not be realisable.</p>
+        <p>If the fetch is older than 10 minutes, the page says Stale, refresh, and the checks say Unable to assess until you refresh.</p>
+      </section>
+      <noscript><p>Markets needs JavaScript to load pool data from DexScreener.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="bx-foot">
+    <div class="bx-wrap bx-foot-in">
+      <div>
+        <a class="bx-brand" href="/" aria-label="BluntX home">
+          <svg class="bx-mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 3.2 26.4 7.4v7.1c0 6.1-4.1 10.6-10.4 12.8C9.7 25.1 5.6 20.6 5.6 14.5V7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path class="bx-mark-x" d="M11.2 11.2 20.8 20.8M20.8 11.2 11.2 20.8" fill="none" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="bx-brand-name">BLUNT<span>X</span></span>
+        </a>
+        <p class="bx-foot-note">Security and market checks for Web3.</p>
+      </div>
+      <nav class="bx-foot-nav" aria-label="Footer">
+        <a href="/whitepaper.html">Whitepaper</a>
+        <a href="/SECURITY.md">Security</a>
+        <a href="/how.html">How it works</a>
+        <a href="/faq.html">FAQ</a>
+        <a href="/scanner/">Scanner</a>
+        <a href="/traplight/">Traplight</a>
+        <a href="/extension.html">Extension</a>
+      </nav>
+      <a class="bx-social" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
+        <span>@bluntxfun</span>
+      </a>
+      <p class="bx-privacy">BluntX does not store what you paste or ask for a wallet or keys. This page runs in your browser and sends the address to DexScreener, which receives the address and your IP.</p>
+      <p class="bx-legal">Not financial advice.</p>
+      <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
+    </div>
+  </footer>
+
+  <div class="mk-bar" role="contentinfo">
+    <p id="mk-bar-line">Source: DexScreener. No data fetched yet.</p>
+    <p>Not financial advice. BluntX never asks for keys.</p>
+  </div>
+</body>
+</html>
