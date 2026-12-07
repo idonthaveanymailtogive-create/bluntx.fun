@@ -1,9 +1,13 @@
 // BluntX service worker: caches the site's own files for offline/app use.
 // It never touches third-party API requests, so token checks always go live to the data sources and nothing is stored.
-const CACHE = "bluntx-v16";
+const CACHE = "bluntx-v17";
 const ASSETS = ["/", "/index.html", "/how.html", "/extension.html", "/faq.html", "/whitepaper.html",
   "/traplight/", "/traplight/index.html", "/traplight.js",
   "/scanner/", "/scanner/index.html",
+  "/wallet-shield/", "/wallet-shield/index.html",
+  "/tools/token-checker/guide.html", "/tools/token-checker/status.html", "/tools/token-checker/suggestions.html",
+  "/tools/traplight/guide.html", "/tools/traplight/status.html", "/tools/traplight/suggestions.html",
+  "/tools/wallet-shield/status.html", "/tools/wallet-shield/suggestions.html",
   "/style.css", "/site.css", "/site.js", "/tools.css", "/whitepaper.css", "/app.js", "/core.js", "/logo.svg", "/favicon.svg", "/favicon.png",
   "/apple-touch-icon.png", "/manifest.webmanifest", "/framebuster.js", "/icon-192.png", "/icon-512.png", "/icon-512-maskable.png",
   "/fonts/Figtree.woff2", "/fonts/Syne.woff2", "/fonts/GeistMono.woff2"];

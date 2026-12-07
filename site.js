@@ -187,21 +187,75 @@
   }
 
   function norm(p) {
-    if (!p || p === '/index.html') return '/';
-    if (p === '/scanner' || p === '/scanner/index.html') return '/scanner/';
-    if (p === '/traplight' || p === '/traplight/index.html') return '/traplight/';
+    if (!p) return '/';
+    p = p.replace(/index\.html$/, '');
+    if (!/\.[a-z0-9]+$/i.test(p) && p.charAt(p.length - 1) !== '/') p += '/';
     return p;
   }
   function markCurrent() {
     var path = norm(location.pathname);
-    var links = document.querySelectorAll('.bx-links a, .bx-panel nav a');
+    var links = document.querySelectorAll('[data-bx-menu] a[href]');
     Array.prototype.forEach.call(links, function (a) {
       var href = a.getAttribute('href') || '';
       a.removeAttribute('aria-current');
       if (!href || href.charAt(0) === '#' || href.indexOf('#') !== -1) return;
       var linkPath;
-      try { linkPath = new URL(href, location.origin).pathname; } catch (e) { return; }
+      try {
+        var u = new URL(href, location.origin);
+        if (u.origin !== location.origin) return;
+        linkPath = u.pathname;
+      } catch (e) { return; }
       if (norm(linkPath) === path) a.setAttribute('aria-current', 'page');
+    });
+    // Highlight the tool (and the Tools dropdown button) that holds the current page.
+    Array.prototype.forEach.call(document.querySelectorAll('.bx-acc-item'), function (item) {
+      var here = !!item.querySelector('a[aria-current="page"]');
+      var btn = item.querySelector('.bx-acc-btn');
+      if (btn) btn.classList.toggle('is-current', here);
+    });
+    var dd = document.getElementById('bx-dd-btn');
+    if (dd) dd.classList.toggle('is-current', !!document.querySelector('#bx-dd-panel a[aria-current="page"]'));
+  }
+
+  // Tools accordion: every tool starts collapsed; opening one closes the others.
+  function initAccordion() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-bx-acc]'), function (group) {
+      var buttons = group.querySelectorAll('.bx-acc-btn');
+      function setOpen(btn, open) {
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var sub = document.getElementById(btn.getAttribute('aria-controls'));
+        if (sub) sub.hidden = !open;
+      }
+      Array.prototype.forEach.call(buttons, function (btn) {
+        setOpen(btn, false);
+        btn.addEventListener('click', function () {
+          var willOpen = btn.getAttribute('aria-expanded') !== 'true';
+          Array.prototype.forEach.call(buttons, function (other) { if (other !== btn) setOpen(other, false); });
+          setOpen(btn, willOpen);
+        });
+      });
+    });
+  }
+
+  // Desktop: Tools dropdown (click or Enter/Space to open; Escape, outside click or tabbing away closes).
+  function initDropdown() {
+    var wrap = document.getElementById('bx-dd');
+    var btn = document.getElementById('bx-dd-btn');
+    var panel = document.getElementById('bx-dd-panel');
+    if (!wrap || !btn || !panel) return;
+    function setOpen(open) {
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.hidden = !open;
+    }
+    btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) setOpen(false);
+    });
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !panel.hidden) { e.preventDefault(); setOpen(false); btn.focus(); }
+    });
+    wrap.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !wrap.contains(e.relatedTarget)) setOpen(false);
     });
   }
 
@@ -218,6 +272,8 @@
     if (yr) yr.textContent = String(new Date().getFullYear());
     initTheme();
     initMenu();
+    initAccordion();
+    initDropdown();
     initScan();
     markCurrent();
     initScroll();
