@@ -1,8 +1,9 @@
 /* Scan the Markets page for investment-advice wording.
    Run: node tests/markets-words.js
 
-   Reads markets/index.html, markets/markets.js, markets/markets-checks.js
-   and markets/markets.css. HTML tags are removed first, so an attribute
+   Reads the Markets page, its check script, its stylesheet, and
+   tools/markets/guide.html, status.html and suggestions.html.
+   HTML tags are removed first, so an attribute
    such as target="_blank" is not treated as copy. The CSS viewport token
    safe-area is removed before the scan. The word list lives in this file.
 */
@@ -15,7 +16,10 @@ const FILES = [
   'markets/index.html',
   'markets/markets.js',
   'markets/markets-checks.js',
-  'markets/markets.css'
+  'markets/markets.css',
+  'tools/markets/guide.html',
+  'tools/markets/status.html',
+  'tools/markets/suggestions.html'
 ];
 
 const BANNED = [

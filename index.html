@@ -42,12 +42,59 @@
         </svg>
         <span class="bx-brand-name">BLUNT<span>X</span></span>
       </a>
-      <nav class="bx-links" aria-label="Main">
-        <a href="/scanner/">Scanner</a>
-        <a href="/traplight/">Traplight</a>
-        <a href="/#tools">Tools</a>
-        <a href="/extension.html">Extension</a>
+      <nav class="bx-links" aria-label="Main" data-bx-menu>
+        <a href="/">Home</a>
+        <div class="bx-dd" id="bx-dd">
+          <button type="button" class="bx-dd-btn" id="bx-dd-btn" aria-expanded="false" aria-controls="bx-dd-panel"><span>Tools</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="bx-dd-panel" id="bx-dd-panel" hidden>
+            <div class="bx-acc" data-bx-acc>
+              <ul class="bx-acc-list">
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-checker" aria-expanded="false" aria-controls="d-sub-checker"><span>Token Checker</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-checker" role="list" aria-labelledby="d-btn-checker" hidden>
+                    <li><a href="/scanner/">Open tool</a></li>
+                    <li><a href="/extension.html">Get extension</a></li>
+                    <li><a href="/tools/token-checker/guide.html">Guide</a></li>
+                    <li><a href="/tools/token-checker/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/token-checker/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-traplight" aria-expanded="false" aria-controls="d-sub-traplight"><span>Traplight</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-traplight" role="list" aria-labelledby="d-btn-traplight" hidden>
+                    <li><a href="/traplight/">Open tool</a></li>
+                    <li><a href="/tools/traplight/guide.html">Guide</a></li>
+                    <li><a href="/tools/traplight/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/traplight/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-markets" aria-expanded="false" aria-controls="d-sub-markets"><span>Markets</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-markets" role="list" aria-labelledby="d-btn-markets" hidden>
+                    <li><a href="/markets/">Open tool</a></li>
+                    <li><a href="/tools/markets/guide.html">Guide</a></li>
+                    <li><a href="/tools/markets/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/markets/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-shield" aria-expanded="false" aria-controls="d-sub-shield"><span>Wallet Shield</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-shield" role="list" aria-labelledby="d-btn-shield" hidden>
+                    <li><a href="/wallet-shield/">Open tool</a></li>
+                    <li><a href="/wallet-shield/#download">Get extension</a></li>
+                    <li><a href="/wallet-shield/#guide">Guide</a></li>
+                    <li><a href="/tools/wallet-shield/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
+                <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
         <a href="/faq.html">About</a>
+        <a class="bx-x" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
       </nav>
       <div class="bx-nav-end">
         <button type="button" class="bx-theme" id="bx-theme" aria-label="Switch to light theme">
@@ -58,7 +105,7 @@
             <path d="M20 14.5A7.5 7.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5z"/>
           </svg>
         </button>
-        <a class="bx-launch" href="/scanner/"><span class="bx-launch-full">Launch App</span><span class="bx-launch-short">Scan</span></a>
+        <a class="bx-launch" href="/scanner/" aria-label="Scan a token"><span class="bx-launch-full">Scan a token</span><span class="bx-launch-short">Scan</span></a>
         <details class="bx-drawer" id="bx-drawer">
           <summary class="bx-menu" id="bx-menu" aria-controls="bx-panel" aria-expanded="false" aria-label="Open menu">
             <span class="bx-burger" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -78,14 +125,59 @@
                   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
                 </button>
               </div>
-              <nav aria-label="Mobile">
-                <a href="/scanner/">Scanner</a>
-                <a href="/traplight/">Traplight</a>
-                <a href="/#tools">Tools</a>
-                <a href="/extension.html">Extension</a>
-                <a href="/faq.html">About</a>
+              <a class="bx-launch bx-launch-block" href="/scanner/">Scan a token</a>
+              <nav class="bx-panel-nav" aria-label="Mobile" data-bx-menu>
+                <a class="bx-row-link" href="/">Home</a>
+                <p class="bx-panel-label" id="bx-tools-label">Tools</p>
+                <div class="bx-acc" data-bx-acc>
+                  <ul class="bx-acc-list">
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-checker" aria-expanded="false" aria-controls="m-sub-checker"><span>Token Checker</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-checker" role="list" aria-labelledby="m-btn-checker" hidden>
+                        <li><a href="/scanner/">Open tool</a></li>
+                        <li><a href="/extension.html">Get extension</a></li>
+                        <li><a href="/tools/token-checker/guide.html">Guide</a></li>
+                        <li><a href="/tools/token-checker/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/token-checker/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-traplight" aria-expanded="false" aria-controls="m-sub-traplight"><span>Traplight</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-traplight" role="list" aria-labelledby="m-btn-traplight" hidden>
+                        <li><a href="/traplight/">Open tool</a></li>
+                        <li><a href="/tools/traplight/guide.html">Guide</a></li>
+                        <li><a href="/tools/traplight/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/traplight/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-markets" aria-expanded="false" aria-controls="m-sub-markets"><span>Markets</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-markets" role="list" aria-labelledby="m-btn-markets" hidden>
+                        <li><a href="/markets/">Open tool</a></li>
+                        <li><a href="/tools/markets/guide.html">Guide</a></li>
+                        <li><a href="/tools/markets/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/markets/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-shield" aria-expanded="false" aria-controls="m-sub-shield"><span>Wallet Shield</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-shield" role="list" aria-labelledby="m-btn-shield" hidden>
+                        <li><a href="/wallet-shield/">Open tool</a></li>
+                        <li><a href="/wallet-shield/#download">Get extension</a></li>
+                        <li><a href="/wallet-shield/#guide">Guide</a></li>
+                        <li><a href="/tools/wallet-shield/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
+                    <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                  </ul>
+                </div>
               </nav>
-              <a class="bx-launch bx-launch-block" href="/scanner/">Launch App</a>
+              <div class="bx-panel-foot" data-bx-menu>
+                <a class="bx-row-link" href="/faq.html">About</a>
+                <a class="bx-x" href="https://x.com/BluntXfun" target="_blank" rel="noopener noreferrer" aria-label="BluntX on X (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+              </div>
             </div>
           </div>
         </details>
@@ -230,7 +322,7 @@
     <section class="bx-tools" id="tools" aria-labelledby="tools-title">
       <div class="bx-wrap">
         <h2 id="tools-title">Tools</h2>
-        <p class="bx-lede">Two are live. The others are not ready yet.</p>
+        <p class="bx-lede">Three are live and one is a preview. The others are not ready yet.</p>
         <div class="bx-tool-grid">
           <a class="bx-tool" href="/scanner/">
             <p class="bx-kicker">Live</p>
@@ -244,22 +336,24 @@
             <p>Paste a link, message, or snippet. This check stays in your browser. Nothing is uploaded.</p>
             <span class="bx-tool-go">Open Traplight</span>
           </a>
+          <a class="bx-tool" href="/markets/">
+            <p class="bx-kicker">Live</p>
+            <h3>BluntX Markets</h3>
+            <p>Liquidity, volume, and flow, without a trading screen.</p>
+            <span class="bx-tool-go">Open Markets</span>
+          </a>
+          <a class="bx-tool" href="/wallet-shield/">
+            <p class="bx-kicker bx-kicker-preview">Preview</p>
+            <h3>Wallet Shield</h3>
+            <p>Watches wallet signing requests. Warnings come in the next version.</p>
+            <span class="bx-tool-go">Open Wallet Shield</span>
+          </a>
         </div>
         <h3 class="bx-soon-label">Coming soon</h3>
         <ul class="bx-soon">
           <li>
-            <h3>Wallet Shield</h3>
-            <p>A check for an address you are about to trust.</p>
-            <span class="bx-soon-tag">Coming soon</span>
-          </li>
-          <li>
             <h3>Watchtower</h3>
             <p>A watch on a token when its risk changes.</p>
-            <span class="bx-soon-tag">Coming soon</span>
-          </li>
-          <li>
-            <h3>Markets</h3>
-            <p>Liquidity, volume, and flow, without a trading screen.</p>
             <span class="bx-soon-tag">Coming soon</span>
           </li>
           <li>

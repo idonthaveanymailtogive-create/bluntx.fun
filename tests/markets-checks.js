@@ -173,7 +173,7 @@ check('trade counts format', M.formatCount(5583) === '5,583');
 
 console.log('— page source locks —');
 const root = path.join(__dirname, '..');
-const page = ['markets/index.html', 'markets/markets.js', 'markets/markets-checks.js', 'markets/markets.css'].map(function (rel) {
+const page = ['markets/index.html', 'markets/markets.js', 'markets/markets-checks.js', 'markets/markets.css', 'tools/markets/guide.html', 'tools/markets/status.html', 'tools/markets/suggestions.html'].map(function (rel) {
   return fs.readFileSync(path.join(root, rel), 'utf8');
 }).join('\n');
 const html = fs.readFileSync(path.join(root, 'markets/index.html'), 'utf8');
