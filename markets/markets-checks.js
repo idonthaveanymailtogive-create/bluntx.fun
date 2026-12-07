@@ -11,7 +11,8 @@
 
   /* dominantPoolShare: share of this chain's listed liquidity in the largest pool.
      smallLiquidityUsd: largest pool below this is small. Same dollar line the Scanner uses.
-     volumeToLiquidity: 24h volume divided by this chain's liquidity.
+     volumeToLiquidity: 24h volume divided by liquidity on the pools that have a volume figure.
+     volumeCoverageMin: those pools must cover at least this share of listed liquidity, or the check is not applied.
      youngPoolHours: largest pool younger than this.
      capToLiquidity: market cap or FDV divided by this chain's liquidity.
      staleMs: a fetch older than this is stale. */
@@ -19,6 +20,7 @@
     dominantPoolShare: 0.9,
     smallLiquidityUsd: 25000,
     volumeToLiquidity: 10,
+    volumeCoverageMin: 0.5,
     youngPoolHours: 24,
     capToLiquidity: 50,
     staleMs: 10 * 60 * 1000
@@ -277,14 +279,8 @@
     return pack('small-liquidity', title, status, values, canMean, doesNot, '');
   }
 
-  function sumKey(pairs, key) {
-    var sum = 0;
-    var i;
-    for (i = 0; i < pairs.length; i++) {
-      if (pairs[i][key] == null) return null;
-      sum += pairs[i][key];
-    }
-    return pairs.length ? sum : null;
+  function volumeGap(missing, total) {
+    return missing + ' of ' + total + ' pools had no 24h volume data.';
   }
 
   function checkVolumeRatio(ctx, settings) {
@@ -292,13 +288,42 @@
     var canMean = 'Reported volume is many times the money in the pools. That can mean bots or wash trading, or a busy market.';
     var doesNot = 'It does not prove manipulation, and it does not prove the volume is false.';
     if (!ctx.pairs.length) return pack('volume-ratio', title, 'unable', '', canMean, doesNot, 'No pools were returned for this chain, so this check was not applied.');
-    var vol = sumKey(ctx.pairs, 'volumeH24');
-    if (vol == null || !ctx.liquidityComplete || ctx.totalLiq == null || ctx.totalLiq <= 0) {
-      return pack('volume-ratio', title, 'unable', '', canMean, doesNot, 'Volume or liquidity is missing on this chain, so this check was not applied.');
+    var missing = 0;
+    var vol = 0;
+    var liqCovered = 0;
+    var liqKnown = 0;
+    var sawLiq = false;
+    var i;
+    for (i = 0; i < ctx.pairs.length; i++) {
+      var p = ctx.pairs[i];
+      if (p.liquidityUsd != null) {
+        sawLiq = true;
+        liqKnown += p.liquidityUsd;
+      }
+      if (p.volumeH24 == null) {
+        missing++;
+        continue;
+      }
+      vol += p.volumeH24;
+      if (p.liquidityUsd != null) liqCovered += p.liquidityUsd;
     }
-    var ratio = vol / ctx.totalLiq;
+    var total = ctx.pairs.length;
+    var gap = missing ? volumeGap(missing, total) : '';
+    if (missing === total) {
+      return pack('volume-ratio', title, 'unable', '', canMean, doesNot, 'No pools had 24h volume data, so this check was not applied.');
+    }
+    if (!sawLiq || liqKnown <= 0 || liqCovered <= 0) {
+      return pack('volume-ratio', title, 'unable', '', canMean, doesNot, (gap ? gap + ' ' : '') + 'Liquidity is missing on the pools that have a volume figure, so this check was not applied.');
+    }
+    var coverage = liqCovered / liqKnown;
+    if (coverage < settings.volumeCoverageMin) {
+      return pack('volume-ratio', title, 'unable', '', canMean, doesNot, gap + ' Those pools cover ' + formatPct(coverage) + ' of listed liquidity, so this check was not applied.');
+    }
+    var ratio = vol / liqCovered;
     var status = ratio >= settings.volumeToLiquidity ? 'triggered' : 'clear';
-    var values = '24h volume ' + formatUsd(vol) + ' over liquidity ' + formatUsd(ctx.totalLiq) + ' on this chain is ' + formatTimes(ratio) + '. The check applies at ' + settings.volumeToLiquidity + ' times or more.';
+    var values = '24h volume ' + formatUsd(vol) + ' over liquidity ' + formatUsd(liqCovered) + ' on the pools with a volume figure is ' + formatTimes(ratio) + '.';
+    if (gap) values += ' ' + gap;
+    values += ' The check applies at ' + settings.volumeToLiquidity + ' times or more.';
     return pack('volume-ratio', title, status, values, canMean, doesNot, '');
   }
 

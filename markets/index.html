@@ -159,7 +159,8 @@
           <li>Paste it here. Leave Chain on Auto-detect, or pick Solana, Base or Ethereum. An 0x address on Auto-detect is read on Base and on Ethereum, and each pool is marked with its chain.</li>
           <li>Read the five checks for each chain, then open the Scanner report for contract questions.</li>
         </ol>
-        <p>The five checks use fixed thresholds. One pool at 90% or more of that chain's listed liquidity. Main-pool liquidity under $25,000. 24h volume at least 10 times that chain's liquidity. A main pool under 24 hours old. Market cap or FDV at least 50 times that chain's liquidity.</p>
+        <p>The five checks use fixed thresholds. One pool at 90% or more of that chain's listed liquidity. Main-pool liquidity under $25,000. 24h volume at least 10 times the liquidity on the pools that have a volume figure. A main pool under 24 hours old. Market cap or FDV at least 50 times that chain's liquidity.</p>
+        <p>If some pools have no 24h volume figure, the check uses the pools that do and says how many were left out. It is not applied when those pools cover under half of the listed liquidity.</p>
         <p>FDV multiplies the reported price by the full supply figure. The shown value may not be realisable.</p>
         <p>If the fetch is older than 10 minutes, the page says Stale, refresh, and the checks say Unable to assess until you refresh.</p>
       </section>

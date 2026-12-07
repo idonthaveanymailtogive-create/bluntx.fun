@@ -52,6 +52,7 @@ console.log('— thresholds —');
 check('dominant share is 90%', M.SETTINGS.dominantPoolShare === 0.9);
 check('small liquidity matches the Scanner line', M.SETTINGS.smallLiquidityUsd === 25000);
 check('volume multiple is 10', M.SETTINGS.volumeToLiquidity === 10);
+check('volume check needs half the liquidity covered', M.SETTINGS.volumeCoverageMin === 0.5);
 check('young pool is 24 hours', M.SETTINGS.youngPoolHours === 24);
 check('cap multiple is 50', M.SETTINGS.capToLiquidity === 50);
 check('stale window is 10 minutes', M.SETTINGS.staleMs === 600000);
@@ -94,7 +95,23 @@ const volHit = byId(one([pair({ liquidityUsd: 10000, volumeH24: 100000 })]), 'vo
 const volMiss = byId(one([pair({ liquidityUsd: 10000, volumeH24: 99999 })]), 'volume-ratio');
 check('10 times volume is triggered', volHit.status === 'triggered');
 check('just under 10 times is not triggered', volMiss.status === 'clear');
-check('missing volume is unable', byId(one([pair({ volumeH24: null })]), 'volume-ratio').status === 'unable');
+check('a pool with no volume figure at all is unable', byId(one([pair({ volumeH24: null })]), 'volume-ratio').status === 'unable');
+(function () {
+  var rows = [];
+  var n;
+  for (n = 0; n < 29; n++) rows.push(pair({ pairAddress: 'p' + n, liquidityUsd: 10000, volumeH24: 1000 }));
+  rows.push(pair({ pairAddress: 'gap', liquidityUsd: 100, volumeH24: null }));
+  var partial = byId(one(rows), 'volume-ratio');
+  check('one missing volume figure does not blank the check', partial.status === 'clear');
+  check('the gap is named as 1 of 30', partial.values.indexOf('1 of 30 pools had no 24h volume data.') >= 0);
+  var thin = [
+    pair({ pairAddress: 'only', liquidityUsd: 49, volumeH24: 1000 }),
+    pair({ pairAddress: 'rest', liquidityUsd: 51, volumeH24: null })
+  ];
+  var tooFew = byId(one(thin), 'volume-ratio');
+  check('too little covered liquidity is unable', tooFew.status === 'unable');
+  check('the unable check still counts the gap', tooFew.reason.indexOf('1 of 2 pools had no 24h volume data.') >= 0);
+})();
 
 const young = byId(one([pair({ pairCreatedAt: NOW - 23 * 36e5 })]), 'pool-age');
 const old = byId(one([pair({ pairCreatedAt: NOW - 24 * 36e5 })]), 'pool-age');

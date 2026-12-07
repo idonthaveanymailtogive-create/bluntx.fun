@@ -61,10 +61,19 @@
   }
 
   function dexLabel(id) {
-    var key = String(id || '').toLowerCase();
-    if (!key) return 'Unknown DEX';
-    if (DEX_LABELS[key]) return DEX_LABELS[key];
-    return key.replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, function (ch) { return ch.toUpperCase(); });
+    var raw = String(id || '').trim();
+    var key = raw.toLowerCase();
+    if (!key) return { text: 'Unknown DEX', title: '' };
+    if (DEX_LABELS[key]) return { text: DEX_LABELS[key], title: '' };
+    // Some pools name the DEX with a contract address. Show a short form; the full value stays on the cell.
+    if (/^0x[0-9a-f]{8,}$/.test(key)) {
+      var text = raw.length <= 13 ? raw : raw.slice(0, 6) + '\u2026' + raw.slice(-4);
+      return { text: text, title: raw };
+    }
+    return {
+      text: key.replace(/[-_]+/g, ' ').replace(/\b[a-z]/g, function (ch) { return ch.toUpperCase(); }),
+      title: ''
+    };
   }
 
   function tokenTitle(group) {
@@ -218,19 +227,23 @@
       var pairName = (pair.baseSymbol || 'Token') + ' / ' + (pair.quoteSymbol || 'Token');
       var tx = M.formatCount(pair.buysH24) + ' / ' + M.formatCount(pair.sellsH24);
       var href = M.poolUrl(pair);
+      var dex = dexLabel(pair.dexId);
       var cells = [
-        chainLabel(pair.chainId),
-        dexLabel(pair.dexId),
-        pairName,
-        M.formatUsd(pair.liquidityUsd),
-        M.formatUsd(pair.volumeH24),
-        tx,
-        M.formatAge(pair.pairCreatedAt, now),
-        pair.tokenIsBase ? M.formatPrice(pair.priceUsd) : '\u2014'
+        { text: chainLabel(pair.chainId), title: '' },
+        dex,
+        { text: pairName, title: '' },
+        { text: M.formatUsd(pair.liquidityUsd), title: '' },
+        { text: M.formatUsd(pair.volumeH24), title: '' },
+        { text: tx, title: '' },
+        { text: M.formatAge(pair.pairCreatedAt, now), title: '' },
+        { text: pair.tokenIsBase ? M.formatPrice(pair.priceUsd) : '\u2014', title: '' }
       ];
-      cells.forEach(function (text, i) {
-        var td = el('td', { text: text });
+      cells.forEach(function (cell, i) {
+        var td = document.createElement('td');
         td.setAttribute('data-label', labels[i]);
+        var val = el('span', { className: 'mk-cell', text: cell.text });
+        if (cell.title) val.setAttribute('title', cell.title);
+        td.appendChild(val);
         tr.appendChild(td);
       });
       var linkTd = document.createElement('td');

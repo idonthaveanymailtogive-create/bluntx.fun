@@ -270,12 +270,25 @@ body.mk-page .mk-table td {
     justify-content: space-between;
     gap: .75rem;
     padding: .28rem 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   body.mk-page .mk-table td::before {
     content: attr(data-label);
     color: var(--faint);
     flex: 0 0 42%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  body.mk-page .mk-cell {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: right;
   }
 }
 
