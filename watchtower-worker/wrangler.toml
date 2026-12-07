@@ -1,0 +1,22 @@
+# BluntX Watchtower Step 1.
+# This worker is separate from the bluntx.fun pages.
+# Replace the KV ids before a Wrangler deploy. Do not put a bot token,
+# a chat id, or any other secret in this file.
+
+name = "bluntx-watchtower"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "SNAPSHOT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_KV_PREVIEW_ID"
+
+# Set these in the Cloudflare dashboard as Secrets, never here:
+#   TELEGRAM_BOT_TOKEN
+#   TELEGRAM_CHAT_ID
+# Optional plain text variable (public token addresses only, not a secret):
+#   WATCHLIST_JSON
