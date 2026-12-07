@@ -1,0 +1,17 @@
+[
+  {
+    "chain": "solana",
+    "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+    "name": "BONK"
+  },
+  {
+    "chain": "base",
+    "address": "0x532f27101965dd16442E59d40670FaF5eBB142E4",
+    "name": "BRETT"
+  },
+  {
+    "chain": "ethereum",
+    "address": "0x6982508145454Ce325dDbE47a25d4ec3d2311933",
+    "name": "PEPE"
+  }
+]
