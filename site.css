@@ -547,8 +547,8 @@ body.bx-site .bx-doc .card h2{font-size:1.15rem}
 body.bx-site .bx-doc .sub{margin-top:0}
 body.bx-site .bx-notice{
   max-width:46rem;margin:1.2rem 0 0;padding:1rem 1.15rem;border-radius:1rem;
-  border:1px solid color-mix(in srgb, var(--warn) 55%, var(--line));
-  background:color-mix(in srgb, var(--warn) 9%, var(--bg-2));
+  border:1px solid var(--line-strong);
+  background:color-mix(in srgb, var(--text) 5%, var(--bg-2));
 }
 body.bx-site .bx-notice p{margin:0;color:var(--text);font-size:1rem;line-height:1.55}
 body.bx-site .bx-status{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;margin:.9rem 0 0;color:var(--muted);font-size:.92rem}
