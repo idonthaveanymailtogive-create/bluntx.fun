@@ -396,6 +396,7 @@ html[data-theme="light"] .bx-card{box-shadow:var(--shadow), inset 0 1px 0 rgba(2
   margin:0;color:var(--accent-text);
   font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
 }
+.bx-kicker-preview{color:var(--muted)}
 .bx-tool h3,.bx-soon h3{font-family:var(--sans);font-size:1.15rem;font-weight:650;letter-spacing:-.02em}
 .bx-tool p,.bx-soon p{margin:0;color:var(--muted);font-size:.94rem}
 .bx-tool-go{margin-top:.7rem;color:var(--text);font-size:.88rem;font-weight:650}
