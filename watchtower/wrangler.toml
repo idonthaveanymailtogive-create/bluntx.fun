@@ -1,0 +1,20 @@
+# BluntX Watchtower Step 1.
+# Placeholders only. Do not put a bot token, chat id, account id, or real KV id here.
+# TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are Worker secrets, not variables in this file.
+
+name = "bluntx-watchtower"
+main = "src/worker.js"
+compatibility_date = "2025-04-01"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Workers & Pages → KV → create a namespace → copy its id over the placeholder below.
+# The binding name SNAPSHOT has to stay as written. The code reads env.SNAPSHOT.
+[[kv_namespaces]]
+binding = "SNAPSHOT"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+# Public site link used in the code is fixed to https://bluntx.fun.
+# Do not add TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID here.
