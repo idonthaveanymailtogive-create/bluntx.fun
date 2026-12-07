@@ -1,0 +1,5 @@
+{
+  "name": "bluntx-contract-lab-worker",
+  "private": true,
+  "type": "module"
+}
