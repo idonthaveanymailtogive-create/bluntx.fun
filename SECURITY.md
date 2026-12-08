@@ -6,13 +6,14 @@ BluntX (https://bluntx.fun) is a static, client-side token risk checker with an 
 
 - Ask you to connect a wallet, sign a transaction, or share a seed phrase or private key.
 - Ask for an account, a password or payment.
-- Send your searches to a BluntX server. There is no BluntX server. BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP.
+- Send your searches to a BluntX server. The token checker, Traplight, and Wallet Shield have no BluntX server. BluntX does not store your searches or ask for a wallet. Those checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP.
+- Contract Lab is the one exception, and only after its lookup address is set. The page sends the contract address to a BluntX Cloudflare Worker, which requests published source from Etherscan. The Etherscan key stays in a Worker secret. It is not in the page. The Worker does not take a wallet, a seed phrase, or a private key. Until that address is set, the page does not make the call.
 
 If something claiming to be BluntX asks for any of the above, it is not BluntX.
 
 ## How the site is hardened
 
-- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests are limited to the public data APIs the checker uses; `object-src 'none'`, `base-uri 'self'`. `form-action` is `'none'` on the checker, Traplight, and document pages. The homepage scan form uses `form-action 'self'` so it can open the scanner.
+- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests on the checker are limited to the public data APIs it uses; `object-src 'none'`, `base-uri 'self'`. `form-action` is `'none'` on the checker, Traplight, Contract Lab, and document pages. The homepage scan form uses `form-action 'self'` so it can open the scanner. Contract Lab allows `https:` connections so the Worker address can live in one config value. The page script calls only that address.
 - No third-party scripts, fonts, analytics, trackers or CDNs. Everything is self-hosted.
 - `Referrer-Policy: no-referrer`; external links use `rel="noopener noreferrer"`.
 - API data is inserted into the page as text only, never as HTML. Links and images from API data are allowed only for known hosts over HTTPS.

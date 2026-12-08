@@ -1,0 +1,17 @@
+# BluntX Contract Lab lookup.
+# Placeholders only. Do not put an API key, account id, or secret in this file.
+# The phone setup in README.md does not need this file.
+# The key lives in the Cloudflare secret named ETHERSCAN_API_KEY.
+
+name = "bluntx-contract-lab"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# account_id = "paste-only-if-you-use-a-computer"
+
+[vars]
+ALLOWED_ORIGIN = "https://bluntx.fun"
+# Reuse a published-source answer for 6 hours. Repeat views do not call Etherscan.
+CACHE_SECONDS = "21600"
+# Reuse a "no source published" answer for 10 minutes.
+NEGATIVE_CACHE_SECONDS = "600"
