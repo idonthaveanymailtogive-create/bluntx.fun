@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>BluntX Contract Lab — Read a published contract</title>
-  <meta name="description" content="Read published contract source on Base or Ethereum. Contract Lab lists owner powers it can see. It is not an audit.">
+  <meta name="description" content="Read published contract source on Ethereum. Contract Lab lists owner powers it can see. It is not an audit.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX Contract Lab">
-  <meta property="og:description" content="Read published contract source on Base or Ethereum. Contract Lab lists owner powers it can see. It is not an audit.">
+  <meta property="og:description" content="Read published contract source on Ethereum. Contract Lab lists owner powers it can see. It is not an audit.">
   <meta property="og:url" content="https://bluntx.fun/contract-lab/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -178,15 +178,15 @@
         <h2>Not an audit</h2>
         <p>Automated screening of published source. Not an audit. If nothing is listed, these checks did not see it. That does not mean the code is free of problems.</p>
       </aside>
-      <p class="cl-lead">Paste a contract address on Base or Ethereum. This screen reads the source the block explorer has published and lists owner powers it can see.</p>
+      <p class="cl-lead">Paste a contract address on Ethereum. Base is coming soon. This screen reads the source the block explorer has published and lists owner powers it can see.</p>
 
       <form id="cl-form" class="cl-form" action="/contract-lab/" method="get">
         <div class="cl-row">
           <label class="cl-field">
             <span>Chain</span>
             <select id="cl-chain" name="chain">
-              <option value="base">Base</option>
               <option value="ethereum">Ethereum</option>
+              <option value="base" disabled>Base (coming soon)</option>
             </select>
           </label>
           <label class="cl-field">

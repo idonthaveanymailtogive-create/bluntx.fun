@@ -97,19 +97,19 @@ chains.list().filter(function (c) { return !c.enabled; }).forEach(function (c) {
   const url = etherscanUrl(8453, '0x' + 'ab'.repeat(20), KEY);
   const u = new URL(url);
   check('upstream is getsourcecode only', u.searchParams.get('module') === 'contract' && u.searchParams.get('action') === 'getsourcecode' && u.searchParams.get('chainid') === '8453');
-  check('cache key has no secret', cacheKeyUrl('base', '0x' + 'ab'.repeat(20)).indexOf(KEY) < 0 && cacheKeyUrl('base', '0xabc').indexOf('apikey') < 0);
+  check('cache key has no secret', cacheKeyUrl('ethereum', '0x' + 'ab'.repeat(20)).indexOf(KEY) < 0 && cacheKeyUrl('ethereum', '0xabc').indexOf('apikey') < 0);
 }
 
 {
   const h = harness();
-  const res = await handleRequest(req('/source?chain=base&address=0x' + 'ab'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
+  const res = await handleRequest(req('/source?chain=ethereum&address=0x' + 'ab'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   const body = await bodyOf(res);
   const packed = JSON.stringify(body);
-  check('lookup status', res.status === 200 && body.ok && body.chain === 'base' && body.sourcePublished === true, packed.slice(0, 180));
+  check('lookup status', res.status === 200 && body.ok && body.chain === 'ethereum' && body.sourcePublished === true, packed.slice(0, 180));
   check('reply has no key', packed.indexOf(KEY) < 0);
   check('one upstream call', h.calls.length === 1 && h.calls[0].indexOf('action=getsourcecode') >= 0 && h.calls[0].indexOf('module=contract') >= 0);
   check('cors for the site', res.headers.get('access-control-allow-origin') === 'https://bluntx.fun');
-  const again = await handleRequest(req('/source?chain=base&address=0x' + 'ab'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
+  const again = await handleRequest(req('/source?chain=ethereum&address=0x' + 'ab'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   const againBody = await bodyOf(again);
   check('second view is cached', againBody.cached === true && h.calls.length === 1);
 }
@@ -125,7 +125,7 @@ chains.list().filter(function (c) { return !c.enabled; }).forEach(function (c) {
 
 {
   const h = harness();
-  const res = await handleRequest(req('/source?chain=base&address=0xnope', { Origin: 'https://bluntx.fun' }), h.env, h.deps);
+  const res = await handleRequest(req('/source?chain=ethereum&address=0xnope', { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   check('bad address', res.status === 400 && h.calls.length === 0);
   const other = await handleRequest(req('/account?module=proxy&action=eth_call', { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   check('other paths are closed', other.status === 404 && h.calls.length === 0);
@@ -145,7 +145,7 @@ chains.list().filter(function (c) { return !c.enabled; }).forEach(function (c) {
 {
   const h = harness();
   h.env = { ALLOWED_ORIGIN: 'https://bluntx.fun' };
-  const res = await handleRequest(req('/source?chain=base&address=0x' + '22'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
+  const res = await handleRequest(req('/source?chain=ethereum&address=0x' + '22'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   const body = await bodyOf(res);
   check('missing key', res.status === 503 && /key is missing/i.test(body.error) && h.calls.length === 0, body.error);
 }
@@ -154,7 +154,7 @@ chains.list().filter(function (c) { return !c.enabled; }).forEach(function (c) {
   const h = harness(async function () {
     return new Response(JSON.stringify({ status: '0', message: 'NOTOK', result: 'Max rate limit reached' }), { status: 200 });
   });
-  const res = await handleRequest(req('/source?chain=base&address=0x' + '33'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
+  const res = await handleRequest(req('/source?chain=ethereum&address=0x' + '33'.repeat(20), { Origin: 'https://bluntx.fun' }), h.env, h.deps);
   const body = await bodyOf(res);
   check('rate message is plain', res.status === 502 && body.error === mapUpstreamError('Max rate limit reached') && body.error.indexOf(KEY) < 0, body.error);
 }

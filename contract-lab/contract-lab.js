@@ -31,8 +31,14 @@
   function chainFromLink(raw) {
     var s = String(raw || '').toLowerCase();
     if (s.indexOf('basescan.org') >= 0) return 'base';
-    if (s.indexOf('etherscan.io') >= 0 && s.indexOf('basescan.org') < 0) return 'ethereum';
+    if (s.indexOf('etherscan.io') >= 0) return 'ethereum';
     return '';
+  }
+
+  function notOn(id) {
+    var c = chainsApi.get(id);
+    if (c && c.comingSoon) return c.name + ' is coming soon. Only Ethereum is switched on for now.';
+    return c ? 'That chain is not switched on.' : 'Choose Ethereum.';
   }
 
   function setLive(text) {
@@ -71,9 +77,16 @@
       opt.textContent = c.name;
       sel.appendChild(opt);
     });
+    chainsApi.comingSoon().forEach(function (c) {
+      var opt = document.createElement('option');
+      opt.value = c.id;
+      opt.textContent = c.name + ' (coming soon)';
+      opt.disabled = true;
+      sel.appendChild(opt);
+    });
     var chain = chainsApi.get(selected);
     if (chain && chain.enabled) sel.value = chain.id;
-    else if (chainsApi.get('base') && chainsApi.get('base').enabled) sel.value = 'base';
+    else sel.value = 'ethereum';
   }
 
   function el(tag, className, text) {
@@ -218,7 +231,7 @@
     hideOff();
     if (!chainsApi.get(chain) || !chainsApi.get(chain).enabled) {
       clearReport();
-      setLive(chainsApi.get(chain) ? 'That chain is not switched on.' : 'Choose Base or Ethereum.');
+      setLive(notOn(chain));
       return;
     }
     if (!ADDR.test(address)) {
@@ -296,8 +309,8 @@
     var note = '';
     var chain = rawChain;
     if (!chain) {
-      chain = 'base';
-      note = 'Chain was not in the link, so this lookup used Base.';
+      chain = 'ethereum';
+      note = 'Chain was not in the link, so this lookup used Ethereum.';
     }
     fillChains(chain);
     if ($('cl-address') && address) $('cl-address').value = address;
@@ -309,7 +322,7 @@
     }
     var known = chainsApi.get(chain);
     if (!known || !known.enabled) {
-      setLive(known ? 'That chain is not switched on.' : 'Choose Base or Ethereum.');
+      setLive(notOn(chain));
       return;
     }
     if (!ADDR.test(address)) {
@@ -326,7 +339,7 @@
 
   ready(function () {
     if (!chainsApi || !analyzeApi) return;
-    fillChains('base');
+    fillChains('ethereum');
     var setup = configuredWorker();
     if (setup.url) hideOff();
     else showOff(setup.reason);

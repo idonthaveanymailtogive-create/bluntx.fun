@@ -7,6 +7,6 @@
 (function (root) {
   'use strict';
   root.BluntXContractLabConfig = {
-    WORKER_URL: ''
+    WORKER_URL: 'https://bluntx-contract-lab.bluntxfun.workers.dev'
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

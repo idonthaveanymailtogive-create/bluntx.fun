@@ -2,7 +2,7 @@
 
 This folder is a small Cloudflare Worker. The Contract Lab page asks it for published contract source. The Worker asks Etherscan. The Etherscan key stays here, in Cloudflare. It is never in the page and never in GitHub.
 
-The page is at `https://bluntx.fun/contract-lab/?a=<address>&chain=base` (or `chain=ethereum`).
+The page is at `https://bluntx.fun/contract-lab/?a=<address>&chain=ethereum` (Ethereum only for now; Base is coming soon).
 
 Until you paste the Worker address into `contract-lab/config.js`, the page says **Contract Lab isn't switched on yet**. That is the right state. Leave it that way until the steps below are done.
 
@@ -44,7 +44,7 @@ You do not need `wrangler.toml` for the phone path. The script already allows `h
 ## 3. Check the Worker (phone)
 
 1. Copy the address Cloudflare shows. It looks like `https://bluntx-contract-lab.<your-name>.workers.dev`.
-2. Open that address in Safari. You should see a short note that the service is `contract-lab`, and the chains `base` and `ethereum`.
+2. Open that address in Safari. You should see a short note that the service is `contract-lab`, and the chain `ethereum`.
 3. You should not see your API key. If you see the key, delete the Worker and start step 2 again.
 4. Do not add `/source` in the address bar. That path only answers the real site, so Safari will say it only answers the BluntX site. That is expected.
 
@@ -64,9 +64,7 @@ Turning the lookup on is a second save, and only after step 3 looks right.
 
 6. Wait a minute. Open `https://bluntx.fun/contract-lab/` (the bluntx.fun address, not a github.io address). The "isn't switched on yet" box should be gone. The lookup only answers bluntx.fun.
 7. Try a known contract. Ethereum USDC: `https://bluntx.fun/contract-lab/?a=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&chain=ethereum`
-8. Then try Base USDC: `https://bluntx.fun/contract-lab/?a=0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913&chain=base`
-
-If Base says the source service refused this chain on the current plan, the free key did not cover that call. Ethereum can still work. Do not turn on a paid overage. A paid plan is a separate choice, and it is not required to keep the page in the off state.
+8. Base is coming soon. Its option is greyed out on the page, and the Worker answers a Base request with "Base is coming soon". The free key does not cover Base. Do not turn on a paid overage. A paid plan is a separate choice, and it is not required to keep the page in the off state.
 
 ## How this stays under the free limit
 

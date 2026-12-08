@@ -5,14 +5,14 @@
    Defaults apply when wrangler vars are not set. */
 
 export const ALLOWED_CHAINS = {
-  ethereum: { chainId: 1, name: 'Ethereum', explorerHost: 'etherscan.io' },
-  base: { chainId: 8453, name: 'Base', explorerHost: 'basescan.org' }
+  ethereum: { chainId: 1, name: 'Ethereum', explorerHost: 'etherscan.io' }
 };
 
 /* Not accepted yet. To add one: copy it into ALLOWED_CHAINS and set enabled: true
    in contract-lab/chains.js. Check the plan on that chain first.
-   BNB Chain is 56. HyperEVM is 999. */
+   Base is 8453 (coming soon: the free key does not cover it). BNB Chain is 56. HyperEVM is 999. */
 export const LATER_CHAINS = {
+  base: { chainId: 8453, name: 'Base', explorerHost: 'basescan.org' },
   bsc: { chainId: 56, name: 'BNB Chain', explorerHost: 'bscscan.com' },
   hyperevm: { chainId: 999, name: 'HyperEVM', explorerHost: 'hyperevmscan.io' }
 };
@@ -122,10 +122,11 @@ function clientIp(request) {
 function parseLookup(url) {
   const chain = String(url.searchParams.get('chain') || '').toLowerCase().trim();
   const address = String(url.searchParams.get('address') || url.searchParams.get('a') || '').trim();
-  if (!chain || chain.length > 32) return { error: 'Choose Base or Ethereum.' };
+  if (!chain || chain.length > 32) return { error: 'Choose Ethereum.' };
   if (!ALLOWED_CHAINS[chain]) {
+    if (chain === 'base') return { error: 'Base is coming soon. Only Ethereum is switched on for now.' };
     if (LATER_CHAINS[chain]) return { error: 'That chain is not switched on.' };
-    return { error: 'Choose Base or Ethereum.' };
+    return { error: 'Choose Ethereum.' };
   }
   if (!/^0x[0-9a-fA-F]{40}$/.test(address)) {
     return { error: 'That does not look like a contract address. It should start with 0x and have 40 hex characters after it.' };

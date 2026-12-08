@@ -1,6 +1,9 @@
 /* Chains Contract Lab can name.
    enabled: true  → shown on the page and accepted by the Worker.
-   enabled: false → listed so a later chain is a small change:
+   enabled: false → listed so a later chain is a small change.
+   comingSoon: true → shown on the page as "coming soon" and cannot be chosen.
+   Base is off for now: the free Etherscan key covers Ethereum only.
+   Later chains:
    set enabled to true here, and add the same id to ALLOWED_CHAINS
    in contract-lab-worker/src/index.js.
 
@@ -28,7 +31,8 @@
       id: 'base',
       name: 'Base',
       chainId: 8453,
-      enabled: true,
+      enabled: false,
+      comingSoon: true,
       explorerHost: 'basescan.org',
       source: 'etherscan'
     },
@@ -63,6 +67,10 @@
     return list().filter(function (c) { return c.enabled; });
   }
 
+  function comingSoon() {
+    return list().filter(function (c) { return !c.enabled && c.comingSoon; });
+  }
+
   /* Address page on the human explorer. Hosts come only from this file. */
   function explorerUrl(id, address) {
     var chain = get(id);
@@ -76,6 +84,7 @@
     list: list,
     get: get,
     enabled: enabled,
+    comingSoon: comingSoon,
     explorerUrl: explorerUrl
   };
 
