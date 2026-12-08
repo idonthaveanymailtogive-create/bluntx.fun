@@ -4,7 +4,7 @@ This folder is a small Cloudflare Worker. The Contract Lab page asks it for publ
 
 The page is at `https://bluntx.fun/contract-lab/?a=<address>&chain=ethereum` (Ethereum only for now; Base is coming soon).
 
-Until you paste the Worker address into `contract-lab/config.js`, the page says **Contract Lab isn't switched on yet**. That is the right state. Leave it that way until the steps below are done.
+The Worker address is already in `contract-lab/config.js` (`https://bluntx-contract-lab.bluntxfun.workers.dev`). Leave it. The page says **Contract Lab isn't switched on yet** only if that address is removed. The API key is still not in GitHub. Add it only as the Cloudflare secret in the steps below.
 
 The site menu still says Contract Lab is Coming soon. That is on purpose. Do not edit `scripts/menu.py` for this. Editing the menu rewrites every page.
 
@@ -48,23 +48,17 @@ You do not need `wrangler.toml` for the phone path. The script already allows `h
 3. You should not see your API key. If you see the key, delete the Worker and start step 2 again.
 4. Do not add `/source` in the address bar. That path only answers the real site, so Safari will say it only answers the BluntX site. That is expected.
 
-## 4. Paste the Worker address into the page
+## 4. What happens when the page is published
 
-Merging the Contract Lab pull request puts the page on the site in the **off** state. It does not turn the lookup on. The menu still says Coming soon.
+The Worker address is already in the pull request. You do not paste it again. Do not put the API key in `config.js`.
 
-Turning the lookup on is a second save, and only after step 3 looks right.
+Merging the pull request publishes the page, because GitHub Pages serves `main`. The menu still says Coming soon. People open the page from the address, not from the menu.
 
-1. On GitHub, open `contract-lab/config.js` on the `main` branch (after the pull request is merged).
-2. Tap the pencil.
-3. Find `WORKER_URL`.
-4. Put the `https://….workers.dev` address between the quotes. No slash at the end. No key. No `/source`.
-5. Commit that change on `main`.
+The Worker is already deployed, and it does not have the Etherscan secret yet. Until that secret is saved in Cloudflare, a lookup says the key is missing. After the secret from step 2 is saved:
 
-**Saving this file on `main` publishes it.** GitHub Pages serves `main`, so this is the moment the lookup switches on for everyone. Do it only when step 3 is clean.
-
-6. Wait a minute. Open `https://bluntx.fun/contract-lab/` (the bluntx.fun address, not a github.io address). The "isn't switched on yet" box should be gone. The lookup only answers bluntx.fun.
-7. Try a known contract. Ethereum USDC: `https://bluntx.fun/contract-lab/?a=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&chain=ethereum`
-8. Base is coming soon. Its option is greyed out on the page, and the Worker answers a Base request with "Base is coming soon". The free key does not cover Base. Do not turn on a paid overage. A paid plan is a separate choice, and it is not required to keep the page in the off state.
+1. Wait a minute. Open `https://bluntx.fun/contract-lab/` (the bluntx.fun address, not a github.io address). The "isn't switched on yet" box should be gone. The lookup only answers bluntx.fun.
+2. Try a known contract. Ethereum USDC: `https://bluntx.fun/contract-lab/?a=0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48&chain=ethereum`
+3. Base is coming soon. Its option is greyed out on the page, and the Worker answers a Base request with "Base is coming soon". The free key does not cover Base. Do not turn on a paid overage.
 
 ## How this stays under the free limit
 

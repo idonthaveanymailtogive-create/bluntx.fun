@@ -62,7 +62,9 @@ COPY.forEach(function (rel) {
 });
 
 const configJs = fs.readFileSync(path.join(root, 'contract-lab/config.js'), 'utf8');
-check('worker url ships empty', /WORKER_URL:\s*''/.test(configJs));
+const workerUrl = (configJs.match(/WORKER_URL:\s*'([^']*)'/) || [])[1];
+check('worker url is empty or a public workers.dev address', workerUrl === '' || /^https:\/\/[a-z0-9-]+\.[a-z0-9-]+\.workers\.dev$/.test(workerUrl || ''));
+check('worker url has no key', !/apikey|secret|key=/i.test(workerUrl || ''));
 const toml = fs.readFileSync(path.join(root, 'contract-lab-worker/wrangler.toml'), 'utf8');
 check('wrangler has no secret value', !/api[_-]?key\s*=\s*["'][^"']+["']/i.test(toml) && toml.indexOf('ETHERSCAN_API_KEY =') < 0);
 

@@ -26,11 +26,14 @@ TOOLS = [
     {"id": "traplight", "name": "Traplight", "open": "/traplight/", "ext": None,
      "guide": "/tools/traplight/guide.html", "status": "/tools/traplight/status.html",
      "suggest": "/tools/traplight/suggestions.html"},
+    {"id": "markets", "name": "Markets", "open": "/markets/", "ext": None,
+     "guide": "/tools/markets/guide.html", "status": "/tools/markets/status.html",
+     "suggest": "/tools/markets/suggestions.html"},
     {"id": "shield", "name": "Wallet Shield", "open": "/wallet-shield/", "ext": "/wallet-shield/#download",
      "guide": "/wallet-shield/#guide", "status": "/tools/wallet-shield/status.html",
      "suggest": "/tools/wallet-shield/suggestions.html"},
 ]
-SOON = ["Watchtower", "Markets", "Contract Lab"]
+SOON = ["Watchtower", "Contract Lab"]
 
 CHEV = ('<svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
         'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>')
