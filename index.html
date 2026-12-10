@@ -28,6 +28,8 @@
   <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/GeistMono.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/home.css">
+  <script src="/home.js" defer></script>
   <script src="/framebuster.js"></script>
   <script src="/site.js"></script>
 </head>
@@ -186,185 +188,198 @@
   </header>
 
   <main id="content">
-    <section class="bx-hero" aria-labelledby="bx-title">
-      <div class="bx-wrap">
-        <p class="bx-pill"><i aria-hidden="true"></i> No wallet • No account • In your browser</p>
-        <div class="bx-hero-grid">
-          <div class="bx-copy">
-            <p class="bx-wordmark">BLUNT<span>X</span></p>
-            <h1 id="bx-title">See the risk before you buy.</h1>
-            <p class="bx-sub">Security and market checks for Web3.</p>
-          </div>
-          <div class="bx-visual">
-            <svg class="bx-shield" viewBox="0 0 520 540" role="img" aria-labelledby="bx-shield-title">
-              <title id="bx-shield-title">Silver shield with an X, over a network globe</title>
-              <defs>
-                <linearGradient id="bx-metal" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#f7f8f8"/>
-                  <stop offset="0.28" stop-color="#c5ccd2"/>
-                  <stop offset="0.5" stop-color="#8e979f"/>
-                  <stop offset="0.68" stop-color="#f4f6f7"/>
-                  <stop offset="1" stop-color="#9aa3ab"/>
-                </linearGradient>
-                <clipPath id="bx-globe-clip"><circle cx="260" cy="372" r="146"/></clipPath>
-              </defs>
-              <g class="bx-shield-art">
-                <ellipse class="bx-ground" cx="260" cy="478" rx="132" ry="16"/>
-                <g clip-path="url(#bx-globe-clip)">
-                  <circle class="bx-globe-fill" cx="260" cy="372" r="146"/>
-                  <g class="bx-globe-line">
-                    <ellipse cx="260" cy="372" rx="146" ry="42"/>
-                    <ellipse cx="260" cy="372" rx="146" ry="92"/>
-                    <ellipse cx="260" cy="330" rx="146" ry="28"/>
-                    <ellipse cx="260" cy="414" rx="146" ry="28"/>
-                    <ellipse cx="260" cy="372" rx="36" ry="146"/>
-                    <ellipse cx="260" cy="372" rx="78" ry="146"/>
-                    <ellipse cx="260" cy="372" rx="118" ry="146"/>
-                    <path d="M150 300 L210 340 L250 300 L320 350 L390 310"/>
-                    <path d="M140 390 L200 360 L270 410 L340 370 L400 400"/>
-                    <path d="M210 340 L200 360 M250 300 L270 410 M320 350 L340 370"/>
-                  </g>
-                  <g>
-                    <circle class="bx-globe-node" cx="150" cy="300" r="3.2"/>
-                    <circle class="bx-globe-node" cx="210" cy="340" r="3.2"/>
-                    <circle class="bx-globe-node-accent" cx="250" cy="300" r="4"/>
-                    <circle class="bx-globe-node" cx="320" cy="350" r="3.2"/>
-                    <circle class="bx-globe-node" cx="390" cy="310" r="3"/>
-                    <circle class="bx-globe-node" cx="140" cy="390" r="3"/>
-                    <circle class="bx-globe-node" cx="200" cy="360" r="3.2"/>
-                    <circle class="bx-globe-node" cx="270" cy="410" r="3.4"/>
-                    <circle class="bx-globe-node-accent" cx="340" cy="370" r="4"/>
-                    <circle class="bx-globe-node" cx="400" cy="400" r="3"/>
-                  </g>
-                </g>
-                <circle class="bx-globe-line" cx="260" cy="372" r="146"/>
-                <path fill="url(#bx-metal)" fill-rule="evenodd" d="M260 58 408 122v132c0 92-62 156-148 186-86-30-148-94-148-186V122Z M260 80 384 136v114c0 78-52 132-124 158-72-26-124-80-124-158V136Z"/>
-                <path class="bx-shield-face" d="M260 80 384 136v114c0 78-52 132-124 158-72-26-124-80-124-158V136Z"/>
-                <ellipse class="bx-shield-gloss" cx="214" cy="128" rx="62" ry="22" transform="rotate(-18 214 128)"/>
-                <g class="bx-shield-x">
-                  <path d="M196 168 324 296"/>
-                  <path d="M324 168 196 296"/>
-                </g>
-                <ellipse class="bx-orbit" cx="260" cy="248" rx="196" ry="62" transform="rotate(-18 260 248)"/>
-                <g class="bx-orbit-spin">
-                  <ellipse class="bx-orbit-dash" cx="260" cy="248" rx="196" ry="62" transform="rotate(-18 260 248)"/>
-                </g>
-              </g>
-            </svg>
-          </div>
-          <div class="bx-scan-wrap">
-            <form class="bx-scan" id="bx-scan" action="/scanner/" method="get">
-              <label class="bx-sr" for="bx-addr">Token address</label>
-              <input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error">
-              <button type="submit">Scan</button>
-            </form>
-            <p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
-          </div>
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="status-dot"></span> WEB3 SECURITY INTELLIGENCE</p>
+        <p class="hero-brand">BLUNT<span>X</span></p>
+        <h1 id="home-title">Understand the system.<br><em>See the risk.</em></h1>
+        <p class="hero-lede">Web3 is powerful. It is also complicated. Learn how it works, understand where things can go wrong, and find out where BLUNTX can help.</p>
+        <div class="hero-actions">
+          <a class="home-button home-button-primary" href="#ecosystem">Explore the ecosystem <span aria-hidden="true">↓</span></a>
+          <a class="home-text-link" href="/scanner/">Or scan a token <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="hero-proof"><span>NO WALLET REQUIRED</span><i></i><span>NO ACCOUNT</span><i></i><span>EVIDENCE-LED</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Abstract illustration of a connected Web3 network">
+        <div class="hero-art-orbit orbit-one"></div><div class="hero-art-orbit orbit-two"></div>
+        <div class="hero-core"><span class="core-ring"></span><span class="core-mark">B<span>X</span></span><small>WEB3 / NETWORK</small></div>
+        <span class="hero-node node-a"><b></b> BLOCKCHAIN</span><span class="hero-node node-b"><b></b> WALLET</span>
+        <span class="hero-node node-c"><b></b> CONTRACT</span><span class="hero-node node-d"><b></b> LIQUIDITY</span>
+        <span class="hero-coordinate">01 / THE SYSTEM</span>
+      </div>
+    </div>
+    <div class="home-wrap hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 03</span></div>
+  </section>
 
-        <ul class="bx-trust">
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h13.5A2.5 2.5 0 0 1 20 11v7.5H6.5A2.5 2.5 0 0 1 4 16z"/><path d="M4 8.5V7a2 2 0 0 1 2-2h11"/><path d="M15.5 14.2h2.2"/><path d="M5 5.5 19 18.5"/></svg>
-            <p class="bx-trust-title">No wallet needed</p>
-            <p>Paste an address. Nothing to connect.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <p class="bx-trust-title">No account</p>
-            <p>No sign-up, email, or password.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 19h8"/></svg>
-            <p class="bx-trust-title">Runs in your browser</p>
-            <p>Public providers receive the address and your IP.</p>
-          </li>
-          <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.5 3.5V8H19"/><path d="M9 14.2 11.2 16.4 15.5 12"/></svg>
-            <p class="bx-trust-title">Evidence, not hype</p>
-            <p>Findings, with the method published.</p>
-          </li>
-        </ul>
-        <p class="bx-chains-label">Chains the scanner checks</p>
-        <p class="bx-chain-note">Solana, EVM chains, Tron and Sui get a full contract safety check. TON, Hyperliquid and Aptos get market data only (no contract safety check).</p>
-        <div class="bx-chain-groups">
-          <div class="bx-chain-group">
-            <p class="bx-chain-kind"><span class="bx-badge">Full check</span></p>
-            <ul class="bx-chains" aria-label="Full contract safety check">
-              <li>Solana</li>
-              <li>Ethereum</li>
-              <li>Base</li>
-              <li>BNB Chain</li>
-              <li>Arbitrum</li>
-              <li>Polygon</li>
-              <li>Optimism</li>
-              <li>Avalanche</li>
-              <li>Sonic</li>
-              <li>Blast</li>
-              <li>Linea</li>
-              <li>Abstract</li>
-              <li>Berachain</li>
-              <li>Tron</li>
-              <li>Sui</li>
-            </ul>
-          </div>
-          <div class="bx-chain-group">
-            <p class="bx-chain-kind"><span class="bx-badge">Market data only</span></p>
-            <ul class="bx-chains" aria-label="Market data only, no contract safety check">
-              <li>TON</li>
-              <li>Hyperliquid</li>
-              <li>Aptos</li>
-            </ul>
-          </div>
+  <section class="chapter-intro" id="ecosystem">
+    <div class="home-wrap intro-grid reveal">
+      <p class="eyebrow">01 / THE ECOSYSTEM</p>
+      <div><h2>Before you can spot a risk,<br><em>you need to see the system.</em></h2><p>Crypto is not just coins and charts. It is a network of blockchains, applications, contracts, wallets and people. Let's connect the pieces.</p></div>
+    </div>
+  </section>
+
+  <section class="ecosystem-section story-section" data-scene="ecosystem">
+    <div class="home-wrap story-layout">
+      <div class="story-visual">
+        <div class="visual-sticky">
+          <div class="visual-label"><span>ECOSYSTEM MAP</span><span class="visual-index">01 / 03</span></div>
+          <svg class="story-svg ecosystem-svg" viewBox="0 0 600 560" role="img" aria-labelledby="eco-svg-title">
+            <title id="eco-svg-title">A connected map of blockchain, smart contracts, wallets, tokens and applications</title>
+            <defs><radialGradient id="ecoGlow"><stop stop-color="#48d58a" stop-opacity=".28"/><stop offset="1" stop-color="#48d58a" stop-opacity="0"/></radialGradient><linearGradient id="ecoLine"><stop stop-color="#46d48b" stop-opacity=".1"/><stop offset=".5" stop-color="#46d48b"/><stop offset="1" stop-color="#46d48b" stop-opacity=".1"/></linearGradient></defs>
+            <circle cx="300" cy="280" r="205" fill="url(#ecoGlow)"/>
+            <g class="network-lines"><path d="M300 280 140 130M300 280 460 130M300 280 110 360M300 280 480 370M300 280 300 65M300 280 300 490M140 130 300 65M460 130 300 65M110 360 300 490M480 370 300 490M140 130 110 360M460 130 480 370"/></g>
+            <g class="network-pulse"><circle cx="300" cy="280" r="135"/><circle cx="300" cy="280" r="185"/></g>
+            <g class="map-node node-blockchain"><rect x="220" y="235" width="160" height="90" rx="18"/><text x="300" y="273">BLOCKCHAIN</text><text class="node-sub" x="300" y="297">shared ledger</text></g>
+            <g class="map-node"><rect x="70" y="92" width="140" height="70" rx="14"/><text x="140" y="122">WALLETS</text><text class="node-sub" x="140" y="143">keys &amp; access</text></g>
+            <g class="map-node"><rect x="390" y="92" width="140" height="70" rx="14"/><text x="460" y="122">TOKENS</text><text class="node-sub" x="460" y="143">digital assets</text></g>
+            <g class="map-node"><rect x="35" y="325" width="150" height="70" rx="14"/><text x="110" y="355">CONTRACTS</text><text class="node-sub" x="110" y="376">rules in code</text></g>
+            <g class="map-node"><rect x="405" y="335" width="150" height="70" rx="14"/><text x="480" y="365">APPLICATIONS</text><text class="node-sub" x="480" y="386">DeFi &amp; more</text></g>
+            <g class="map-node"><rect x="225" y="30" width="150" height="70" rx="14"/><text x="300" y="60">VALIDATORS</text><text class="node-sub" x="300" y="81">network operators</text></g>
+            <g class="map-node"><rect x="225" y="460" width="150" height="70" rx="14"/><text x="300" y="490">EXCHANGES</text><text class="node-sub" x="300" y="511">trade &amp; swaps</text></g>
+          </svg>
+          <p class="visual-caption">A simplified map. Real networks contain many more layers and dependencies.</p>
         </div>
       </div>
-    </section>
-
-    <section class="bx-tools" id="tools" aria-labelledby="tools-title">
-      <div class="bx-wrap">
-        <h2 id="tools-title">Tools</h2>
-        <p class="bx-lede">Three are live and one is a preview. The others are not ready yet.</p>
-        <div class="bx-tool-grid">
-          <a class="bx-tool" href="/scanner/">
-            <p class="bx-kicker">Live</p>
-            <h3>BluntX Scanner</h3>
-            <p>Paste an address or a token page link. Low risk, Caution, or High risk, with the findings behind the score.</p>
-            <span class="bx-tool-go">Open scanner</span>
-          </a>
-          <a class="bx-tool" href="/traplight/">
-            <p class="bx-kicker">Live</p>
-            <h3>BluntX Traplight</h3>
-            <p>Paste a link, message, or snippet. This check stays in your browser. Nothing is uploaded.</p>
-            <span class="bx-tool-go">Open Traplight</span>
-          </a>
-          <a class="bx-tool" href="/markets/">
-            <p class="bx-kicker">Live</p>
-            <h3>BluntX Markets</h3>
-            <p>Liquidity, volume, and flow, without a trading screen.</p>
-            <span class="bx-tool-go">Open Markets</span>
-          </a>
-          <a class="bx-tool" href="/wallet-shield/">
-            <p class="bx-kicker bx-kicker-preview">Preview</p>
-            <h3>Wallet Shield</h3>
-            <p>Watches wallet signing requests. Warnings come in the next version.</p>
-            <span class="bx-tool-go">Open Wallet Shield</span>
-          </a>
-        </div>
-        <h3 class="bx-soon-label">Coming soon</h3>
-        <ul class="bx-soon">
-          <li>
-            <h3>Watchtower</h3>
-            <p>A watch on a token when its risk changes.</p>
-            <span class="bx-soon-tag">Coming soon</span>
-          </li>
-          <li>
-            <h3>Contract Lab</h3>
-            <p>A reading of a contract's permissions before you interact.</p>
-            <span class="bx-soon-tag">Coming soon</span>
-          </li>
-        </ul>
+      <div class="story-copy">
+        <article class="story-card reveal"><span class="card-number">01</span><p class="eyebrow">THE FOUNDATION</p><h3>Blockchains</h3><p>A blockchain is a shared record of activity maintained by a network. Ethereum, Solana and other chains use different designs to agree on and record transactions.</p><div class="term-row"><span>Layer 1</span><span>Layer 2</span><span>Validators</span><span>Nodes</span><span>Finality</span></div></article>
+        <article class="story-card reveal"><span class="card-number">02</span><p class="eyebrow">THE ACCESS POINT</p><h3>Wallets &amp; addresses</h3><p>A wallet manages the keys used to control blockchain accounts. An address is public; a private key or recovery phrase must stay secret. A wallet does not hold coins like a physical purse.</p><div class="term-row"><span>Seed phrase</span><span>Private key</span><span>Custody</span><span>Signing</span></div></article>
+        <article class="story-card reveal"><span class="card-number">03</span><p class="eyebrow">THE ASSETS</p><h3>Coins &amp; tokens</h3><p>Coins are native to a blockchain. Tokens are created using that chain's token rules. They can represent stable-value assets, governance rights, collectibles, or speculative projects.</p><div class="term-row"><span>Stablecoins</span><span>ERC-20</span><span>NFTs</span><span>Supply</span><span>FDV</span></div></article>
+        <article class="story-card reveal"><span class="card-number">04</span><p class="eyebrow">THE LOGIC</p><h3>Smart contracts</h3><p>Smart contracts are programs stored and executed on a blockchain. Their permissions matter: some can mint tokens, pause transfers, change fees, blacklist addresses or upgrade their code.</p><div class="term-row"><span>Owner</span><span>Proxy</span><span>Mint</span><span>Blacklist</span><span>Multisig</span></div></article>
+        <article class="story-card reveal"><span class="card-number">05</span><p class="eyebrow">THE ACTIVITY</p><h3>Transactions, swaps &amp; DeFi</h3><p>People use applications to swap tokens, lend, borrow, provide liquidity, bridge assets and interact with protocols. Each action has different mechanics and risks.</p><div class="term-row"><span>Gas</span><span>DEX</span><span>AMM</span><span>Liquidity</span><span>Bridge</span><span>Slippage</span></div></article>
+        <article class="story-card reveal"><span class="card-number">06</span><p class="eyebrow">THE INFRASTRUCTURE</p><h3>What connects it all</h3><p>RPC providers, oracles, indexers, bridges, sequencers and data services help applications communicate with networks. They are part of the system too—and can introduce dependencies.</p><div class="term-row"><span>RPC</span><span>Oracle</span><span>Indexer</span><span>Sequencer</span><span>MEV</span></div></article>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <section class="journey-section">
+    <div class="home-wrap journey-wrap">
+      <div class="journey-heading reveal"><p class="eyebrow">FOLLOW ONE TRANSACTION</p><h2>What happens when<br><em>you press “Swap”?</em></h2><p>A simplified journey through the parts you just learned.</p></div>
+      <div class="journey-track">
+        <div class="journey-step reveal"><span>01</span><b>Choose a token pair</b><p>You select what you want to exchange in a wallet or app.</p></div>
+        <div class="journey-step reveal"><span>02</span><b>Review the quote</b><p>The app shows an estimated output, price impact and network fee.</p></div>
+        <div class="journey-step reveal"><span>03</span><b>Sign the request</b><p>Your wallet asks you to authorize a specific transaction.</p></div>
+        <div class="journey-step reveal"><span>04</span><b>Network processes it</b><p>The transaction is broadcast, checked and included if it succeeds.</p></div>
+        <div class="journey-step reveal"><span>05</span><b>Check the result</b><p>Tokens and balances update—or the transaction may fail and still cost a fee.</p></div>
+      </div>
+      <p class="journey-note">This is an educational example, not a live transaction. Exact steps vary by chain, wallet and application.</p>
+    </div>
+  </section>
+
+  <section class="chapter-intro risk-intro" id="risks">
+    <div class="home-wrap intro-grid reveal">
+      <p class="eyebrow">02 / THE RISK MAP</p>
+      <div><h2>Every connection creates<br><em>somewhere to go wrong.</em></h2><p>Risk can come from code, people, permissions, liquidity, infrastructure or misleading information. Not every risk can be detected by a token scanner.</p></div>
+    </div>
+  </section>
+
+  <section class="risk-section story-section" data-scene="risks">
+    <div class="home-wrap story-layout risk-layout">
+      <div class="story-visual">
+        <div class="visual-sticky">
+          <div class="visual-label"><span>RISK SURFACE</span><span class="visual-index">02 / 03</span></div>
+          <svg class="story-svg risk-svg" viewBox="0 0 600 560" role="img" aria-labelledby="risk-svg-title">
+            <title id="risk-svg-title">Risk points appearing across a connected blockchain network</title>
+            <g class="risk-grid"><path d="M300 280 140 130M300 280 460 130M300 280 110 360M300 280 480 370M300 280 300 65M300 280 300 490"/></g>
+            <circle class="risk-radar" cx="300" cy="280" r="90"/><circle class="risk-radar radar-two" cx="300" cy="280" r="170"/>
+            <g class="risk-center"><rect x="220" y="235" width="160" height="90" rx="18"/><text x="300" y="273">WEB3</text><text class="node-sub" x="300" y="297">risk surface</text></g>
+            <g class="risk-point"><circle cx="140" cy="130" r="23"/><text x="140" y="137">!</text><text class="risk-label" x="140" y="91">PHISHING</text></g>
+            <g class="risk-point"><circle cx="460" cy="130" r="23"/><text x="460" y="137">!</text><text class="risk-label" x="460" y="91">BAD CODE</text></g>
+            <g class="risk-point"><circle cx="110" cy="360" r="23"/><text x="110" y="367">!</text><text class="risk-label" x="110" y="411">HONEYPOT</text></g>
+            <g class="risk-point"><circle cx="480" cy="370" r="23"/><text x="480" y="377">!</text><text class="risk-label" x="480" y="421">LOW LIQUIDITY</text></g>
+            <g class="risk-point"><circle cx="300" cy="65" r="23"/><text x="300" y="72">!</text><text class="risk-label" x="300" y="27">BRIDGE / ORACLE</text></g>
+            <g class="risk-point"><circle cx="300" cy="490" r="23"/><text x="300" y="497">!</text><text class="risk-label" x="300" y="540">KEY / APPROVAL</text></g>
+          </svg>
+          <p class="visual-caption">Illustrative risk categories—not a live threat map or a claim that every point is compromised.</p>
+        </div>
+      </div>
+      <div class="story-copy risk-copy">
+        <article class="story-card risk-card reveal"><span class="card-number">01</span><p class="eyebrow">CONTRACT &amp; TOKEN</p><h3>Malicious or misleading code</h3><p>Honeypots, hidden transfer restrictions, excessive taxes, privileged minting, blacklists, upgrade powers and counterfeit tokens can change what holders are able to do.</p><div class="risk-tags"><span>Honeypot</span><span>Rug pull</span><span>Hidden owner powers</span></div></article>
+        <article class="story-card risk-card reveal"><span class="card-number">02</span><p class="eyebrow">LIQUIDITY &amp; MARKET</p><h3>Exiting may be harder than entering</h3><p>Thin liquidity, manipulated volume, concentrated holdings, sudden liquidity removal and extreme slippage can make a trade costly or impossible at the expected price.</p><div class="risk-tags"><span>Liquidity removal</span><span>Slippage</span><span>Market manipulation</span></div></article>
+        <article class="story-card risk-card reveal"><span class="card-number">03</span><p class="eyebrow">WALLET &amp; PERMISSIONS</p><h3>Authorizing the wrong thing</h3><p>A malicious signature, unlimited token approval, deceptive transaction or compromised recovery phrase can expose assets. A wallet prompt deserves careful inspection.</p><div class="risk-tags"><span>Drainer</span><span>Bad approval</span><span>Key theft</span></div></article>
+        <article class="story-card risk-card reveal"><span class="card-number">04</span><p class="eyebrow">LINKS &amp; IDENTITY</p><h3>Being sent to the wrong place</h3><p>Fake websites, impersonation, phishing messages, fake support accounts and address poisoning can trick people into revealing secrets or sending funds to an attacker.</p><div class="risk-tags"><span>Phishing</span><span>Impersonation</span><span>Address poisoning</span></div></article>
+        <article class="story-card risk-card reveal"><span class="card-number">05</span><p class="eyebrow">PROTOCOL &amp; INFRASTRUCTURE</p><h3>Risks beyond a single token</h3><p>Bridge exploits, oracle failures, governance attacks, compromised infrastructure, chain outages and protocol insolvency can affect users even when a token contract looks ordinary.</p><div class="risk-tags"><span>Bridge</span><span>Oracle</span><span>Governance</span><span>Infrastructure</span></div></article>
+        <article class="story-card risk-card reveal"><span class="card-number">06</span><p class="eyebrow">HUMAN &amp; REGULATORY</p><h3>Not every risk is technical</h3><p>Anonymous teams, misleading claims, poor disclosures, legal restrictions, social engineering and speculative behaviour are difficult or impossible to settle with automated code checks.</p><div class="risk-tags"><span>Team risk</span><span>Disclosure</span><span>Regulation</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="reality-band">
+    <div class="home-wrap reality-inner reveal"><span class="reality-symbol">i</span><div><p class="eyebrow">IMPORTANT DISTINCTION</p><h2>A clean scan is not a guarantee.</h2><p>Automated checks can only assess the signals and data available to them. Unknown means unknown. A tool may miss a threat, a provider may be unavailable, and risk can change after a check.</p></div></div>
+  </section>
+
+  <section class="chapter-intro bluntx-intro" id="bluntx">
+    <div class="home-wrap intro-grid reveal">
+      <p class="eyebrow">03 / WHERE BLUNTX FITS</p>
+      <div><h2>Understand the risk.<br><em>Choose the right check.</em></h2><p>BLUNTX is building a set of focused tools for different parts of the Web3 journey. Each tool has a defined job—and clear limits.</p></div>
+    </div>
+  </section>
+
+  <section class="product-section story-section" data-scene="products">
+    <div class="home-wrap story-layout product-layout">
+      <div class="story-visual">
+        <div class="visual-sticky">
+          <div class="visual-label"><span>BLUNTX TOOL MAP</span><span class="visual-index">03 / 03</span></div>
+          <div class="tool-map-visual">
+            <div class="tool-map-core"><span>BLUNT<span>X</span></span><small>SECURITY INTELLIGENCE</small></div>
+            <div class="tool-orbit orbit-a"><span>SCANNER</span></div><div class="tool-orbit orbit-b"><span>TRAPLIGHT</span></div><div class="tool-orbit orbit-c"><span>MARKETS</span></div><div class="tool-orbit orbit-d"><span>WALLET SHIELD</span></div>
+            <div class="tool-map-foot">ONE ECOSYSTEM · FOCUSED TOOLS</div>
+          </div>
+          <p class="visual-caption">Product roles are shown separately. Availability and capabilities are stated on each tool.</p>
+        </div>
+      </div>
+      <div class="story-copy product-copy">
+        <article class="story-card product-card reveal"><span class="product-status live">LIVE</span><p class="eyebrow">TOKEN &amp; CONTRACT SIGNALS</p><h3>BLUNTX Scanner</h3><p>Inspect supported token addresses for contract, liquidity and holder-related signals. Review the findings behind the result instead of relying on a label alone.</p><p class="helps"><b>Can help with:</b> suspicious token mechanics, liquidity signals and holder concentration.</p><a class="product-link" href="/scanner/">Open Scanner <span>↗</span></a></article>
+        <article class="story-card product-card reveal"><span class="product-status live">LIVE</span><p class="eyebrow">LINKS &amp; CONTENT</p><h3>BLUNTX Traplight</h3><p>Inspect suspicious links, messages and snippets before trusting them. It focuses on the content you submit, not the safety of a token contract.</p><p class="helps"><b>Can help with:</b> phishing indicators, impersonation patterns and suspicious content.</p><a class="product-link" href="/traplight/">Open Traplight <span>↗</span></a></article>
+        <article class="story-card product-card reveal"><span class="product-status beta">BETA</span><p class="eyebrow">MARKET CONDITIONS</p><h3>BLUNTX Markets</h3><p>Explore liquidity, volume and market-flow context. Market information is not a recommendation to buy or sell.</p><p class="helps"><b>Can help with:</b> understanding market conditions and trading context.</p><a class="product-link" href="/markets/">Open Markets <span>↗</span></a></article>
+        <article class="story-card product-card reveal"><span class="product-status preview">PREVIEW</span><p class="eyebrow">WALLET INTERACTION</p><h3>Wallet Shield</h3><p>A browser-extension workstream focused on wallet signing requests. The current preview has limited functionality; it should not be treated as a complete transaction-warning system.</p><p class="helps"><b>Intended focus:</b> helping users understand wallet requests before approving them.</p><a class="product-link" href="/wallet-shield/">View Wallet Shield <span>↗</span></a></article>
+        <article class="story-card product-card future-card reveal"><span class="product-status future">COMING SOON</span><p class="eyebrow">CONTINUOUS MONITORING</p><h3>Watchtower</h3><p>Planned monitoring for changes that may affect a token's risk profile.</p></article>
+        <article class="story-card product-card future-card reveal"><span class="product-status future">COMING SOON</span><p class="eyebrow">ADVANCED CONTRACT REVIEW</p><h3>Contract Lab</h3><p>Planned deeper inspection of contract permissions and behaviour.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="coverage-section">
+    <div class="home-wrap coverage-grid reveal"><div><p class="eyebrow">SCOPE MATTERS</p><h2>Know what a tool<br><em>actually checks.</em></h2></div><div class="coverage-copy"><p>Coverage differs by chain and product. The Scanner currently distinguishes chains with contract-safety checks from those with market-data-only coverage. Always read the current tool status before relying on a result.</p><a class="home-text-link" href="/tools/token-checker/status.html">Scanner status &amp; reliability ↗</a><a class="home-text-link" href="/how.html">How BLUNTX works ↗</a></div></div>
+  </section>
+
+  <section class="knowledge-section" id="knowledge">
+    <div class="home-wrap knowledge-inner reveal">
+      <div class="knowledge-copy"><p class="eyebrow">THE KNOWLEDGE PORTAL</p><h2>Crypto has its own language.<br><em>Let's make it clear.</em></h2><p>Open the glossary whenever a term feels unfamiliar. Plain-English definitions, grouped by topic, without sending you away from the page.</p></div>
+      <button class="knowledge-portal" id="glossary-toggle" type="button" aria-expanded="false" aria-controls="glossary-panel">
+        <span class="portal-rings"><i></i><i></i><i></i><b>BX</b></span><span class="portal-label">OPEN KNOWLEDGE PORTAL</span><span class="portal-action">Explore glossary <b aria-hidden="true">↗</b></span>
+      </button>
+    </div>
+    <div class="home-wrap glossary-panel" id="glossary-panel" hidden>
+      <div class="glossary-top"><div><p class="eyebrow">QUICK REFERENCE</p><h3>Web3, explained simply.</h3></div><button type="button" class="glossary-close" id="glossary-close" aria-label="Close glossary">×</button></div>
+      <label class="glossary-search-label" for="glossary-search">Find a term</label><input class="glossary-search" id="glossary-search" type="search" placeholder="Search blockchain, gas, liquidity..." autocomplete="off">
+      <div class="glossary-list" id="glossary-list">
+        <details class="glossary-item"><summary>Address</summary><p>A public identifier used to receive assets or interact with a blockchain account or contract.</p></details>
+        <details class="glossary-item"><summary>AMM (automated market maker)</summary><p>A system that lets users trade against liquidity pools using programmed pricing rules instead of a traditional order book.</p></details>
+        <details class="glossary-item"><summary>Blockchain</summary><p>A shared digital record maintained by a network of computers according to agreed rules.</p></details>
+        <details class="glossary-item"><summary>Bridge</summary><p>A system that moves value or messages between separate blockchain networks. Bridges introduce their own technical and trust assumptions.</p></details>
+        <details class="glossary-item"><summary>DEX (decentralized exchange)</summary><p>An application or protocol that enables users to trade crypto assets through blockchain-based contracts or other on-chain mechanisms.</p></details>
+        <details class="glossary-item"><summary>FDV (fully diluted valuation)</summary><p>A token valuation estimate calculated by multiplying its current price by its maximum or assumed fully diluted supply.</p></details>
+        <details class="glossary-item"><summary>Gas fee</summary><p>A network fee paid to process a transaction. It is separate from the amount of a token being swapped or transferred.</p></details>
+        <details class="glossary-item"><summary>Honeypot</summary><p>A malicious or restrictive token design that may let people buy but prevent or severely limit selling.</p></details>
+        <details class="glossary-item"><summary>Liquidity</summary><p>How much value is available to trade without causing a large change in price. Low liquidity can make exits difficult or expensive.</p></details>
+        <details class="glossary-item"><summary>MEV</summary><p>Maximal extractable value: value that block producers or other actors may gain by changing the ordering, inclusion or exclusion of transactions.</p></details>
+        <details class="glossary-item"><summary>Private key</summary><p>A secret cryptographic value that authorizes control of an account. Anyone who obtains it may be able to control the assets.</p></details>
+        <details class="glossary-item"><summary>RPC</summary><p>A service interface that lets an application or wallet request information from a blockchain node.</p></details>
+        <details class="glossary-item"><summary>Seed phrase</summary><p>A set of words that can restore a wallet's keys. It should never be shared with a website, support agent or another person.</p></details>
+        <details class="glossary-item"><summary>Slippage</summary><p>The difference between the expected trade price and the actual execution price, often caused by market movement or limited liquidity.</p></details>
+        <details class="glossary-item"><summary>Smart contract</summary><p>Program code deployed to a blockchain that executes when its conditions and rules are met.</p></details>
+        <details class="glossary-item"><summary>Token approval</summary><p>Permission allowing a smart contract to move a specified token from your wallet, within the approved amount or allowance.</p></details>
+        <details class="glossary-item"><summary>Validator</summary><p>A network participant that helps verify transactions and maintain consensus on supported proof-of-stake blockchains.</p></details>
+        <p class="glossary-empty" id="glossary-empty" hidden>No matching terms. Try another word.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing-section">
+    <div class="home-wrap closing-inner reveal"><p class="eyebrow">MAKE YOUR NEXT MOVE INFORMED</p><h2>Don't trust a label.<br><em>Understand the evidence.</em></h2><p>Start with a token check, inspect a suspicious link, or learn how the ecosystem works. No wallet connection or account is needed to explore the site.</p><div class="hero-actions"><a class="home-button home-button-primary" href="/scanner/">Open BLUNTX Scanner <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/faq.html">Read the FAQ ↗</a></div><p class="closing-disclaimer">BLUNTX tools provide automated signals and information, not guarantees. Results may be incomplete, delayed or wrong. This is not financial advice.</p></div>
+  </section>
+</main>
 
   <footer class="bx-foot">
     <div class="bx-wrap bx-foot-in">
