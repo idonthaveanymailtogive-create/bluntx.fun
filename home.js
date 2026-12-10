@@ -1,6 +1,8 @@
 /* Homepage-only interactions. All visuals and assets are local to the page. */
 (function(){
   'use strict';
+  // Keep the page readable if this script fails before enhancement starts.
+  document.documentElement.classList.add('js-ready');
   function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
   ready(function(){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,7 +15,9 @@
       reveals.forEach(function(el){revealObserver.observe(el);});
     }
     var scenes=document.querySelectorAll('.story-section[data-scene]');
-    if('IntersectionObserver'in window){
+    if(reduce||!('IntersectionObserver'in window)){
+      scenes.forEach(function(section){section.setAttribute('data-active','true');});
+    }else{
       var sceneObserver=new IntersectionObserver(function(entries){
         entries.forEach(function(entry){if(entry.isIntersecting){entry.target.setAttribute('data-active','true');}});
       },{threshold:.18});
