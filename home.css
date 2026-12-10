@@ -219,3 +219,7 @@
   .js-ready .reveal{opacity:1;transform:none;transition:none}
   .js-ready .story-section .map-node,.js-ready .risk-point{opacity:1;transform:none;transition:none}
 }
+
+@media(max-width:680px){
+  .js-ready .story-section .map-node,.js-ready .story-section .risk-point{opacity:1;transform:none}
+}
