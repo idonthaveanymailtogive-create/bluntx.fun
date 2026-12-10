@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
   <title>BluntX — See the risk before you buy</title>
-  <meta name="description" content="No wallet, no account. Paste a token address. Full contract safety checks on Solana, EVM chains, Tron and Sui. Market data only on TON, Hyperliquid and Aptos.">
+  <meta name="description" content="Learn how Web3 works, understand common risks, and explore evidence-led security tools. No wallet or account required.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — See the risk before you buy">
@@ -195,6 +195,7 @@
         <p class="hero-brand">BLUNT<span>X</span></p>
         <h1 id="home-title">Understand the system.<br><em>See the risk.</em></h1>
         <p class="hero-lede">Web3 is powerful. It is also complicated. Learn how it works, understand where things can go wrong, and find out where BLUNTX can help.</p>
+        <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
         <div class="hero-actions">
           <a class="home-button home-button-primary" href="#ecosystem">Explore the ecosystem <span aria-hidden="true">↓</span></a>
           <a class="home-text-link" href="/scanner/">Or scan a token <span aria-hidden="true">↗</span></a>
