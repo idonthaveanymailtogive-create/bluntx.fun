@@ -1,0 +1,192 @@
+/* Contract Lab only. Uses the site colours. No extra palette. */
+
+.cl-main { padding: 5.5rem 0 3.25rem; }
+.cl-main h1 {
+  font-size: clamp(1.85rem, 6vw, 2.55rem);
+  max-width: 14ch;
+  margin: 0 0 .15rem;
+}
+.cl-lead {
+  margin: .7rem 0 0;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.cl-banner {
+  margin: 1.15rem 0 0;
+  padding: 1rem 1.05rem 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: .9rem;
+  background: var(--bg-2);
+}
+.cl-banner h2 {
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  margin: 0 0 .4rem;
+}
+.cl-banner p {
+  margin: 0;
+  max-width: 40rem;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cl-form { margin-top: 1.2rem; }
+.cl-row { display: grid; gap: .75rem; }
+.cl-field { display: grid; gap: .35rem; min-width: 0; }
+.cl-field span {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.cl-form input,
+.cl-form select {
+  width: 100%;
+  min-height: 48px;
+  font-size: 16px;
+  line-height: 1.3;
+  padding: .65rem .8rem;
+  border-radius: .75rem;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--text);
+}
+.cl-form input:focus,
+.cl-form select:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.cl-go {
+  min-height: 48px;
+  width: 100%;
+  padding: 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pill);
+  color: var(--pill-text);
+  font-weight: 650;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.cl-go:disabled { opacity: .55; cursor: default; }
+.cl-go:hover:not(:disabled) { background: var(--pill-hover); }
+
+.cl-live {
+  margin: .85rem 0 0;
+  min-height: 1.4em;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+.cl-off,
+.cl-card,
+.cl-limit,
+.cl-again {
+  margin-top: 1rem;
+  padding: 1rem 1rem .95rem;
+  border: 1px solid var(--line);
+  border-radius: .9rem;
+  background: color-mix(in srgb, var(--bg-2) 82%, transparent);
+}
+.cl-report h2.cl-block { margin: 1.3rem 0 .35rem; }
+.cl-report h2.cl-block:first-child { margin-top: 0; }
+.cl-off h2,
+.cl-card h3,
+.cl-limit h2 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  margin: 0 0 .35rem;
+}
+.cl-off p,
+.cl-card p,
+.cl-limit li,
+.cl-again p,
+.cl-meta,
+.cl-files {
+  margin: .4rem 0 0;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.cl-card p strong { color: var(--text); font-weight: 650; }
+.cl-meta { margin-top: .8rem; }
+.cl-addr {
+  font-family: var(--mono);
+  font-size: .82rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.cl-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin-top: .7rem;
+  align-items: center;
+}
+.cl-links a,
+.cl-textbtn {
+  color: var(--text);
+  font-weight: 650;
+  font-size: .92rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.cl-textbtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cl-line {
+  margin: .55rem 0 0;
+  padding: .6rem .7rem;
+  border-radius: .65rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 12.5px/1.45 var(--mono);
+  color: var(--text);
+}
+.cl-line-loc {
+  display: block;
+  margin-bottom: .25rem;
+  color: var(--faint);
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.cl-limit ul { margin: .2rem 0 0; padding: 0 0 0 1.1rem; }
+.cl-limit li { margin: .45rem 0 0; }
+.cl-again { border-style: solid; }
+.cl-again p { margin: 0; color: var(--text); }
+.cl-source {
+  margin: .9rem 0 0;
+  color: var(--faint);
+  font-size: .82rem;
+}
+
+@media (min-width: 720px) {
+  .cl-row {
+    grid-template-columns: 11rem minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .cl-go { width: auto; }
+}
+
+@media (max-width: 419px) {
+  .cl-main { padding-top: 5.15rem; }
+  .cl-main h1 { font-size: 1.7rem; }
+}
