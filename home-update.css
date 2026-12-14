@@ -25,6 +25,7 @@ html[data-theme="light"] body.bx-site{
 .hx-kicker{margin:0 0 1rem;color:var(--accent-text)}
 .hx-wordmark{font:400 clamp(3.5rem,9vw,7.4rem)/.9 Georgia,"Times New Roman",serif;letter-spacing:-.075em;margin:0 0 1.4rem;color:var(--text)}
 .hx-wordmark span{color:var(--accent-text)}
+.hx-brand-tagline{margin:-.7rem 0 1.5rem;color:var(--muted);font:italic 1rem/1.4 Georgia,"Times New Roman",serif;letter-spacing:.01em}
 .hx-hero h1,.hx-section-heading h2,.hx-trust-inner h2,.hx-next-inner h2{
   font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.055em;line-height:1.04
 }
