@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>BluntX — Privacy-first Web3 security project</title>
   <meta name="description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
-  <meta name="theme-color" content="#070809">
+  <meta name="theme-color" content="#030606">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — Privacy-first Web3 security project">
   <meta property="og:description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
@@ -34,6 +34,9 @@
   <script src="/site.js"></script>
 </head>
 <body class="bx-site">
+  <div class="bx-fixed-bg" aria-hidden="true">
+    <canvas class="bx-field" id="bx-field"></canvas>
+  </div>
   <a class="skip" href="#content">Skip to content</a>
   <header class="bx-nav" id="bx-nav">
     <div class="bx-nav-in">
@@ -196,16 +199,30 @@
 
   <main id="content">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-wrap hero-copy reveal">
-      <h1 id="home-title">Don’t trust blindly.<br><em>Check bluntly.</em></h1>
-      <p class="hero-lede">A privacy-first Web3 security project.</p>
-      <p class="hero-boundary">No wallet connection. No account.</p>
-      <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
-      <ul class="hero-tags">
-        <li>No wallet needed</li>
-        <li>No account</li>
-        <li>Runs in your browser</li>
-      </ul>
+    <div class="home-wrap hero-stage">
+      <div class="hero-copy reveal">
+        <p class="hero-pill"><i></i>Privacy-first · No wallet · On-chain</p>
+        <p class="hero-brand">BLUNT<span>X</span></p>
+        <h1 id="home-title">Don’t trust blindly.<br><em>Check bluntly.</em></h1>
+        <p class="hero-lede">A privacy-first Web3 security project.</p>
+        <p class="hero-boundary">No wallet connection. No account.</p>
+        <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
+        <ul class="hero-facts">
+          <li>No wallet needed</li>
+          <li>No account</li>
+          <li>Runs in your browser</li>
+        </ul>
+        <ul class="hero-chains">
+          <li>Solana</li>
+          <li>Ethereum</li>
+          <li>Base</li>
+          <li>BNB</li>
+        </ul>
+      </div>
+      <div class="hero-emblem reveal">
+        <img class="hero-shield hero-shield-dark" src="/assets/shield-dark.jpg" alt="" width="1024" height="1024">
+        <img class="hero-shield hero-shield-light" src="/assets/shield-light.jpg" alt="" width="1024" height="1024">
+      </div>
     </div>
   </section>
 
