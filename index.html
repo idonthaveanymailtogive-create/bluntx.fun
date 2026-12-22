@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="no-referrer">
-  <title>BluntX — See the risk before you buy</title>
-  <meta name="description" content="Learn how Web3 works, understand common risks, and explore evidence-led security tools. No wallet or account required.">
+  <title>BluntX — Privacy-first Web3 security project</title>
+  <meta name="description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="BluntX — See the risk before you buy">
-  <meta property="og:description" content="Learn how Web3 works, understand common risks, and explore evidence-led security tools. No wallet or account required.">
+  <meta property="og:title" content="BluntX — Privacy-first Web3 security project">
+  <meta property="og:description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
   <meta property="og:url" content="https://bluntx.fun/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -187,45 +187,37 @@
     </div>
   </header>
 
+  <div class="home-banner" role="status">
+    <div class="home-wrap home-banner-in">
+      <p>BluntX is still in early phase — building and testing.</p>
+      <p>Try the tools and give suggestions and feedback.</p>
+    </div>
+  </div>
+
   <main id="content">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-wrap hero-grid">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="status-dot"></span> WEB3 SECURITY INTELLIGENCE</p>
-        <p class="hero-brand">BLUNT<span>X</span></p>
-        <h1 id="home-title">Understand the system.<br><em>See the risk.</em></h1>
-        <p class="hero-lede">Web3 is powerful. It is also complicated. Learn how it works, understand where things can go wrong, and find out where BLUNTX can help.</p>
-        <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
-        <div class="hero-actions">
-          <a class="home-button home-button-primary" href="#ecosystem">Explore the ecosystem <span aria-hidden="true">↓</span></a>
-          <a class="home-text-link" href="/scanner/">Or scan a token <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-proof"><span>NO WALLET REQUIRED</span><i></i><span>NO ACCOUNT</span><i></i><span>EVIDENCE-LED</span></div>
-      </div>
-      <div class="hero-art reveal" aria-label="Abstract illustration of a connected Web3 network">
-        <div class="hero-art-orbit orbit-one"></div><div class="hero-art-orbit orbit-two"></div>
-        <div class="hero-core"><span class="core-ring"></span><span class="core-mark">B<span>X</span></span><small>WEB3 / NETWORK</small></div>
-        <span class="hero-node node-a"><b></b> BLOCKCHAIN</span><span class="hero-node node-b"><b></b> WALLET</span>
-        <span class="hero-node node-c"><b></b> CONTRACT</span><span class="hero-node node-d"><b></b> LIQUIDITY</span>
-        <span class="hero-coordinate">01 / THE SYSTEM</span>
-      </div>
-    </div>
-    <div class="home-wrap hero-bottom"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 — 03</span></div>
-  </section>
-
-  <section class="chapter-intro" id="ecosystem">
-    <div class="home-wrap intro-grid reveal">
-      <p class="eyebrow">01 / THE ECOSYSTEM</p>
-      <div><h2>Before you can spot a risk,<br><em>you need to see the system.</em></h2><p>Crypto is not just coins and charts. It is a network of blockchains, applications, contracts, wallets and people. Let's connect the pieces.</p></div>
+    <div class="home-wrap hero-copy reveal">
+      <h1 id="home-title">Don’t trust blindly.<br><em>Check bluntly.</em></h1>
+      <p class="hero-lede">A privacy-first Web3 security project.</p>
+      <p class="hero-boundary">No wallet connection. No account.</p>
+      <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
+      <ul class="hero-tags">
+        <li>No wallet needed</li>
+        <li>No account</li>
+        <li>Runs in your browser</li>
+      </ul>
     </div>
   </section>
 
-  <section class="ecosystem-section story-section" data-scene="ecosystem">
-    <div class="home-wrap story-layout">
-      <div class="story-visual">
-        <div class="visual-sticky">
-          <div class="visual-label"><span>ECOSYSTEM MAP</span><span class="visual-index">01 / 03</span></div>
-          <svg class="story-svg ecosystem-svg" viewBox="0 0 600 560" role="img" aria-labelledby="eco-svg-title">
+  <section class="ecosystem-section story-section" id="ecosystem" data-scene="ecosystem" aria-labelledby="eco-title">
+    <div class="home-wrap">
+      <div class="section-heading reveal">
+        <p class="eyebrow">THE ECOSYSTEM</p>
+        <h2 id="eco-title">Crypto in 10 steps</h2>
+      </div>
+      <div class="eco-map visual-sticky reveal">
+        <div class="visual-label"><span>ECOSYSTEM MAP</span><span class="visual-index">01 / 10</span></div>
+        <svg class="story-svg ecosystem-svg" viewBox="0 0 600 560" role="img" aria-labelledby="eco-svg-title">
             <title id="eco-svg-title">A connected map of blockchain, smart contracts, wallets, tokens and applications</title>
             <defs><radialGradient id="ecoGlow"><stop stop-color="#48d58a" stop-opacity=".28"/><stop offset="1" stop-color="#48d58a" stop-opacity="0"/></radialGradient><linearGradient id="ecoLine"><stop stop-color="#46d48b" stop-opacity=".1"/><stop offset=".5" stop-color="#46d48b"/><stop offset="1" stop-color="#46d48b" stop-opacity=".1"/></linearGradient></defs>
             <circle cx="300" cy="280" r="205" fill="url(#ecoGlow)"/>
@@ -239,109 +231,173 @@
             <g class="map-node"><rect x="225" y="30" width="150" height="70" rx="14"/><text x="300" y="60">VALIDATORS</text><text class="node-sub" x="300" y="81">network operators</text></g>
             <g class="map-node"><rect x="225" y="460" width="150" height="70" rx="14"/><text x="300" y="490">EXCHANGES</text><text class="node-sub" x="300" y="511">trade &amp; swaps</text></g>
           </svg>
-          <p class="visual-caption">A simplified map. Real networks contain many more layers and dependencies.</p>
-        </div>
+        <p class="visual-caption">A simplified map. Real networks contain many more layers and dependencies.</p>
       </div>
-      <div class="story-copy">
-        <article class="story-card reveal"><span class="card-number">01</span><p class="eyebrow">THE FOUNDATION</p><h3>Blockchains</h3><p>A blockchain is a shared record of activity maintained by a network. Ethereum, Solana and other chains use different designs to agree on and record transactions.</p><div class="term-row"><span>Layer 1</span><span>Layer 2</span><span>Validators</span><span>Nodes</span><span>Finality</span></div></article>
-        <article class="story-card reveal"><span class="card-number">02</span><p class="eyebrow">THE ACCESS POINT</p><h3>Wallets &amp; addresses</h3><p>A wallet manages the keys used to control blockchain accounts. An address is public; a private key or recovery phrase must stay secret. A wallet does not hold coins like a physical purse.</p><div class="term-row"><span>Seed phrase</span><span>Private key</span><span>Custody</span><span>Signing</span></div></article>
-        <article class="story-card reveal"><span class="card-number">03</span><p class="eyebrow">THE ASSETS</p><h3>Coins &amp; tokens</h3><p>Coins are native to a blockchain. Tokens are created using that chain's token rules. They can represent stable-value assets, governance rights, collectibles, or speculative projects.</p><div class="term-row"><span>Stablecoins</span><span>ERC-20</span><span>NFTs</span><span>Supply</span><span>FDV</span></div></article>
-        <article class="story-card reveal"><span class="card-number">04</span><p class="eyebrow">THE LOGIC</p><h3>Smart contracts</h3><p>Smart contracts are programs stored and executed on a blockchain. Their permissions matter: some can mint tokens, pause transfers, change fees, blacklist addresses or upgrade their code.</p><div class="term-row"><span>Owner</span><span>Proxy</span><span>Mint</span><span>Blacklist</span><span>Multisig</span></div></article>
-        <article class="story-card reveal"><span class="card-number">05</span><p class="eyebrow">THE ACTIVITY</p><h3>Transactions, swaps &amp; DeFi</h3><p>People use applications to swap tokens, lend, borrow, provide liquidity, bridge assets and interact with protocols. Each action has different mechanics and risks.</p><div class="term-row"><span>Gas</span><span>DEX</span><span>AMM</span><span>Liquidity</span><span>Bridge</span><span>Slippage</span></div></article>
-        <article class="story-card reveal"><span class="card-number">06</span><p class="eyebrow">THE INFRASTRUCTURE</p><h3>What connects it all</h3><p>RPC providers, oracles, indexers, bridges, sequencers and data services help applications communicate with networks. They are part of the system too—and can introduce dependencies.</p><div class="term-row"><span>RPC</span><span>Oracle</span><span>Indexer</span><span>Sequencer</span><span>MEV</span></div></article>
-      </div>
+      <ol class="eco-steps">
+        <li class="eco-step reveal"><span class="eco-num">01</span><div><h3>What crypto is</h3><p>Digital money and assets that live on the internet and are recorded on blockchains.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">02</span><div><h3>Blockchains</h3><p>A shared record that many computers keep together, so no one person can quietly change it.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">03</span><div><h3>Coins and tokens</h3><p>A coin is a blockchain’s own money. A token is made on top of a blockchain.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">04</span><div><h3>Wallets and keys</h3><p>A wallet holds your crypto. Your address is public. Your seed phrase is secret.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">05</span><div><h3>Smart contracts</h3><p>Programs on a blockchain. Some token owners keep special powers, like creating more tokens.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">06</span><div><h3>Where new tokens come from</h3><p>Anyone can create a token. Launchpads make it take minutes.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">07</span><div><h3>Liquidity and price</h3><p>Trades happen against money held in a pool. Small pools move a lot.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">08</span><div><h3>Where people trade</h3><p>Exchanges hold your coins. Swap apps trade from your own wallet.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">09</span><div><h3>Bridges</h3><p>Bridges move value from one blockchain to another.</p></div></li>
+        <li class="eco-step reveal"><span class="eco-num">10</span><div><h3>Fees</h3><p>Every action costs a fee, even when it fails.</p></div></li>
+      </ol>
     </div>
   </section>
 
-  <section class="journey-section">
-    <div class="home-wrap journey-wrap">
-      <div class="journey-heading reveal"><p class="eyebrow">FOLLOW ONE TRANSACTION</p><h2>What happens when<br><em>you press “Swap”?</em></h2><p>A simplified journey through the parts you just learned.</p></div>
-      <div class="journey-track">
-        <div class="journey-step reveal"><span>01</span><b>Choose a token pair</b><p>You select what you want to exchange in a wallet or app.</p></div>
-        <div class="journey-step reveal"><span>02</span><b>Review the quote</b><p>The app shows an estimated output, price impact and network fee.</p></div>
-        <div class="journey-step reveal"><span>03</span><b>Sign the request</b><p>Your wallet asks you to authorize a specific transaction.</p></div>
-        <div class="journey-step reveal"><span>04</span><b>Network processes it</b><p>The transaction is broadcast, checked and included if it succeeds.</p></div>
-        <div class="journey-step reveal"><span>05</span><b>Check the result</b><p>Tokens and balances update—or the transaction may fail and still cost a fee.</p></div>
+  <section class="gaps-section" id="gaps" aria-labelledby="gaps-title">
+    <div class="home-wrap">
+      <div class="section-heading reveal">
+        <p class="eyebrow">SECURITY GAPS</p>
+        <h2 id="gaps-title">Where it can go wrong, and what we are building</h2>
+        <p class="gaps-note">We say “help you check”, never “keeps you safe”. No tool can promise that.</p>
       </div>
-      <p class="journey-note">This is an educational example, not a live transaction. Exact steps vary by chain, wallet and application.</p>
-    </div>
-  </section>
-
-  <section class="chapter-intro risk-intro" id="risks">
-    <div class="home-wrap intro-grid reveal">
-      <p class="eyebrow">02 / THE RISK MAP</p>
-      <div><h2>Every connection creates<br><em>somewhere to go wrong.</em></h2><p>Risk can come from code, people, permissions, liquidity, infrastructure or misleading information. Not every risk can be detected by a token scanner.</p></div>
-    </div>
-  </section>
-
-  <section class="risk-section story-section" data-scene="risks">
-    <div class="home-wrap story-layout risk-layout">
-      <div class="story-visual">
-        <div class="visual-sticky">
-          <div class="visual-label"><span>RISK SURFACE</span><span class="visual-index">02 / 03</span></div>
-          <svg class="story-svg risk-svg" viewBox="0 0 600 560" role="img" aria-labelledby="risk-svg-title">
-            <title id="risk-svg-title">Risk points appearing across a connected blockchain network</title>
-            <g class="risk-grid"><path d="M300 280 140 130M300 280 460 130M300 280 110 360M300 280 480 370M300 280 300 65M300 280 300 490"/></g>
-            <circle class="risk-radar" cx="300" cy="280" r="90"/><circle class="risk-radar radar-two" cx="300" cy="280" r="170"/>
-            <g class="risk-center"><rect x="220" y="235" width="160" height="90" rx="18"/><text x="300" y="273">WEB3</text><text class="node-sub" x="300" y="297">risk surface</text></g>
-            <g class="risk-point"><circle cx="140" cy="130" r="23"/><text x="140" y="137">!</text><text class="risk-label" x="140" y="91">PHISHING</text></g>
-            <g class="risk-point"><circle cx="460" cy="130" r="23"/><text x="460" y="137">!</text><text class="risk-label" x="460" y="91">BAD CODE</text></g>
-            <g class="risk-point"><circle cx="110" cy="360" r="23"/><text x="110" y="367">!</text><text class="risk-label" x="110" y="411">HONEYPOT</text></g>
-            <g class="risk-point"><circle cx="480" cy="370" r="23"/><text x="480" y="377">!</text><text class="risk-label" x="480" y="421">LOW LIQUIDITY</text></g>
-            <g class="risk-point"><circle cx="300" cy="65" r="23"/><text x="300" y="72">!</text><text class="risk-label" x="300" y="27">BRIDGE / ORACLE</text></g>
-            <g class="risk-point"><circle cx="300" cy="490" r="23"/><text x="300" y="497">!</text><text class="risk-label" x="300" y="540">KEY / APPROVAL</text></g>
-          </svg>
-          <p class="visual-caption">Illustrative risk categories—not a live threat map or a claim that every point is compromised.</p>
-        </div>
-      </div>
-      <div class="story-copy risk-copy">
-        <article class="story-card risk-card reveal"><span class="card-number">01</span><p class="eyebrow">CONTRACT &amp; TOKEN</p><h3>Malicious or misleading code</h3><p>Honeypots, hidden transfer restrictions, excessive taxes, privileged minting, blacklists, upgrade powers and counterfeit tokens can change what holders are able to do.</p><div class="risk-tags"><span>Honeypot</span><span>Rug pull</span><span>Hidden owner powers</span></div></article>
-        <article class="story-card risk-card reveal"><span class="card-number">02</span><p class="eyebrow">LIQUIDITY &amp; MARKET</p><h3>Exiting may be harder than entering</h3><p>Thin liquidity, manipulated volume, concentrated holdings, sudden liquidity removal and extreme slippage can make a trade costly or impossible at the expected price.</p><div class="risk-tags"><span>Liquidity removal</span><span>Slippage</span><span>Market manipulation</span></div></article>
-        <article class="story-card risk-card reveal"><span class="card-number">03</span><p class="eyebrow">WALLET &amp; PERMISSIONS</p><h3>Authorizing the wrong thing</h3><p>A malicious signature, unlimited token approval, deceptive transaction or compromised recovery phrase can expose assets. A wallet prompt deserves careful inspection.</p><div class="risk-tags"><span>Drainer</span><span>Bad approval</span><span>Key theft</span></div></article>
-        <article class="story-card risk-card reveal"><span class="card-number">04</span><p class="eyebrow">LINKS &amp; IDENTITY</p><h3>Being sent to the wrong place</h3><p>Fake websites, impersonation, phishing messages, fake support accounts and address poisoning can trick people into revealing secrets or sending funds to an attacker.</p><div class="risk-tags"><span>Phishing</span><span>Impersonation</span><span>Address poisoning</span></div></article>
-        <article class="story-card risk-card reveal"><span class="card-number">05</span><p class="eyebrow">PROTOCOL &amp; INFRASTRUCTURE</p><h3>Risks beyond a single token</h3><p>Bridge exploits, oracle failures, governance attacks, compromised infrastructure, chain outages and protocol insolvency can affect users even when a token contract looks ordinary.</p><div class="risk-tags"><span>Bridge</span><span>Oracle</span><span>Governance</span><span>Infrastructure</span></div></article>
-        <article class="story-card risk-card reveal"><span class="card-number">06</span><p class="eyebrow">HUMAN &amp; REGULATORY</p><h3>Not every risk is technical</h3><p>Anonymous teams, misleading claims, poor disclosures, legal restrictions, social engineering and speculative behaviour are difficult or impossible to settle with automated code checks.</p><div class="risk-tags"><span>Team risk</span><span>Disclosure</span><span>Regulation</span></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="reality-band">
-    <div class="home-wrap reality-inner reveal"><span class="reality-symbol">i</span><div><p class="eyebrow">IMPORTANT DISTINCTION</p><h2>A clean scan is not a guarantee.</h2><p>Automated checks can only assess the signals and data available to them. Unknown means unknown. A tool may miss a threat, a provider may be unavailable, and risk can change after a check.</p></div></div>
-  </section>
-
-  <section class="chapter-intro bluntx-intro" id="bluntx">
-    <div class="home-wrap intro-grid reveal">
-      <p class="eyebrow">03 / WHERE BLUNTX FITS</p>
-      <div><h2>Understand the risk.<br><em>Choose the right check.</em></h2><p>BLUNTX is building a set of focused tools for different parts of the Web3 journey. Each tool has a defined job—and clear limits.</p></div>
-    </div>
-  </section>
-
-  <section class="product-section story-section" data-scene="products">
-    <div class="home-wrap story-layout product-layout">
-      <div class="story-visual">
-        <div class="visual-sticky">
-          <div class="visual-label"><span>BLUNTX TOOL MAP</span><span class="visual-index">03 / 03</span></div>
-          <div class="tool-map-visual">
-            <div class="tool-map-core"><span>BLUNT<span>X</span></span><small>SECURITY INTELLIGENCE</small></div>
-            <div class="tool-orbit orbit-a"><span>SCANNER</span></div><div class="tool-orbit orbit-b"><span>TRAPLIGHT</span></div><div class="tool-orbit orbit-c"><span>MARKETS</span></div><div class="tool-orbit orbit-d"><span>WALLET SHIELD</span></div>
-            <div class="tool-map-foot">ONE ECOSYSTEM · FOCUSED TOOLS</div>
+      <ol class="gap-list">
+        <li class="gap-card reveal">
+          <span class="eco-num">01</span>
+          <div>
+            <h3>Anyone can launch a token <span class="gap-steps">Steps 5 and 6</span></h3>
+            <p>Traps like honeypots and hidden owner powers are common.</p>
+            <p class="gap-build"><b>We are building:</b> The Scanner, to help you check a token’s contract, liquidity and holders.</p>
           </div>
-          <p class="visual-caption">Product roles are shown separately. Availability and capabilities are stated on each tool.</p>
-        </div>
-      </div>
-      <div class="story-copy product-copy">
-        <article class="story-card product-card reveal"><span class="product-status live">LIVE</span><p class="eyebrow">TOKEN &amp; CONTRACT SIGNALS</p><h3>BLUNTX Scanner</h3><p>Inspect supported token addresses for contract, liquidity and holder-related signals. Review the findings behind the result instead of relying on a label alone.</p><p class="helps"><b>Can help with:</b> suspicious token mechanics, liquidity signals and holder concentration.</p><a class="product-link" href="/scanner/">Open Scanner <span>↗</span></a></article>
-        <article class="story-card product-card reveal"><span class="product-status live">LIVE</span><p class="eyebrow">LINKS &amp; CONTENT</p><h3>BLUNTX Traplight</h3><p>Inspect suspicious links, messages and snippets before trusting them. It focuses on the content you submit, not the safety of a token contract.</p><p class="helps"><b>Can help with:</b> phishing indicators, impersonation patterns and suspicious content.</p><a class="product-link" href="/traplight/">Open Traplight <span>↗</span></a></article>
-        <article class="story-card product-card reveal"><span class="product-status beta">BETA</span><p class="eyebrow">MARKET CONDITIONS</p><h3>BLUNTX Markets</h3><p>Explore liquidity, volume and market-flow context. Market information is not a recommendation to buy or sell.</p><p class="helps"><b>Can help with:</b> understanding market conditions and trading context.</p><a class="product-link" href="/markets/">Open Markets <span>↗</span></a></article>
-        <article class="story-card product-card reveal"><span class="product-status preview">PREVIEW</span><p class="eyebrow">WALLET INTERACTION</p><h3>Wallet Shield</h3><p>A browser-extension workstream focused on wallet signing requests. The current preview has limited functionality; it should not be treated as a complete transaction-warning system.</p><p class="helps"><b>Intended focus:</b> helping users understand wallet requests before approving them.</p><a class="product-link" href="/wallet-shield/">View Wallet Shield <span>↗</span></a></article>
-        <article class="story-card product-card future-card reveal"><span class="product-status future">COMING SOON</span><p class="eyebrow">CONTINUOUS MONITORING</p><h3>Watchtower</h3><p>Planned monitoring for changes that may affect a token's risk profile.</p></article>
-        <article class="story-card product-card future-card reveal"><span class="product-status future">COMING SOON</span><p class="eyebrow">ADVANCED CONTRACT REVIEW</p><h3>Contract Lab</h3><p>Planned deeper inspection of contract permissions and behaviour.</p></article>
-      </div>
+        </li>
+        <li class="gap-card reveal">
+          <span class="eco-num">02</span>
+          <div>
+            <h3>Fake links, sites and messages <span class="gap-steps">Step 4</span></h3>
+            <p>Fake support, copycat sites and scam messages try to get your keys or your signature.</p>
+            <p class="gap-build"><b>We are building:</b> Traplight, to help you inspect a suspicious link or message.</p>
+          </div>
+        </li>
+        <li class="gap-card reveal">
+          <span class="eco-num">03</span>
+          <div>
+            <h3>Signing requests are hard to read <span class="gap-steps">Steps 4 and 5</span></h3>
+            <p>People approve things they don’t understand, like unlimited spending permissions.</p>
+            <p class="gap-build"><b>We are building:</b> Wallet Shield, a browser extension. Very early: today it only counts requests.</p>
+          </div>
+        </li>
+        <li class="gap-card reveal">
+          <span class="eco-num">04</span>
+          <div>
+            <h3>Exiting can be harder than entering <span class="gap-steps">Step 7</span></h3>
+            <p>With thin liquidity, a small sale can move the price a lot.</p>
+            <p class="gap-build"><b>We are building:</b> Markets, to help you see liquidity and trading context.</p>
+          </div>
+        </li>
+        <li class="gap-card reveal">
+          <span class="eco-num">05</span>
+          <div>
+            <h3>Rules can change after you buy <span class="gap-steps">Step 5</span></h3>
+            <p>An owner can change fees, pause trading or pull liquidity later.</p>
+            <p class="gap-build"><b>We are building:</b> Watchtower, to watch for changes to a token’s risk.</p>
+          </div>
+        </li>
+        <li class="gap-card reveal">
+          <span class="eco-num">06</span>
+          <div>
+            <h3>Contracts are hard to read <span class="gap-steps">Step 5</span></h3>
+            <p>Few people can tell what a contract’s owner is able to do.</p>
+            <p class="gap-build"><b>We are building:</b> Contract Lab, to help explain contract permissions.</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="coverage-section">
-    <div class="home-wrap coverage-grid reveal"><div><p class="eyebrow">SCOPE MATTERS</p><h2>Know what a tool<br><em>actually checks.</em></h2></div><div class="coverage-copy"><p>Coverage differs by chain and product. The Scanner currently distinguishes chains with contract-safety checks from those with market-data-only coverage. Always read the current tool status before relying on a result.</p><a class="home-text-link" href="/tools/token-checker/status.html">Scanner status &amp; reliability ↗</a><a class="home-text-link" href="/how.html">How BLUNTX works ↗</a></div></div>
+  <section class="more-section" id="more" aria-label="More about BluntX">
+    <div class="home-wrap">
+      <div class="home-acc-list">
+        <details class="home-acc">
+          <summary>What isn’t covered</summary>
+          <div class="home-acc-body">
+            <p>Bridge and protocol hacks. Stolen seed phrases or devices. What happens inside exchanges. Scams in private chats. Nothing on BluntX catches everything.</p>
+          </div>
+        </details>
+        <details class="home-acc">
+          <summary>Practical security habits</summary>
+          <div class="home-acc-body">
+            <ul>
+              <li>Open important sites from a bookmark, not from a message.</li>
+              <li>Never share your seed phrase or private key. No legitimate service needs it.</li>
+              <li>Try a small amount first.</li>
+              <li>Check what you are signing. If you don’t understand it, don’t sign.</li>
+              <li>Review and remove old token approvals now and then.</li>
+              <li>Use more than one checker. They can disagree.</li>
+              <li>Keep savings in a wallet you don’t connect to new sites.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="home-acc">
+          <summary>Other security checks</summary>
+          <div class="home-acc-body">
+            <p>We are not the only check, and should not be. Look for these kinds of tools, and prefer ones that publish how they work and what they miss.</p>
+            <ul>
+              <li><b>Token checkers</b> — Use two, not one. Look for a published method.</li>
+              <li><b>Approval managers</b> — Show which contracts can spend your tokens, and let you remove them.</li>
+              <li><b>Wallet security extensions</b> — Check what permissions they ask for, and where they are installed from.</li>
+              <li><b>Block explorers</b> — Read the raw on-chain data yourself.</li>
+              <li><b>Market data sites</b> — Check where the numbers come from, and how fresh they are.</li>
+            </ul>
+          </div>
+        </details>
+        <details class="home-acc">
+          <summary>Founder story</summary>
+          <div class="home-acc-body founder-story">
+            <h3>From One Idea to BLUNTX</h3>
+            <h4>Where it started</h4>
+            <p>BLUNTX started with a simple question: how can ordinary people better understand the risks involved in Web3?</p>
+            <p>My interest began through my own experience exploring meme tokens and realising how difficult it could be to understand what was happening behind a token, its contract and the surrounding ecosystem.</p>
+            <p>I started with a simple idea: build a token checker that could help people look beyond a token’s name, price and popularity.</p>
+            <p>I didn’t begin with a company, a development team or a large business plan. I began with an idea and the willingness to explore whether I could actually build something useful.</p>
+            <p>That small idea gradually became BLUNTX.</p>
+            <h4>Building with what I have</h4>
+            <p>BLUNTX started with one person and slowly grew through conversations and support from friends.</p>
+            <p>Much of my early building has been done using a mobile phone, with limited equipment, funding and development resources.</p>
+            <p>That comes with real challenges. Testing consistently, recording results, comparing findings and understanding where a tool performs well or fails requires resources that I don’t always have.</p>
+            <p>But I kept working with what was available.</p>
+            <h4>One scanner wasn’t enough</h4>
+            <p>As I explored Web3 security more deeply, I realised that a single token checker could never address every problem.</p>
+            <p>Token contracts, suspicious links, liquidity changes, wallet permissions and other risks require different approaches.</p>
+            <p>That is how BLUNTX gradually expanded from one token-checking idea into an ecosystem of specialised tools:</p>
+            <p>Scanner, Traplight, Markets, Wallet Shield, Watchtower and Contract Lab.</p>
+            <p>They are different parts of a larger vision: helping people understand potential risks at different stages of using Web3.</p>
+            <h4>Learning what responsibility means</h4>
+            <p>Building security tools also taught me something important: a tool should never claim more than it can prove.</p>
+            <p>A missing result isn’t proof that something is safe. A failed check shouldn’t look like a successful one. And even a tool that works today can have limitations tomorrow.</p>
+            <p>That is why I want BLUNTX to focus on testing, evidence, transparency and honest reporting rather than simply adding features or making impressive claims.</p>
+            <p>I would rather acknowledge what we cannot detect than give someone confidence that isn’t justified.</p>
+            <h4>Where we are today</h4>
+            <p>BLUNTX is still a developing project. Some tools are available to explore, while others are experimental or planned.</p>
+            <p>We have a long way to go. Limited resources still make consistent development and testing difficult, and there is plenty to learn, improve and correct.</p>
+            <p>I don’t want to present BLUNTX as something it isn’t. I want people to see what we are building, what works, what doesn’t and what still needs attention.</p>
+            <h4>Why I’m sharing this</h4>
+            <p>I am sharing this journey because I believe useful projects should be open to criticism, not just praise.</p>
+            <p>If you explore BLUNTX, tell us what is confusing, what is missing, what doesn’t work and what could be improved.</p>
+            <p>Whether you are a developer, security researcher, tester or simply someone interested in Web3, your feedback and collaboration can help us move forward.</p>
+            <p>I don’t expect BLUNTX to earn anyone’s trust through promises. I want it to earn that trust through the work we do.</p>
+            <p>BLUNTX started with one idea. The journey is still ongoing.</p>
+          </div>
+        </details>
+        <details class="home-acc">
+          <summary>Testing and feedback</summary>
+          <div class="home-acc-body">
+            <h3>Help us build this.</h3>
+            <h4>Our vision</h4>
+            <p>Clear checks for tokens, links and wallet requests, in plain language, without asking for your wallet.</p>
+            <h4>Where we are</h4>
+            <p>Scanner and Traplight are live. Markets is in beta. Wallet Shield is a preview. Watchtower and Contract Lab are planned.</p>
+            <h4>How to help</h4>
+            <p>Test the tools and tell us what is wrong or missing. Each tool has its own Suggestions page. For now, message @BluntXfun on X, publicly and without private details.</p>
+            <h4>About BluntX</h4>
+            <p>An independent Web3 security project, built to show risk in plain language with the method published.</p>
+          </div>
+        </details>
+      </div>
+    </div>
   </section>
 
   <section class="knowledge-section" id="knowledge">
@@ -375,10 +431,6 @@
         <p class="glossary-empty" id="glossary-empty" hidden>No matching terms. Try another word.</p>
       </div>
     </div>
-  </section>
-
-  <section class="closing-section">
-    <div class="home-wrap closing-inner reveal"><p class="eyebrow">MAKE YOUR NEXT MOVE INFORMED</p><h2>Don't trust a label.<br><em>Understand the evidence.</em></h2><p>Start with a token check, inspect a suspicious link, or learn how the ecosystem works. No wallet connection or account is needed to explore the site.</p><div class="hero-actions"><a class="home-button home-button-primary" href="/scanner/">Open BLUNTX Scanner <span aria-hidden="true">↗</span></a><a class="home-text-link" href="/faq.html">Read the FAQ ↗</a></div><p class="closing-disclaimer">BLUNTX tools provide automated signals and information, not guarantees. Results may be incomplete, delayed or wrong. This is not financial advice.</p></div>
   </section>
 </main>
 

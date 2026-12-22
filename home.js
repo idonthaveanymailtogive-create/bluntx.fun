@@ -18,6 +18,8 @@
         entries.forEach(function(entry){if(entry.isIntersecting){entry.target.setAttribute('data-active','true');}});
       },{threshold:.18});
       scenes.forEach(function(section){sceneObserver.observe(section);});
+    }else{
+      scenes.forEach(function(section){section.setAttribute('data-active','true');});
     }
     var toggle=document.getElementById('glossary-toggle');
     var panel=document.getElementById('glossary-panel');
