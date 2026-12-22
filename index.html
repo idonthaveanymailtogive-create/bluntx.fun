@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <title>BluntX — Privacy-first Web3 security project</title>
   <meta name="description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
-  <meta name="theme-color" content="#070809">
+  <meta name="theme-color" content="#050807">
   <meta property="og:type" content="website">
   <meta property="og:title" content="BluntX — Privacy-first Web3 security project">
   <meta property="og:description" content="Learn how Web3 works, where the security gaps are, and what BluntX is building. No wallet connection. No account.">
@@ -196,12 +196,37 @@
 
   <main id="content">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="home-wrap hero-copy reveal">
-      <h1 id="home-title">Don’t trust blindly.<br><em>Check bluntly.</em></h1>
-      <p class="hero-lede">A privacy-first Web3 security project.</p>
-      <p class="hero-boundary">No wallet connection. No account.</p>
-      <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
-      <ul class="hero-tags">
+    <canvas class="bx-field" id="bx-field" aria-hidden="true"></canvas>
+    <div class="home-wrap hero-stage">
+      <div class="hero-panel reveal">
+        <div class="hero-copy">
+          <h1 id="home-title">Don’t trust blindly.<br><em>Check bluntly.</em></h1>
+          <p class="hero-lede">A privacy-first Web3 security project.</p>
+          <p class="hero-boundary">No wallet connection. No account.</p>
+          <form class="bx-scan hero-scan" id="bx-scan" action="/scanner/" method="get"><label class="bx-sr" for="bx-addr">Token address</label><input id="bx-addr" name="address" maxlength="300" inputmode="text" enterkeyhint="search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="Paste a token address to scan" aria-describedby="bx-scan-error"><button type="submit">Scan</button></form><p class="bx-scan-error" id="bx-scan-error" role="alert" hidden></p>
+        </div>
+        <div class="hero-emblem" aria-hidden="true">
+          <svg class="hero-shield" viewBox="0 0 320 320" focusable="false">
+            <circle class="hero-orbit hero-orbit-a" cx="160" cy="160" r="132"/>
+            <circle class="hero-orbit hero-orbit-b" cx="160" cy="160" r="108"/>
+            <g class="hero-ticks">
+              <path d="M160 18v14M160 288v14M18 160h14M288 160h14"/>
+              <path d="M58 58l10 10M252 252l10 10M262 58l-10 10M68 252l-10 10"/>
+            </g>
+            <g class="hero-nodes">
+              <circle cx="160" cy="28" r="3.2"/>
+              <circle cx="278" cy="196" r="2.6"/>
+              <circle cx="52" cy="214" r="2.6"/>
+              <circle cx="214" cy="52" r="2.2"/>
+            </g>
+            <path class="hero-shield-face" d="M160 62 236 90v62c0 46-32 80-76 96-44-16-76-50-76-96V90Z"/>
+            <path class="hero-shield-edge" d="M160 62 236 90v62c0 46-32 80-76 96-44-16-76-50-76-96V90Z"/>
+            <path class="hero-shield-x" d="M132 128 188 184M188 128 132 184"/>
+            <text class="hero-telem" x="160" y="292">ORBIT / 02</text>
+          </svg>
+        </div>
+      </div>
+      <ul class="hero-facts">
         <li>No wallet needed</li>
         <li>No account</li>
         <li>Runs in your browser</li>
