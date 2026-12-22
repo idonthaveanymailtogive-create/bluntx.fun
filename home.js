@@ -12,15 +12,44 @@
       },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
       reveals.forEach(function(el){revealObserver.observe(el);});
     }
-    var scenes=document.querySelectorAll('.story-section[data-scene]');
-    if('IntersectionObserver'in window){
-      var sceneObserver=new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){if(entry.isIntersecting){entry.target.setAttribute('data-active','true');}});
-      },{threshold:.18});
-      scenes.forEach(function(section){sceneObserver.observe(section);});
-    }else{
-      scenes.forEach(function(section){section.setAttribute('data-active','true');});
+
+    var stages=document.querySelectorAll('[data-scroll-assemble]');
+    function setAssembled(){
+      stages.forEach(function(el){el.setAttribute('data-scroll-p','20');});
     }
+    function progressFor(el){
+      var rect=el.getBoundingClientRect();
+      var vh=window.innerHeight||1;
+      var start=vh;
+      var end=vh*0.42;
+      var span=start-end;
+      var p=span<=0?1:(start-rect.top)/span;
+      if(p<0)p=0;
+      if(p>1)p=1;
+      return Math.round(p*20);
+    }
+    var ticking=false;
+    function updateAssemble(){
+      ticking=false;
+      if(reduce){setAssembled();return;}
+      stages.forEach(function(el){
+        var step=String(progressFor(el));
+        if(el.getAttribute('data-scroll-p')!==step)el.setAttribute('data-scroll-p',step);
+      });
+    }
+    function onScroll(){
+      if(ticking)return;
+      ticking=true;
+      window.requestAnimationFrame(updateAssemble);
+    }
+    if(reduce||!stages.length){setAssembled();}
+    else{
+      updateAssemble();
+      window.addEventListener('scroll',onScroll,{passive:true});
+      window.addEventListener('resize',onScroll);
+      window.addEventListener('scrollend',updateAssemble);
+    }
+
     var toggle=document.getElementById('glossary-toggle');
     var panel=document.getElementById('glossary-panel');
     var close=document.getElementById('glossary-close');
