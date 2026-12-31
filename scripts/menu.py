@@ -32,8 +32,11 @@ TOOLS = [
     {"id": "shield", "name": "Wallet Shield", "open": "/wallet-shield/", "ext": "/wallet-shield/#download",
      "guide": "/wallet-shield/#guide", "status": "/tools/wallet-shield/status.html",
      "suggest": "/tools/wallet-shield/suggestions.html"},
+    {"id": "contract", "name": "Contract Lab", "open": "/contract-lab/", "ext": None,
+     "guide": "/contract-lab/#guide", "status": "/tools/contract-lab/status.html",
+     "suggest": "/tools/contract-lab/suggestions.html"},
 ]
-SOON = ["Watchtower", "Contract Lab"]
+SOON = [("Watchtower", "Coming soon / private pilot")]
 
 CHEV = ('<svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" '
         'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>')
@@ -64,8 +67,9 @@ def tools_accordion(prefix, indent):
         out.append(f'{i}        <li><a href="{t["suggest"]}">Suggestions</a></li>')
         out.append(f'{i}      </ul>')
         out.append(f'{i}    </li>')
-    for name in SOON:
-        out.append(f'{i}    <li class="bx-acc-soon"><span>{name}</span><span class="bx-soon-tag">Coming soon</span></li>')
+    for item in SOON:
+        name, tag = item if isinstance(item, tuple) else (item, "Coming soon")
+        out.append(f'{i}    <li class="bx-acc-soon"><span>{name}</span><span class="bx-soon-tag">{tag}</span></li>')
     out += [f'{i}  </ul>', f'{i}</div>']
     return "\n".join(out)
 

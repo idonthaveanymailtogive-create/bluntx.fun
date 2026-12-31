@@ -47,7 +47,7 @@
   }
 
   function formatUsd(n) {
-    if (n == null || !isFinite(Number(n))) return '\u2014';
+    if (n == null || !isFinite(Number(n))) return 'Unavailable';
     var v = Number(n);
     var sign = v < 0 ? '-' : '';
     v = Math.abs(v);
@@ -68,7 +68,7 @@
   }
 
   function formatCount(n) {
-    if (n == null || !isFinite(Number(n))) return '\u2014';
+    if (n == null || !isFinite(Number(n))) return 'Unavailable';
     return Math.round(Number(n)).toLocaleString('en-US');
   }
 
@@ -195,7 +195,8 @@
       priceUsd: tokenIsBase ? num(raw.priceUsd) : null,
       marketCap: num(raw.marketCap),
       fdv: num(raw.fdv),
-      pairCreatedAt: num(raw.pairCreatedAt)
+      pairCreatedAt: num(raw.pairCreatedAt),
+      priceChangeH24: raw.priceChange ? num(raw.priceChange.h24) : null
     };
   }
 
@@ -487,6 +488,64 @@
     formatIst: formatIst,
     formatCount: formatCount,
     formatPct: formatPct,
-    isStale: isStale
+    isStale: isStale,
+    signalLab: signalLab
   };
+
+  function signalLab(group, stale) {
+    var rows = [];
+    function addRow(label, value, source, note) {
+      rows.push({
+        label: label,
+        value: value == null || value === '' ? 'Unavailable' : String(value),
+        source: source || 'DexScreener',
+        note: note || ''
+      });
+    }
+    if (stale) {
+      addRow('Volume-to-liquidity ratio', 'Stale', 'DexScreener', 'Data is older than 10 minutes, so this figure was not applied.');
+      addRow('Pool concentration', 'Stale', 'DexScreener', 'Data is older than 10 minutes, so this figure was not applied.');
+      addRow('24h price-change structure', 'Stale', 'DexScreener', 'Data is older than 10 minutes, so this figure was not applied.');
+      return { title: 'Signal Lab (T07)', beta: true, rows: rows };
+    }
+    var pairs = (group && group.pairs) || [];
+    if (!pairs.length) {
+      addRow('Volume-to-liquidity ratio', 'Unavailable', 'DexScreener', 'No pools were returned, so this figure was not applied.');
+      addRow('Pool concentration', 'Unavailable', 'DexScreener', 'No pools were returned, so this figure was not applied.');
+      addRow('24h price-change structure', 'Unavailable', 'DexScreener', 'No pools were returned, so this figure was not applied.');
+      return { title: 'Signal Lab (T07)', beta: true, rows: rows };
+    }
+    var ctx = buildContext(pairs, Date.now());
+    var vol = 0, liqCovered = 0, missingVol = 0, i;
+    for (i = 0; i < pairs.length; i++) {
+      if (pairs[i].volumeH24 == null) missingVol++;
+      else {
+        vol += pairs[i].volumeH24;
+        if (pairs[i].liquidityUsd != null) liqCovered += pairs[i].liquidityUsd;
+      }
+    }
+    if (missingVol === pairs.length || liqCovered <= 0) {
+      addRow('Volume-to-liquidity ratio', 'Unavailable', 'DexScreener', missingVol === pairs.length ? 'No pool had a 24h volume figure.' : 'Liquidity was missing on the pools with a volume figure.');
+    } else {
+      addRow('Volume-to-liquidity ratio', formatTimes(vol / liqCovered), 'DexScreener', '24h volume divided by liquidity on the pools that have a volume figure. This is a structure reading, not a trade instruction.');
+    }
+    if (!ctx.liquidityComplete || !ctx.main || ctx.totalLiq == null || ctx.totalLiq <= 0) {
+      addRow('Pool concentration', 'Unavailable', 'DexScreener', 'Liquidity is missing on one or more pools, so concentration was not applied.');
+    } else {
+      var share = ctx.main.liquidityUsd / ctx.totalLiq;
+      var concNote = pairs.length === 1
+        ? 'Only one pool was returned, so that pool is all of the listed liquidity.'
+        : 'Share of listed liquidity in the largest pool.';
+      addRow('Pool concentration', formatPct(share) + ' in the largest pool', 'DexScreener', concNote);
+    }
+    var main = ctx.main;
+    if (!main || main.priceChangeH24 == null) {
+      addRow('24h price-change structure', 'Unavailable', 'DexScreener', 'The largest pool had no 24h price-change figure.');
+    } else {
+      var ch = main.priceChangeH24;
+      var band = Math.abs(ch) >= 20 ? 'wide 24h move' : Math.abs(ch) >= 8 ? 'moderate 24h move' : 'narrow 24h move';
+      addRow('24h price-change structure', (ch > 0 ? '+' : '') + trimNum(ch) + '% · ' + band, 'DexScreener', 'Reported 24h price change on the largest pool. This describes the size of the move. It is not a forecast.');
+    }
+    return { title: 'Signal Lab (T07)', beta: true, rows: rows };
+  }
 });

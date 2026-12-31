@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BluntX — Token Risk Checker</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" width="28" height="28" alt="">
+    <div>
+      <strong>Blunt<b>X</b></strong>
+      <p id="meta">Coins on this tab</p>
+    </div>
+  </header>
+  <form id="paste-form" class="paste">
+    <label for="addr">Check an address</label>
+    <div class="paste-row">
+      <input id="addr" type="text" autocomplete="off" spellcheck="false" placeholder="Paste a token or contract address">
+      <button type="submit">Check</button>
+    </div>
+    <p id="paste-error" class="error" hidden></p>
+  </form>
+  <ul id="list"></ul>
+  <script src="detect.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

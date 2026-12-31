@@ -265,13 +265,47 @@
     else filled.appendChild(el('p', { class: 'tl-none', text: 'No pattern matched. That can mean clean — or something new. When in doubt, verify the source another way.' }));
   }
 
+  function showSecretWarning(message) {
+    var empty = document.getElementById('tl-empty');
+    var filled = document.getElementById('tl-filled');
+    var warn = document.getElementById('tl-secret');
+    if (warn) {
+      warn.hidden = false;
+      warn.textContent = message;
+    }
+    if (empty) empty.hidden = true;
+    if (filled) {
+      filled.hidden = false;
+      filled.replaceChildren(el('p', { class: 'tl-summary', text: message }));
+    }
+  }
+
+  function clearSecret(input, message) {
+    if (input) input.value = '';
+    var run = document.getElementById('tl-run');
+    if (run) run.disabled = true;
+    showSecretWarning(message);
+  }
+
+  function guardSecret(text, input) {
+    var api = root.BluntXTraplightSecrets;
+    if (!api || typeof api.detectSecret !== 'function') return false;
+    var hit = api.detectSecret(text);
+    if (!hit) return false;
+    clearSecret(input, hit.message);
+    return true;
+  }
+
   function runInspect(value) {
     var input = document.getElementById('tl-input');
     var text = String(value || '');
+    if (guardSecret(text, input)) return;
     if (input) input.value = text;
     var run = document.getElementById('tl-run');
     if (run) run.disabled = !text.trim();
     if (!text.trim()) return;
+    var warn = document.getElementById('tl-secret');
+    if (warn) { warn.hidden = true; warn.textContent = ''; }
     render(inspectText(text));
   }
 
@@ -280,13 +314,25 @@
     var run = document.getElementById('tl-run');
     var clear = document.getElementById('tl-clear');
     if (!input || !run || !clear) return;
-    input.addEventListener('input', function () { run.disabled = !input.value.trim(); });
+    input.addEventListener('input', function () {
+      if (guardSecret(input.value, input)) return;
+      run.disabled = !input.value.trim();
+    });
+    input.addEventListener('paste', function (e) {
+      var pasted = '';
+      try { pasted = (e.clipboardData || window.clipboardData).getData('text') || ''; } catch (err) { pasted = ''; }
+      if (pasted && guardSecret(pasted, input)) {
+        e.preventDefault();
+      }
+    });
     run.addEventListener('click', function () { runInspect(input.value); });
     clear.addEventListener('click', function () {
       input.value = '';
       run.disabled = true;
       var empty = document.getElementById('tl-empty');
       var filled = document.getElementById('tl-filled');
+      var warn = document.getElementById('tl-secret');
+      if (warn) { warn.hidden = true; warn.textContent = ''; }
       if (empty) empty.hidden = false;
       if (filled) { filled.hidden = true; filled.replaceChildren(); }
     });
@@ -323,6 +369,6 @@
     });
   }
 
-  root.BluntXTraplight = { inspectText: inspectText, samples: SAMPLES };
+  root.BluntXTraplight = { inspectText: inspectText, samples: SAMPLES, detectSecret: function (t) { return root.BluntXTraplightSecrets && root.BluntXTraplightSecrets.detectSecret(t); } };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.BluntXTraplight;
 })(typeof window !== 'undefined' ? window : globalThis);

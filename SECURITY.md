@@ -12,7 +12,7 @@ If something claiming to be BluntX asks for any of the above, it is not BluntX.
 
 ## How the site is hardened
 
-- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests are limited to the public data APIs the checker uses; `object-src 'none'`, `base-uri 'self'`. `form-action` is `'none'` on the checker, Traplight, and document pages. The homepage scan form uses `form-action 'self'` so it can open the scanner.
+- Strict Content-Security-Policy: scripts and styles load only from bluntx.fun (no inline code, no `eval`); network requests are limited to the public data APIs the checker uses; `object-src 'none'`, `base-uri 'self'`. `form-action` is `'none'` on the checker, Traplight, Contract Lab, and document pages. The homepage scan form uses `form-action 'self'` so it can open the scanner.
 - No third-party scripts, fonts, analytics, trackers or CDNs. Everything is self-hosted.
 - `Referrer-Policy: no-referrer`; external links use `rel="noopener noreferrer"`.
 - API data is inserted into the page as text only, never as HTML. Links and images from API data are allowed only for known hosts over HTTPS.
@@ -26,6 +26,12 @@ If something claiming to be BluntX asks for any of the above, it is not BluntX.
 - Manifest V3, no remote code, extension-page CSP `script-src 'self'; object-src 'none'`.
 - Permissions: `storage`, `scripting`, `sidePanel` and `contextMenus`. Host access is limited to the supported trading and explorer sites listed on /extension.html, plus api.dexscreener.com and api.rugcheck.xyz.
 - It reads token or contract addresses on a supported tab you switch on, or from a pasted or selected address, and never touches wallets or transactions. Page content and API data are inserted as text, never as HTML.
+
+## Wallet Shield extension
+
+- Readable source is in `bluntx-wallet-shield/`. Permissions: `storage` and `activeTab`.
+- It explains EVM signing requests when it can read them, and always passes the original request through. A fault in Wallet Shield must not block, change, or delay another site's wallet actions.
+- Request details stay on the device. The popup uses `textContent` only.
 
 ## Reporting a vulnerability
 
