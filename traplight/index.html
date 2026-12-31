@@ -31,10 +31,13 @@
   <link rel="stylesheet" href="/tools.css">
   <script src="/framebuster.js"></script>
   <script src="/site.js"></script>
-  <script src="/app.js" defer></script>
+  <script src="/tool-flags.js"></script>
+  <script src="/tool-gate.js"></script>
+  <script src="/traplight-bip39.js" defer></script>
+  <script src="/traplight-secrets.js" defer></script>
   <script src="/traplight.js" defer></script>
 </head>
-<body class="bx-site bx-tool">
+<body class="bx-site bx-tool" data-tool="traplight">
   <a class="skip" href="#inspect">Skip to inspect</a>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-x" viewBox="0 0 24 24"><path class="fill" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></symbol>
@@ -95,8 +98,16 @@
                     <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                   </ul>
                 </li>
-                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-contract" aria-expanded="false" aria-controls="d-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-contract" role="list" aria-labelledby="d-btn-contract" hidden>
+                    <li><a href="/contract-lab/">Open tool</a></li>
+                    <li><a href="/contract-lab/#guide">Guide</a></li>
+                    <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
               </ul>
             </div>
           </div>
@@ -177,8 +188,16 @@
                         <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                       </ul>
                     </li>
-                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                    <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-contract" aria-expanded="false" aria-controls="m-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-contract" role="list" aria-labelledby="m-btn-contract" hidden>
+                        <li><a href="/contract-lab/">Open tool</a></li>
+                        <li><a href="/contract-lab/#guide">Guide</a></li>
+                        <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
                   </ul>
                 </div>
               </nav>
@@ -210,6 +229,7 @@
           <div>
             <label class="sr" for="tl-input">Link, message, or snippet</label>
             <textarea id="tl-input" class="tl-textarea" placeholder="Paste a link, message, or code snippet…" spellcheck="false"></textarea>
+            <p id="tl-secret" class="tl-secret" hidden></p>
             <div class="tl-row">
               <button type="button" id="tl-run" class="tl-btn" disabled>Run inspection</button>
               <button type="button" id="tl-clear" class="tl-btn ghost">Clear</button>
@@ -372,7 +392,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>
         <span>@bluntxfun</span>
       </a>
-      <p class="bx-privacy">BluntX does not store your searches or ask for a wallet. Checks run in your browser and are sent to public data providers (DexScreener, RugCheck, GoPlus and honeypot.is), which receive the address you check and your IP. These tools are early and still being tested with a limited setup. If you are not comfortable with that, please don't use them.</p>
+      <p class="bx-privacy">Traplight runs locally in the browser and uploads nothing. Heuristic Pattern Check — Not a Sandbox. It does not send what you paste to DexScreener, RugCheck, GoPlus, honeypot.is, or a BluntX server.</p>
       <p class="bx-legal">Not financial advice. Scores are automated signals, not a guarantee of safety or of complete accuracy. Digital assets are volatile; only use what you can afford to lose.</p>
       <p class="bx-copy">© <span id="yr">2026</span> BluntX · bluntx.fun</p>
     </div>

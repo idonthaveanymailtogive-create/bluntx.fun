@@ -179,4 +179,52 @@ body.bx-tool .tl-finding h3{font-family:var(--sans)}
   body.bx-tool .rp-sum{grid-template-columns:1fr}
   body.bx-tool .rp-stats{grid-template-columns:1fr 1fr}
   body.bx-tool .rp-cards{grid-template-columns:1fr}
+  body.bx-tool .tl-row,
+  body.bx-tool .tl-samples,
+  body.bx-tool .field-row{display:flex;flex-wrap:wrap;gap:.5rem}
+  body.bx-tool .tl-btn,
+  body.bx-tool .tl-chip,
+  body.bx-tool .tl-trap,
+  body.bx-tool #go,
+  body.bx-tool #cl-go,
+  body.bx-tool #ws-req-go,
+  body.bx-tool #ws-addr-go{min-height:44px}
+}
+
+body.bx-tool .tl-secret{
+  margin:.6rem 0 0;padding:.7rem .8rem;border:1px solid var(--bad-line);
+  background:var(--bad-bg);color:var(--text);border-radius:.75rem;font-size:.92rem;line-height:1.45
+}
+body.bx-tool .rp-analyzer{margin-top:1.1rem}
+body.bx-tool .rp-analyzer-list,
+body.bx-tool .cl-fields{display:grid;gap:.7rem}
+body.bx-tool .rp-analyzer-row,
+body.bx-tool .cl-field{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:.85rem;padding:.8rem .85rem
+}
+body.bx-tool .rp-analyzer-row h4,
+body.bx-tool .cl-field h3{margin:0 0 .25rem;font-size:.95rem}
+body.bx-tool .rp-analyzer-val,
+body.bx-tool .cl-val{margin:0;font-weight:650}
+body.bx-tool .rp-analyzer-src,
+body.bx-tool .cl-src,
+body.bx-tool .rp-analyzer-note{margin:.2rem 0 0;color:var(--muted);font-size:.84rem}
+body.bx-tool .cl-addr{font-family:var(--mono);font-size:.8rem;word-break:break-all}
+body.bx-site .ws-panel{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-radius:1rem;background:var(--bg-2)}
+body.bx-site .ws-panel h2{margin:0 0 .45rem;font-size:1.15rem}
+body.bx-site .ws-panel textarea,
+body.bx-site .ws-panel input,
+body.bx-site .ws-panel select,
+body.bx-tool .cl-form input,
+body.bx-tool .cl-form select{
+  width:100%;min-height:48px;margin:.35rem 0 .7rem;padding:.7rem .8rem;
+  border:1px solid var(--line-strong);border-radius:.75rem;background:var(--bg);color:var(--text);font-size:16px
+}
+body.bx-site .ws-panel textarea{min-height:8rem}
+body.bx-site .ws-check{display:flex;gap:.55rem;align-items:flex-start;margin:.4rem 0}
+body.bx-tool #cl-go,
+body.bx-site #ws-req-go,
+body.bx-site #ws-addr-go{
+  display:inline-flex;align-items:center;justify-content:center;min-height:48px;
+  padding:.75rem 1.1rem;border:0;border-radius:999px;background:var(--pill);color:var(--pill-text);font-weight:650;cursor:pointer
 }

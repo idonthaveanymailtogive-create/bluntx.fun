@@ -92,8 +92,16 @@
                     <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                   </ul>
                 </li>
-                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-contract" aria-expanded="false" aria-controls="d-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-contract" role="list" aria-labelledby="d-btn-contract" hidden>
+                    <li><a href="/contract-lab/">Open tool</a></li>
+                    <li><a href="/contract-lab/#guide">Guide</a></li>
+                    <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
               </ul>
             </div>
           </div>
@@ -174,8 +182,16 @@
                         <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                       </ul>
                     </li>
-                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                    <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-contract" aria-expanded="false" aria-controls="m-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-contract" role="list" aria-labelledby="m-btn-contract" hidden>
+                        <li><a href="/contract-lab/">Open tool</a></li>
+                        <li><a href="/contract-lab/#guide">Guide</a></li>
+                        <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
                   </ul>
                 </div>
               </nav>
@@ -195,25 +211,25 @@
       <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-pulse"/></svg> Status &amp; reliability</p>
       <h1>Wallet Shield: how reliable is it right now?</h1>
       <p class="sub">An honest, dated read on how far along this tool is and what it cannot do.</p>
-      <p class="bx-status"><span><b>Stage:</b> Preview (version 0.1.0)</span><span><b>Last updated:</b> 7 Dec 2026</span></p>
+      <p class="bx-status"><span><b>Stage:</b> Lean v1 (extension 0.2.0)</span><span><b>Last updated:</b> 31 Dec 2026</span></p>
     </section>
     <section class="section wrap">
       <div class="card">
         <h2>Where it is</h2>
-        <p class="sub">Wallet Shield is a preview. Version 0.1.0 only watches signing requests and counts them. It does not warn you or block anything yet; warnings come in the next version. It has been run in desktop Chrome with a throwaway MetaMask wallet on a test network, not with real funds.</p>
+        <p class="sub">The Wallet Shield page has Check My Safety (T03) and Check an Address (T06). The extension explains readable EVM signing requests and always passes them through. It never blocks, changes, or delays a wallet request.</p>
       </div>
     </section>
     <section class="section wrap">
       <div class="bx-cols">
-        <div class="card"><h2>What it does today</h2><ul class="bx-list"><li>Counts four kinds of signing request a site sends to your wallet (a transaction, and three kinds of message signature).</li><li>Passes every request through unchanged. It never signs, changes or blocks anything.</li><li>Has a kill switch and a per-site pause in its popup.</li><li>Makes no network calls.</li></ul></div>
-        <div class="card"><h2>Known limits</h2><ul class="bx-list bx-no"><li>It does not warn you or block anything yet.</li><li>Only try it with an empty test wallet. Do not use it with a wallet that holds real funds.</li><li>It watches Ethereum-style wallets only. Solana wallets are not covered or tested yet.</li><li>It has not been tried with other wallets or other browsers.</li><li>The count comes from the page itself and is rate-limited, so treat it as a rough number, not evidence.</li><li>It is not on the Chrome Web Store. You load it by hand in developer mode.</li></ul></div>
+        <div class="card"><h2>What it does today</h2><ul class="bx-list"><li>The web page explains a pasted signing request locally, and can check a public address on Ethereum, Base or BNB Chain.</li><li>The extension explains token approval, setApprovalForAll, increaseAllowance, transfer, Permit and Permit2 when it can read them.</li><li>Anything else shows “BluntX cannot read this request”.</li><li>Every request is passed through unchanged, with no delay.</li><li>Has a kill switch and a per-site pause in its popup.</li><li>The extension makes no network calls. Request details stay on the device.</li></ul></div>
+        <div class="card"><h2>Known limits</h2><ul class="bx-list bx-no"><li>It never blocks a wallet request. You still decide in the wallet.</li><li>Address flags that fail stay Unknown.</li><li>It watches Ethereum-style wallets only. Solana wallets are not covered yet.</li><li>The count comes from the page itself and is rate-limited, so treat it as a rough number, not evidence.</li><li>It is not on the Chrome Web Store. You load it by hand in developer mode.</li></ul></div>
       </div>
     </section>
 
     <section class="section wrap">
       <div class="card">
         <h2>Please read</h2>
-        <p class="sub">BluntX is a screening tool, not an audit. We do not publish an accuracy figure. Not financial advice. Digital assets are volatile; only use what you can afford to lose.</p>
+        <p class="sub">BluntX helps you check wallet requests and public address flags. We do not publish an accuracy figure. Not financial advice. Digital assets are volatile; only use what you can afford to lose.</p>
       </div>
     </section>
     <section class="section wrap">

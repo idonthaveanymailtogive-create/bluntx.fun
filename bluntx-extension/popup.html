@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>BluntX — Token Risk Checker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" width="28" height="28" alt="">
+    <div>
+      <strong>Blunt<b>X</b></strong>
+      <p>Token risk checker</p>
+    </div>
+  </header>
+  <p id="status" class="status">Checking this tab…</p>
+  <label class="switch" id="toggle-wrap" hidden>
+    <input type="checkbox" id="toggle">
+    <span>On for this tab</span>
+  </label>
+  <button type="button" class="panel-btn" id="open-panel">Open side panel</button>
+  <p class="hint">On a supported trading or explorer site, switch it on to rate each coin Low risk, Caution or High risk. On any other site, paste an address in the side panel, or select an address and use Check with BluntX. Automated signals, not financial advice.</p>
+  <p id="error" class="error" hidden></p>
+  <p class="foot"><a href="https://bluntx.fun/" target="_blank" rel="noopener">bluntx.fun</a> · <a href="https://x.com/BluntXfun" target="_blank" rel="noopener">@BluntXfun</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>

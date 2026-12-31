@@ -1,0 +1,75 @@
+/* Fonts are bundled in fonts/ (SIL Open Font License, see fonts/OFL-*.txt). Nothing is loaded from the network. */
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#07090a;--panel:#0f1412;--line:#1e2a24;--text:#e9f2ec;--mut:#9fb2a9;
+  --acc:#b6ff3b;--ok:#3ddc97;--warn:#f5b942;--bad:#ff6b78;--ink:#0b0f0d;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 var(--sans)}
+header{
+  display:flex;gap:8px;align-items:center;
+  padding:12px 14px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;z-index:1;background:rgba(7,9,10,.94);
+}
+header strong{display:block;font:600 18px/1.1 var(--serif);letter-spacing:-.01em}
+header strong b{color:var(--acc);font-weight:600}
+header p{margin:0;color:var(--mut);font-size:11px}
+#list{list-style:none;margin:0;padding:8px}
+#list > li{
+  padding:12px 12px 12px;margin:0 0 8px;
+  border:1px solid var(--line);border-left-width:3px;border-radius:12px;background:var(--panel);
+}
+#list > li.low{border-left-color:var(--ok)}
+#list > li.caution{border-left-color:var(--warn)}
+#list > li.high{border-left-color:var(--bad)}
+#list .row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+#list .name{font:600 16px/1.2 var(--serif);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#list .mint{color:var(--mut);font:11px var(--mono);word-break:break-all}
+.score{display:flex;align-items:baseline;gap:8px;margin:8px 0 6px}
+.score .num{font:600 40px/1 var(--serif);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score .of{color:var(--mut);font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+li.low .score .num{color:var(--ok)}
+li.caution .score .num{color:var(--warn)}
+li.high .score .num{color:var(--bad)}
+.why{margin:4px 0 0;padding:0;list-style:none;counter-reset:why}
+.why li{counter-increment:why;display:flex;gap:8px;margin:0 0 5px;font-size:12.5px}
+.why li::before{
+  content:counter(why);flex:0 0 18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font:600 10px var(--sans);background:var(--line);color:var(--text);margin-top:1px;
+}
+li.caution .why li::before{background:var(--warn);color:var(--ink)}
+li.high .why li::before{background:var(--bad);color:var(--ink)}
+li.low .why li::before{background:var(--ok);color:var(--ink)}
+.conf{margin:6px 0 0;color:var(--mut);font-size:11.5px}
+details.more{margin-top:6px}
+details.more summary{cursor:pointer;color:var(--mut);font-size:12px;font-weight:600}
+#list .reasons{margin:6px 0 0;padding-left:16px;color:var(--mut);font-size:12px}
+.bx-badge{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+  font:600 10px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;flex:none;
+}
+.bx-badge[data-level="low"]{background:var(--ok);color:var(--ink)}
+.bx-badge[data-level="caution"]{background:var(--warn);color:var(--ink)}
+.bx-badge[data-level="high"]{background:var(--bad);color:var(--ink)}
+.bx-badge[data-level="unknown"]{background:#1e2a24;color:#c9d6cf}
+.empty{color:var(--mut);padding:20px 14px}
+.paste{padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.paste label{display:block;font-weight:600;font-size:12px;margin-bottom:6px}
+.paste-row{display:flex;gap:6px}
+.paste input{
+  flex:1;min-width:0;padding:8px 9px;border-radius:8px;
+  border:1px solid var(--line);background:#0b0f0d;color:var(--text);
+  font:12px var(--mono);
+}
+.paste input:focus-visible,.paste button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.paste button{
+  appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--text);
+  border-radius:8px;padding:8px 12px;font:600 12px var(--sans);cursor:pointer;white-space:nowrap;
+}
+.paste button:hover{border-color:var(--acc)}
+.paste .error{margin:6px 0 0;color:var(--bad);font-size:12px}

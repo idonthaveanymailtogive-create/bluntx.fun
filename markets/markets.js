@@ -236,7 +236,7 @@
         { text: M.formatUsd(pair.volumeH24), title: '' },
         { text: tx, title: '' },
         { text: M.formatAge(pair.pairCreatedAt, now), title: '' },
-        { text: pair.tokenIsBase ? M.formatPrice(pair.priceUsd) : '\u2014', title: '' }
+        { text: pair.tokenIsBase ? M.formatPrice(pair.priceUsd) : 'Unavailable', title: '' }
       ];
       cells.forEach(function (cell, i) {
         var td = document.createElement('td');
@@ -254,7 +254,7 @@
         a.rel = 'noopener noreferrer';
         linkTd.appendChild(a);
       } else {
-        linkTd.textContent = '\u2014';
+        linkTd.textContent = 'Unavailable';
       }
       tr.appendChild(linkTd);
       body.appendChild(tr);
@@ -326,8 +326,31 @@
       add(pools, el('h2', { text: 'Pools' }));
       if (state.fetchedAt != null) add(pools, p(sourceLine(state.fetchedAt, stale), 'mk-source'));
       add(pools, p('Price is shown when this token is the base of the pool.', 'mk-note'));
+      if (state.pairs.length === 1) add(pools, p('One pool was returned for this lookup. Treat the figures as a single-pool reading.', 'mk-note'));
       pools.appendChild(renderTable(M.sortPairs(state.pairs), now));
       out.appendChild(pools);
+    }
+
+    if (state.viewGroups && state.viewGroups.length && M.signalLab) {
+      var lab = el('section', { className: 'mk-panel', id: 'mk-signal' });
+      add(lab, el('h2', { text: 'Signal Lab (T07)' }));
+      add(lab, p('Beta. Read-only market structure from DexScreener. These figures help you check how the listed pools look. They are not a trade instruction.', 'mk-note'));
+      if (stale) add(lab, p('Stale, refresh. Signal Lab figures are not applied while the fetch is stale.', 'mk-banner'));
+      (state.viewGroups || []).forEach(function (group) {
+        var block = el('div', { className: 'mk-group' });
+        add(block, el('h3', { text: (group.chainId ? chainLabel(group.chainId) : 'This lookup') + ' structure' }));
+        var report = M.signalLab(group, stale);
+        (report.rows || []).forEach(function (row) {
+          var item = el('article', { className: 'mk-signal-row' });
+          add(item, el('h3', { text: row.label }));
+          add(item, el('p', { className: 'mk-state', text: row.value }));
+          add(item, p('Source: ' + row.source, 'mk-source'));
+          if (row.note) add(item, p(row.note, 'mk-note'));
+          block.appendChild(item);
+        });
+        lab.appendChild(block);
+      });
+      out.appendChild(lab);
     }
 
     if (state.viewGroups && state.viewGroups.length) {

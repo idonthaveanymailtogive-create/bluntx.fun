@@ -228,7 +228,33 @@
     var errs = Object.keys(d.errors).map(function (k) { return NAMES[k] || k; });
     frag.appendChild(el('p', { class: 'src', text: 'Chain: ' + chainName(d.chain) + (d.chainGuessed ? ' (guessed from address format)' : '') + '. Data: ' + used.join(', ') +
       (s.holders ? '. Holders via ' + s.holders.via : '') + '. ' + (errs.length ? 'Unavailable: ' + errs.join(', ') + '. ' : '') + 'Checked ' + new Date().toLocaleString() + '.' }));
+    appendAnalyzers(frag, d, s);
     out.replaceChildren(frag);
+  }
+  function analyzerSection(report) {
+    var box = el('section', { class: 'rp-analyzer', 'aria-label': report.title });
+    box.appendChild(el('h3', { class: 'rp-h', text: report.title }));
+    var list = el('div', { class: 'rp-analyzer-list' });
+    (report.rows || []).forEach(function (r) {
+      list.appendChild(el('article', { class: 'rp-analyzer-row' }, [
+        el('h4', { text: r.label }),
+        el('p', { class: 'rp-analyzer-val', text: r.value }),
+        el('p', { class: 'rp-analyzer-src', text: 'Source: ' + r.source }),
+        r.note ? el('p', { class: 'rp-analyzer-note', text: r.note }) : null
+      ]));
+    });
+    box.appendChild(list);
+    return box;
+  }
+  function appendAnalyzers(frag, d, s) {
+    var A = root.BluntXAnalyzers;
+    if (!A) return;
+    try {
+      frag.appendChild(analyzerSection(A.liquidityReport(d, s)));
+      frag.appendChild(analyzerSection(A.holderReport(d, s)));
+    } catch (e) {
+      frag.appendChild(el('p', { class: 'src', text: 'Liquidity Analyzer (T09) and Holder Analyzer (T10) could not be drawn. Missing fields stay Unknown.' }));
+    }
   }
   function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
 

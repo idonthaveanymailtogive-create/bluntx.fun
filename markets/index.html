@@ -33,11 +33,13 @@
   <link rel="stylesheet" href="/markets/markets.css">
   <script src="/framebuster.js"></script>
   <script src="/site.js"></script>
+  <script src="/tool-flags.js"></script>
+  <script src="/tool-gate.js"></script>
   <script src="/core.js" defer></script>
   <script src="/markets/markets-checks.js" defer></script>
   <script src="/markets/markets.js" defer></script>
 </head>
-<body class="bx-site bx-tool mk-page">
+<body class="bx-site bx-tool mk-page" data-tool="markets">
   <a class="skip" href="#mk-address">Skip to address</a>
 
   <header class="bx-nav" id="bx-nav">
@@ -94,8 +96,16 @@
                     <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                   </ul>
                 </li>
-                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-contract" aria-expanded="false" aria-controls="d-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-contract" role="list" aria-labelledby="d-btn-contract" hidden>
+                    <li><a href="/contract-lab/">Open tool</a></li>
+                    <li><a href="/contract-lab/#guide">Guide</a></li>
+                    <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
               </ul>
             </div>
           </div>
@@ -176,8 +186,16 @@
                         <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                       </ul>
                     </li>
-                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                    <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-contract" aria-expanded="false" aria-controls="m-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-contract" role="list" aria-labelledby="m-btn-contract" hidden>
+                        <li><a href="/contract-lab/">Open tool</a></li>
+                        <li><a href="/contract-lab/#guide">Guide</a></li>
+                        <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
                   </ul>
                 </div>
               </nav>
@@ -197,8 +215,8 @@
       <div class="bx-tool-intro">
         <h1>Markets</h1>
         <p class="mk-status">Beta, last updated 7 December 2026</p>
-        <p>Paste a token address on Solana, Base or Ethereum. Markets lists the DEX pools and how far those numbers can be trusted. It does not look up a name or a symbol.</p>
-        <p class="bx-tool-checks">Pools · Liquidity · Volume · Age · Chain</p>
+        <p>Paste a token address on Solana, Base or Ethereum. Market Analyzer (T08) lists the DEX pools and how far those numbers can be trusted. Signal Lab (T07) adds read-only structure figures. It does not look up a name or a symbol.</p>
+        <p class="bx-tool-checks">Market Analyzer (T08) · Signal Lab (T07) · Pools · Liquidity · Volume · Age · Chain</p>
         <p class="hero-links"><a href="#guide">Guide</a></p>
       </div>
 
@@ -234,6 +252,7 @@
         <ul>
           <li>Lists DEX pools for one address, with the chain, the DEX, the pair, liquidity, 24h volume, 24h trade counts, age and price.</li>
           <li>Runs five reliability checks on each chain's pools, with the values used.</li>
+          <li>Shows Signal Lab (T07) structure figures: volume-to-liquidity ratio, pool concentration, and 24h price-change structure.</li>
           <li>Links to the Scanner report for that chain. That report is separate from these pool numbers.</li>
         </ul>
         <h3>What it does not do</h3>
@@ -254,7 +273,7 @@
         <p>The five checks use fixed thresholds. One pool at 90% or more of that chain's listed liquidity. Main-pool liquidity under $25,000. 24h volume at least 10 times the liquidity on the pools that have a volume figure. A main pool under 24 hours old. Market cap or FDV at least 50 times that chain's liquidity.</p>
         <p>If some pools have no 24h volume figure, the check uses the pools that do and says how many were left out. It is not applied when those pools cover under half of the listed liquidity.</p>
         <p>FDV multiplies the reported price by the full supply figure. The shown value may not be realisable.</p>
-        <p>If the fetch is older than 10 minutes, the page says Stale, refresh, and the checks say Unable to assess until you refresh.</p>
+        <p>If the fetch is older than 10 minutes, the page says Stale, refresh, and the checks say Unable to assess until you refresh. Missing volume or liquidity is labelled Unavailable, never as zero.</p>
       </section>
       <noscript><p>Markets needs JavaScript to load pool data from DexScreener.</p></noscript>
     </div>

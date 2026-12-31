@@ -1,0 +1,43 @@
+/* Fonts are bundled in fonts/ (SIL Open Font License, see fonts/OFL-*.txt). Nothing is loaded from the network. */
+@font-face{font-family:"Fraunces";src:url("fonts/Fraunces.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/Inter.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root{
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --bg:#07090a;--panel:#0f1412;--line:#1e2a24;--text:#e9f2ec;--mut:#9fb2a9;
+  --acc:#b6ff3b;--acc2:#22e584;--ok:#3ddc97;--warn:#f5b942;--bad:#ff6b78;--ink:#0b0f0d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;width:300px;padding:14px 14px 12px;
+  background:var(--bg);color:var(--text);
+  font:13px/1.5 var(--sans);
+}
+header{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+header img{border-radius:7px}
+header strong{display:block;font:600 19px/1.1 var(--serif);letter-spacing:-.01em}
+header strong b{color:var(--acc);font-weight:600}
+header p{margin:0;color:var(--mut);font-size:11px}
+.status{
+  margin:0 0 10px;padding:8px 10px;border-radius:10px;
+  background:var(--panel);border:1px solid var(--line);color:var(--mut);
+}
+.status.ok{color:var(--ok)}
+.status.warn{color:var(--warn)}
+.switch{
+  display:flex;align-items:center;gap:10px;
+  font-weight:600;margin:0 0 10px;cursor:pointer;
+}
+.switch input{width:18px;height:18px;accent-color:var(--acc)}
+.hint,.foot{margin:0;color:var(--mut);font-size:12px}
+.foot{margin-top:12px}
+a{color:var(--acc);text-decoration:none}
+.error{margin:8px 0 0;color:var(--bad);font-size:12px}
+.panel-btn{
+  display:block;width:100%;margin:0 0 10px;padding:8px 10px;
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);color:var(--text);
+  font:600 12px var(--sans);cursor:pointer;
+}
+.panel-btn:hover{border-color:var(--acc)}

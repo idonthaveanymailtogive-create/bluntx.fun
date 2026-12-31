@@ -1,0 +1,100 @@
+{
+  "manifest_version": 3,
+  "name": "BluntX — Token Risk Checker",
+  "short_name": "BluntX",
+  "version": "0.4.0",
+  "description": "Rate tokens Low risk, Caution or High risk on popular trading and explorer sites, or paste an address in the side panel. Same checks as bluntx.fun.",
+  "homepage_url": "https://bluntx.fun/",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "BluntX — Token Risk Checker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "scripting",
+    "sidePanel",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://pump.fun/*",
+    "https://www.pump.fun/*",
+    "https://birdeye.so/*",
+    "https://www.birdeye.so/*",
+    "https://birdeyeterminal.com/*",
+    "https://www.birdeyeterminal.com/*",
+    "https://gmgn.ai/*",
+    "https://www.gmgn.ai/*",
+    "https://photon-sol.tinyastro.io/*",
+    "https://photon.tinyastro.io/*",
+    "https://photon-bnb.tinyastro.io/*",
+    "https://photon-base.tinyastro.io/*",
+    "https://neo.bullx.io/*",
+    "https://bullx.io/*",
+    "https://www.bullx.io/*",
+    "https://axiom.trade/*",
+    "https://www.axiom.trade/*",
+    "https://raydium.io/*",
+    "https://www.raydium.io/*",
+    "https://jup.ag/*",
+    "https://www.jup.ag/*",
+    "https://solscan.io/*",
+    "https://www.solscan.io/*",
+    "https://dexscreener.com/*",
+    "https://www.dexscreener.com/*",
+    "https://moonshot.com/*",
+    "https://www.moonshot.com/*",
+    "https://letsbonk.fun/*",
+    "https://www.letsbonk.fun/*",
+    "https://app.uniswap.org/*",
+    "https://etherscan.io/*",
+    "https://www.etherscan.io/*",
+    "https://bscscan.com/*",
+    "https://www.bscscan.com/*",
+    "https://basescan.org/*",
+    "https://www.basescan.org/*",
+    "https://four.meme/*",
+    "https://www.four.meme/*",
+    "https://www.dextools.io/*",
+    "https://dextools.io/*",
+    "https://www.geckoterminal.com/*",
+    "https://geckoterminal.com/*",
+    "https://www.coingecko.com/*",
+    "https://coingecko.com/*",
+    "https://rugcheck.xyz/*",
+    "https://www.rugcheck.xyz/*",
+    "https://api.dexscreener.com/*",
+    "https://api.rugcheck.xyz/*",
+    "https://api.gopluslabs.io/*",
+    "https://api.honeypot.is/*",
+    "https://public.rpc.solanavibestation.com/*",
+    "https://solana-rpc.publicnode.com/*",
+    "https://ethereum-rpc.publicnode.com/*",
+    "https://bsc-rpc.publicnode.com/*",
+    "https://base-rpc.publicnode.com/*",
+    "https://arbitrum-one-rpc.publicnode.com/*",
+    "https://polygon-bor-rpc.publicnode.com/*",
+    "https://optimism-rpc.publicnode.com/*",
+    "https://avalanche-c-chain-rpc.publicnode.com/*"
+  ],
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://api.dexscreener.com https://api.rugcheck.xyz https://api.gopluslabs.io https://api.honeypot.is https://public.rpc.solanavibestation.com https://solana-rpc.publicnode.com https://ethereum-rpc.publicnode.com https://bsc-rpc.publicnode.com https://base-rpc.publicnode.com https://arbitrum-one-rpc.publicnode.com https://polygon-bor-rpc.publicnode.com https://optimism-rpc.publicnode.com https://avalanche-c-chain-rpc.publicnode.com; img-src 'self'; font-src 'self'; style-src 'self'; frame-ancestors 'none'"
+  },
+  "minimum_chrome_version": "116"
+}

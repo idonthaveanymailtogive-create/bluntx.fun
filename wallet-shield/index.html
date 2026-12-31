@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://api.gopluslabs.io; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Wallet Shield preview — BluntX</title>
-  <meta name="description" content="Wallet Shield 0.1.0 preview: a browser extension that watches and counts wallet signing requests. It does not warn or block anything yet. Use only with an empty test wallet.">
+  <title>Wallet Shield — BluntX</title>
+  <meta name="description" content="Check My Safety, check a public address, and explain EVM signing requests. Read-only web checks. No wallet connection required.">
   <meta name="theme-color" content="#070809">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wallet Shield preview — BluntX">
-  <meta property="og:description" content="Wallet Shield 0.1.0 preview: a browser extension that watches and counts wallet signing requests. It does not warn or block anything yet. Use only with an empty test wallet.">
+  <meta property="og:title" content="Wallet Shield — BluntX">
+  <meta property="og:description" content="Check My Safety, check a public address, and explain EVM signing requests. Read-only web checks. No wallet connection required.">
   <meta property="og:url" content="https://bluntx.fun/wallet-shield/">
   <meta property="og:image" content="https://bluntx.fun/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,10 +27,15 @@
   <link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/Syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/tools.css">
   <script src="/framebuster.js"></script>
   <script src="/site.js"></script>
+  <script src="/tool-flags.js"></script>
+  <script src="/tool-gate.js"></script>
+  <script src="/wallet-decode.js" defer></script>
+  <script src="/wallet-shield.js" defer></script>
 </head>
-<body class="bx-site">
+<body class="bx-site" data-tool="wallet-shield">
   <a class="skip" href="#content">Skip to content</a>
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4a2 2 0 014 0v2h4v4h-2a2 2 0 000 4h2v4h-4v-2a2 2 0 00-4 0v2H6v-4H4a2 2 0 010-4h2V6h4z"/></symbol>
@@ -92,8 +97,16 @@
                     <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                   </ul>
                 </li>
-                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                <li class="bx-acc-item">
+                  <button type="button" class="bx-acc-btn" id="d-btn-contract" aria-expanded="false" aria-controls="d-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                  <ul class="bx-acc-sub" id="d-sub-contract" role="list" aria-labelledby="d-btn-contract" hidden>
+                    <li><a href="/contract-lab/">Open tool</a></li>
+                    <li><a href="/contract-lab/#guide">Guide</a></li>
+                    <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                    <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                  </ul>
+                </li>
+                <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
               </ul>
             </div>
           </div>
@@ -174,8 +187,16 @@
                         <li><a href="/tools/wallet-shield/suggestions.html">Suggestions</a></li>
                       </ul>
                     </li>
-                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon</span></li>
-                    <li class="bx-acc-soon"><span>Contract Lab</span><span class="bx-soon-tag">Coming soon</span></li>
+                    <li class="bx-acc-item">
+                      <button type="button" class="bx-acc-btn" id="m-btn-contract" aria-expanded="false" aria-controls="m-sub-contract"><span>Contract Lab</span><svg class="bx-acc-chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+                      <ul class="bx-acc-sub" id="m-sub-contract" role="list" aria-labelledby="m-btn-contract" hidden>
+                        <li><a href="/contract-lab/">Open tool</a></li>
+                        <li><a href="/contract-lab/#guide">Guide</a></li>
+                        <li><a href="/tools/contract-lab/status.html">Status &amp; reliability</a></li>
+                        <li><a href="/tools/contract-lab/suggestions.html">Suggestions</a></li>
+                      </ul>
+                    </li>
+                    <li class="bx-acc-soon"><span>Watchtower</span><span class="bx-soon-tag">Coming soon / private pilot</span></li>
                   </ul>
                 </div>
               </nav>
@@ -192,24 +213,62 @@
 
   <main id="content" class="page bx-doc">
     <section class="section wrap">
-      <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg> Wallet Shield (preview)</p>
+      <p class="kicker"><svg class="ico" aria-hidden="true"><use href="#i-puzzle"/></svg> Wallet Shield</p>
       <h1>BluntX Wallet Shield</h1>
-      <p class="sub">A browser extension that watches the signing requests a site sends to your wallet. This first version only counts them.</p>
+      <p class="sub">Help you check wallet safety on this page, and explain EVM signing requests in the extension. No wallet connection is required for the read-only checks.</p>
       <div class="bx-notice" role="note">
-        <p><b>Preview, not fully working yet.</b> Version 0.1.0 only watches signing requests and counts them. It does not warn you or block anything yet; warnings come in the next version. Try it only with an empty test wallet. Don't use it with a wallet that holds real funds. Not financial advice.</p>
+        <p>The extension never blocks, changes, or delays a wallet request. If Wallet Shield fails, the original request still goes to the wallet. Try the extension with an empty test wallet first. Not financial advice.</p>
       </div>
-      <p class="bx-status"><span><b>Status:</b> Preview, last updated 7 Dec 2026</span></p>
+      <p class="bx-status"><span><b>Status:</b> Lean v1, last updated 31 Dec 2026</span></p>
+    </section>
+
+    <section class="section wrap" id="safety">
+      <div class="ws-panel">
+        <h2>Check My Safety (T03)</h2>
+        <p class="sub">A local checklist. Nothing here is sent off this device.</p>
+        <label class="ws-check"><input type="checkbox"> I opened this site from a bookmark or a typed address.</label>
+        <label class="ws-check"><input type="checkbox"> I will not paste a seed phrase or private key into any website.</label>
+        <label class="ws-check"><input type="checkbox"> I will read a signing request before I approve it in the wallet.</label>
+        <label class="ws-check"><input type="checkbox"> I treat unlimited token approvals and NFT approve-all requests as high-impact.</label>
+        <label class="ws-check"><input type="checkbox"> I use a separate wallet for new sites when I can.</label>
+        <h3>Signing-request explainer</h3>
+        <p class="sub">Paste a signing request, calldata, or EIP-712 typed data. The explanation stays in your browser. Wallet request details never leave the device.</p>
+        <label for="ws-req">Signing request, calldata, or typed data</label>
+        <textarea id="ws-req" spellcheck="false" placeholder="Paste calldata, a JSON signing request, or EIP-712 typed data"></textarea>
+        <button type="button" id="ws-req-go">Explain request</button>
+        <div id="ws-req-out" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="address">
+      <div class="ws-panel">
+        <h2>Check an Address (T06)</h2>
+        <p class="sub">Paste a public EVM address on Ethereum, Base, or BNB Chain. This is read-only. No wallet connection. On any error, every flag stays Unknown.</p>
+        <form id="ws-addr-form" autocomplete="off" novalidate>
+          <label for="ws-addr">Public address</label>
+          <input id="ws-addr" maxlength="42" spellcheck="false" placeholder="0x…" required>
+          <label for="ws-chain">Chain</label>
+          <select id="ws-chain">
+            <option value="ethereum">Ethereum</option>
+            <option value="base">Base</option>
+            <option value="bsc">BNB Chain</option>
+          </select>
+          <button type="submit" id="ws-addr-go">Check address</button>
+        </form>
+        <div id="ws-addr-out" aria-live="polite"></div>
+        <p class="small-note">GoPlus receives the address and your IP. BluntX does not store the lookup.</p>
+      </div>
     </section>
 
     <section class="section wrap" id="download">
       <div class="card">
         <h2>Download</h2>
         <div class="btn-row">
-          <a class="cta" href="/bluntx-wallet-shield-0.1.0-preview.zip" download>Download version 0.1.0 preview (.zip)</a>
+          <a class="cta" href="/bluntx-wallet-shield-0.1.0-preview.zip" download>Download Wallet Shield (.zip)</a>
         </div>
         <p class="bx-ds"><b>Only download from bluntx.fun. We will never DM you a file.</b></p>
-        <p class="small-note">Check your download matches ours. SHA-256 of <code>bluntx-wallet-shield-0.1.0-preview.zip</code>:</p>
-        <code class="bx-hash">6a23d387970110081a41a90c069af4c14fca2620d2add3a4cf1db1276e4ffab8</code>
+        <p class="small-note">Readable source is in the repository folder <code>bluntx-wallet-shield/</code>. Check your download matches ours. SHA-256 of <code>bluntx-wallet-shield-0.1.0-preview.zip</code>:</p>
+        <code class="bx-hash" id="ws-hash">8405b4bd007f37d780c95169fcecd5a397b587e51311ea2fc591123a7d3896a8</code>
         <p class="small-note">On Windows, run <code>certutil -hashfile bluntx-wallet-shield-0.1.0-preview.zip SHA256</code>. On Mac or Linux, run <code>shasum -a 256 bluntx-wallet-shield-0.1.0-preview.zip</code>. If the result is different, delete the file and do not install it.</p>
       </div>
     </section>
@@ -218,17 +277,17 @@
       <div class="bx-cols">
         <div class="card">
           <h2>What it does</h2>
-          <ul class="bx-list"><li>Watches four kinds of signing request a site sends to your wallet: sending a transaction, and three kinds of message signature.</li><li>Counts them. The popup shows “Signing requests seen: N”.</li><li>Passes every request through to your wallet unchanged.</li><li>Has a kill switch and a pause for the site you are on.</li><li>Makes no network calls.</li></ul>
+          <ul class="bx-list"><li>Watches signing requests a site sends to your wallet and explains token approval, setApprovalForAll, increaseAllowance, transfer, Permit and Permit2 when it can read them.</li><li>Shows “BluntX cannot read this request” for anything else.</li><li>Passes every request through to your wallet unchanged, with no delay.</li><li>Has a kill switch and a pause for the site you are on.</li><li>Makes no network calls. Request details stay on the device.</li></ul>
         </div>
         <div class="card">
           <h2>What it does not do</h2>
-          <ul class="bx-list bx-no"><li>Does not see your seed phrase or private keys. They stay in your wallet.</li><li>Never signs, changes or blocks anything.</li><li>Does not warn you about risky requests yet. That comes in the next version.</li><li>Does not cover Solana wallets yet.</li><li>Does not give financial advice.</li></ul>
+          <ul class="bx-list bx-no"><li>Does not see your seed phrase or private keys. They stay in your wallet.</li><li>Never signs, changes, blocks, or delays a wallet request.</li><li>Does not cover Solana wallets yet.</li><li>Does not give financial advice.</li></ul>
         </div>
       </div>
       <div class="card bx-gap">
         <h2>How it fits in</h2>
         <div class="bx-flow" role="img" aria-label="A site asks to sign, Wallet Shield counts it and passes it through unchanged, then your wallet shows its normal prompt"><div class="bx-flow-step">A site asks to sign<small>it sends a signing request to your wallet</small></div><svg class="bx-flow-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg><div class="bx-flow-step">Wallet Shield counts it<small>and passes it through unchanged</small></div><svg class="bx-flow-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg><div class="bx-flow-step">Your wallet shows its normal prompt<small>you still decide</small></div></div>
-        <p class="small-note">It only reads the name of the request (for example <code>personal_sign</code>), not your keys. It asks Chrome for the storage and activeTab permissions and runs on pages you open over https.</p>
+        <p class="small-note">It reads the request name and, when present, the calldata or typed data, so it can explain the request in plain English. It does not read your keys. Chrome permissions: <b>storage</b> keeps the kill switch, pause list, and last explanation on this device; <b>activeTab</b> lets the popup know which site you are on. It runs on pages you open over https. A fault in Wallet Shield must never break another site’s wallet actions: every wrap is in try/catch and always passes the original request through.</p>
       </div>
     </section>
 
@@ -238,7 +297,7 @@
         <ol class="steps">
           <li><b>Open</b> <code>chrome://extensions</code> in Chrome on a computer.</li>
           <li>Turn on <b>Developer mode</b> (top right).</li>
-          <li><b>Unzip</b> <code>bluntx-wallet-shield-0.1.0-preview.zip</code>. You get a folder called <code>bluntx-wallet-shield-0.1.0</code>.</li>
+          <li><b>Unzip</b> <code>bluntx-wallet-shield-0.1.0-preview.zip</code>, or load the repository folder <code>bluntx-wallet-shield</code>.</li>
           <li>Click <b>Load unpacked</b> and pick that unzipped folder.</li>
           <li><b>Pin it</b>: click the puzzle icon in the Chrome toolbar, then the pin next to BluntX Wallet Shield.</li>
         </ol>
