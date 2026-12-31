@@ -489,6 +489,44 @@
   function ago(h) { return h < 1 ? Math.round(h * 60) + ' min' : h < 48 ? Math.round(h) + 'h' : Math.round(h / 24) + ' days'; }
   function pct(x) { return x > 0 && x < 0.1 ? 'under 0.1%' : (Math.round(x * 10) / 10) + '%'; }
   function flag(v) { return v === '1' || v === 1 || v === true; }
+  function present(v) { return v !== '' && v != null; }
+  function sellSimChain(chain) { return !!HONEYPOT_IDS[chain]; }
+  function sellSimOk(d) { return !!(d && d.hp && d.hp.simulationSuccess === true); }
+  function goPlusHoneypotKnown(g) { return !!(g && present(g.is_honeypot)); }
+  function mergedTaxes(d) {
+    var g = d && d.gp, hp = d && d.hp;
+    var sellTax = g && present(g.sell_tax) ? Number(g.sell_tax) * 100 : null;
+    var buyTax = g && present(g.buy_tax) ? Number(g.buy_tax) * 100 : null;
+    var hpSell = hp && hp.simulationResult && hp.simulationResult.sellTax;
+    var hpBuy = hp && hp.simulationResult && hp.simulationResult.buyTax;
+    if (hpSell != null && (sellTax == null || hpSell > sellTax)) sellTax = hpSell;
+    if (hpBuy != null && (buyTax == null || hpBuy > buyTax)) buyTax = hpBuy;
+    if (sellTax != null && !isFinite(sellTax)) sellTax = null;
+    if (buyTax != null && !isFinite(buyTax)) buyTax = null;
+    return { buy: buyTax, sell: sellTax };
+  }
+  function fullRugReport(d) {
+    var rc = d && d.rug;
+    return !!(rc && !d.rugSummary && ('creatorTokens' in rc || 'graphInsidersDetected' in rc || 'markets' in rc));
+  }
+  // Required checks for a Low risk rating. Unknown, missing or failed is never treated as "no".
+  function lowRiskGaps(d) {
+    var gaps = [];
+    if (!d) return gaps;
+    if (d.engine === 'solana') {
+      if (!fullRugReport(d)) gaps.push('RugCheck report');
+    } else if (d.engine === 'goplus') {
+      if (!d.gp) gaps.push('GoPlus contract scan');
+      else {
+        if (sellSimChain(d.chain)) {
+          if (!sellSimOk(d)) gaps.push('sell simulation');
+        } else if (!goPlusHoneypotKnown(d.gp)) gaps.push('GoPlus honeypot field');
+        var taxes = mergedTaxes(d);
+        if (taxes.buy == null || taxes.sell == null) gaps.push('tax field');
+      }
+    }
+    return gaps;
+  }
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dateStr(ms) { var t = new Date(ms); return t.getUTCDate() + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); }
   var DEX_NAMES = { raydium: 'Raydium', pumpswap: 'PumpSwap', pumpfun: 'pump.fun', meteora: 'Meteora', orca: 'Orca', uniswap: 'Uniswap',
@@ -749,6 +787,11 @@
 
     // ----- RugCheck findings (Solana) -----
     G = 'contract';
+    if (d.engine === 'solana' && !fullRugReport(d)) {
+      add('warn', d.rugSummary
+        ? 'RugCheck returned only a summary, so liquidity lock, creator history and linked wallets could not be checked.'
+        : 'RugCheck report is missing or failed, so liquidity lock, creator history and linked wallets could not be checked.', 0, { data: true });
+    }
     if (rc) {
       if (rc.rugged) red('RugCheck reports this token as rugged.');
       (rc.risks || []).filter(function (r) { return r.level === 'danger' && !NATIVE_RC.test(r.name || '') && !DUP_RC.test(r.name || ''); }).slice(0, 3)
@@ -777,8 +820,9 @@
     var forceRed = reasons.some(function (r) { return r.force; });
     var verdict = forceRed || pts >= HIGH_MIN ? 'red' : pts >= LOW_MAX ? 'yellow' : 'green';
     var conf = confidence(d, { pairs: pairs, holders: h, pool: pool, limited: limited, fullRug: fullRug, fresh: fresh });
+    var missingChecks = lowRiskGaps(d);
     var lowData = false;
-    if (verdict === 'green' && conf.level === 'Low') { verdict = 'yellow'; lowData = true; }
+    if (verdict === 'green' && (conf.level === 'Low' || missingChecks.length)) { verdict = 'yellow'; lowData = true; }
     // Points are already final. High and Caution must not carry a "good" finding: the report draws a green tick for that level.
     if (verdict !== 'green') reasons.forEach(function (r) {
       if (r.level !== 'good') return;
@@ -790,7 +834,7 @@
     var groups = groupSummary(reasons);
     if (verdict !== 'green') groups.forEach(function (g) { if (g.level === 'ok') g.level = 'note'; });
     return { verdict: verdict, points: pts, reasons: reasons, market: m, main: main, holders: h, limited: limited,
-      pool: pool, confidence: conf, lowData: lowData, forced: forceRed, top: top, groups: groups, fresh: fresh };
+      pool: pool, confidence: conf, lowData: lowData, missingChecks: missingChecks, forced: forceRed, top: top, groups: groups, fresh: fresh };
   }
 
   // A positive line on a High report stays visible, but it must not read as a pass.
@@ -878,8 +922,10 @@
     if (hp.honeypotResult && hp.honeypotResult.isHoneypot === true) red('Honeypot detected: buys succeed but sells are blocked (honeypot.is simulation).');
     else if (hp.simulationSuccess) add('good', 'No honeypot detected: honeypot.is simulated a buy and a sell successfully.');
     else if (hp.simulationSuccess === false) add('warn', 'honeypot.is could not simulate a sale.', 10);
+    else add('warn', 'Sell simulation failed: honeypot.is did not complete a buy and sell check. Honeypot status stays unknown until that check succeeds.', 10, { data: true });
     var st = sim.sellTax, bt = sim.buyTax;
     d.taxes = { buy: bt != null ? bt : null, sell: st != null ? st : null };
+    if (st == null || bt == null) add('warn', 'Buy or sell tax is unknown: a tax field is missing.', 0, { data: true });
     if (st != null) {
       if (st > 50) red('Sell tax is ' + pct(st) + ': more than half of the sale value is taxed.');
       else if (st > 10) add('bad', 'High sell tax: ' + pct(st) + '.', 25);
@@ -1107,15 +1153,11 @@
       else if (ownerState === 'reclaimable') add('bad', text + ', and ownership can be reclaimed, so this power can come back at any time.', Math.round(p / 2));
       else add(ownerState === 'active' ? 'bad' : 'warn', text + (ownerState === 'unknown' ? ' (owner status unknown).' : '.'), ownerState === 'active' ? p : Math.round(p / 2));
     }
-    var sellTax = g.sell_tax !== '' && g.sell_tax != null ? Number(g.sell_tax) * 100 : null;
-    var buyTax = g.buy_tax !== '' && g.buy_tax != null ? Number(g.buy_tax) * 100 : null;
+    var taxes = mergedTaxes(d);
+    var sellTax = taxes.sell, buyTax = taxes.buy;
     var hpIs = hp && hp.honeypotResult && hp.honeypotResult.isHoneypot === true;
-    var hpSell = hp && hp.simulationResult && hp.simulationResult.sellTax;
-    var hpBuy = hp && hp.simulationResult && hp.simulationResult.buyTax;
-    if (hpSell != null && (sellTax == null || hpSell > sellTax)) sellTax = hpSell;
-    if (hpBuy != null && (buyTax == null || hpBuy > buyTax)) buyTax = hpBuy;
     d.taxes = { buy: buyTax, sell: sellTax };
-    d.honeypot = flag(g.is_honeypot) || hpIs;
+    d.honeypot = (goPlusHoneypotKnown(g) && flag(g.is_honeypot)) || hpIs;
 
     if (trusted) add('good', 'GoPlus lists this as a trusted token.');
     if (g.is_in_cex && flag(g.is_in_cex.listed)) add('good', 'Listed on centralized exchanges' + (g.is_in_cex.cex_list && g.is_in_cex.cex_list.length ? ' (' + g.is_in_cex.cex_list.slice(0, 4).join(', ') + ')' : '') + '.');
@@ -1124,8 +1166,12 @@
       red(flag(g.is_airdrop_scam) ? 'GoPlus flags this as an airdrop scam token.' : 'GoPlus flags this as a copy of another token.');
     if (d.honeypot) red('Honeypot detected: buys succeed but sells are blocked' + (hpIs ? ' (confirmed by honeypot.is simulation)' : '') + '.');
     else if (hp && hp.simulationSuccess) add('good', 'No honeypot detected: honeypot.is simulated a buy and a sell successfully.');
-    else if (hp && hp.simulationSuccess === false) add('warn', 'honeypot.is could not simulate a sale.', 10);
-    else add('good', 'GoPlus reports no honeypot behaviour.');
+    else if (sellSimChain(d.chain)) {
+      if (hp && hp.simulationSuccess === false) add('warn', 'honeypot.is could not simulate a sale. Sell simulation failed, so honeypot status stays unknown.', 10, { data: true });
+      else add('warn', 'Sell simulation failed: honeypot.is did not complete a buy and sell check' + (d.errors && d.errors.honeypot ? ' (' + d.errors.honeypot + ')' : '') + '. Honeypot status stays unknown until that check succeeds.', 10, { data: true });
+      if (!goPlusHoneypotKnown(g)) add('warn', 'Honeypot status is unknown: GoPlus did not report a honeypot field.', 0, { data: true });
+    } else if (goPlusHoneypotKnown(g) && !flag(g.is_honeypot)) add('good', 'GoPlus reports no honeypot behaviour.');
+    else add('warn', 'Honeypot status is unknown: the GoPlus honeypot field is missing.', 0, { data: true });
     if (flag(g.cannot_sell_all)) add('bad', 'Full balance cannot be sold in a single transaction.', 25);
     if (flag(g.cannot_buy)) add('warn', 'Buying is currently restricted.', 10);
     if (sellTax != null) {
@@ -1138,6 +1184,7 @@
       else if (buyTax > 5) add('warn', 'Buy tax: ' + pct(buyTax) + '.', 5);
     }
     if (sellTax != null && buyTax != null && sellTax <= 5 && buyTax <= 5) add('good', 'Low taxes: buy ' + pct(buyTax) + ', sell ' + pct(sellTax) + '.');
+    else if (sellTax == null || buyTax == null) add('warn', 'Buy or sell tax is unknown: a tax field is missing.', 0, { data: true });
     var tt = g.transfer_tax !== '' && g.transfer_tax != null ? Number(g.transfer_tax) * 100 : null;
     if (tt != null && tt > 10) add('warn', 'Wallet-to-wallet transfers are taxed ' + pct(tt) + '.', 10);
 
@@ -1219,7 +1266,7 @@
   // ---------- data confidence ----------
   // Each area is Checked (full credit), Partly checked (half), Not available (none) or Not applicable (left out).
   var AREAS = [
-    ['contract', 3, 'contract permissions'], ['market', 2, 'trading market data'], ['holders', 2, 'holder breakdown'],
+    ['contract', 3, 'contract permissions'], ['sell', 2, 'sell simulation'], ['market', 2, 'trading market data'], ['holders', 2, 'holder breakdown'],
     ['lock', 2, 'liquidity lock'], ['creator', 1, 'creator history'], ['cluster', 1, 'linked-wallet check']
   ];
   var STATE_TEXT = { checked: 'Checked', partial: 'Partly checked', missing: 'Not available', na: 'Not applicable' };
@@ -1229,9 +1276,24 @@
     var rateLimited = function (k) { return /429|rate/i.test(String(d.errors[k] || '')); };
     // contract
     if (sol) { st.contract = d.authoritiesKnown ? 1 : 0; if (!d.authoritiesKnown) why.contract = 'the Solana RPC and RugCheck did not answer'; }
-    else if ((evm || d.engine === 'goplus-sui') && d.gp) st.contract = 1;
+    else if ((evm || d.engine === 'goplus-sui') && d.gp) {
+      st.contract = 1;
+      if (evm && !sellSimChain(d.chain) && !goPlusHoneypotKnown(d.gp)) {
+        st.contract = 0.5; why.contract = 'the GoPlus honeypot field is missing';
+      }
+    }
     else if (d.hp || d.rpcOwner || d.proxySlot != null) { st.contract = 0.5; why.contract = 'GoPlus had no data' + (rateLimited('goplus') ? ' (rate-limited)' : '') + ', so only basic contract reads were made'; }
     else { st.contract = 0; why.contract = d.engine === 'market' ? 'no free contract scanner covers ' + chainName(d.chain) : 'GoPlus had no data for this token' + (rateLimited('goplus') ? ' (rate-limited)' : ''); }
+    // sell simulation (Ethereum, Base, BNB Chain)
+    if (sellSimChain(d.chain)) {
+      if (sellSimOk(d)) st.sell = 1;
+      else {
+        st.sell = 0;
+        why.sell = d.hp && d.hp.simulationSuccess === false
+          ? 'honeypot.is could not simulate a sale'
+          : 'honeypot.is did not complete a sell simulation' + (rateLimited('honeypot') ? ' (rate-limited)' : '');
+      }
+    } else { st.sell = 'na'; why.sell = 'sell simulation is only available on Ethereum, Base and BNB Chain'; }
     // market
     st.market = d.errors.dexscreener && !c.pairs.length ? 0 : 1;
     if (!st.market) why.market = 'DexScreener did not answer';
@@ -1286,7 +1348,10 @@
     red: ['High risk', 'Significant risk signals found.']
   };
   function title(s) {
-    if (s.lowData) return ['Caution: not enough data', 'Too little data could be checked to call this Low risk.'];
+    if (s.lowData) {
+      var failed = (s.missingChecks && s.missingChecks.length) ? ' Failed check: ' + joinList(s.missingChecks) + '.' : '';
+      return ['Caution: not enough data', 'Too little data could be checked to call this Low risk.' + failed];
+    }
     if (s.verdict === 'red' && s.forced && s.points < HIGH_MIN) return ['High risk', 'A critical finding forces this rating, whatever the point total.'];
     return TITLES[s.verdict] || ['Unknown', ''];
   }
