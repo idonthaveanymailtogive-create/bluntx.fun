@@ -411,8 +411,7 @@
     'how-it-works': '/how.html',
     'checks': '/how.html',
     'how': '/how.html#scoring',
-    'extension': '/extension.html',
-    'faq': '/faq.html'
+    'extension': '/extension.html'
   };
 
   function redirectLegacyHash() {
