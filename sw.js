@@ -1,6 +1,6 @@
 // BluntX service worker: caches the site's own files for offline/app use.
 // It never touches third-party API requests, so token checks always go live to the data sources and nothing is stored.
-const CACHE = "bluntx-v19";
+const CACHE = "bluntx-v20";
 const ASSETS = ["/", "/index.html", "/how.html", "/extension.html", "/whitepaper.html",
   "/scanner/", "/scanner/index.html",
   "/tools/token-checker/guide.html", "/tools/token-checker/status.html", "/tools/token-checker/suggestions.html",
