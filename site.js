@@ -1,5 +1,5 @@
 /* BluntX marketing pages. Theme, menu, and the homepage handoff to the scanner.
-   The scanner and Traplight do not load this file. */
+   The scanner does not load this file. */
 (function () {
   'use strict';
 
